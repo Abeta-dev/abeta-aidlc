@@ -1,4 +1,4 @@
-# Abeta-dev AI-DLC Control Plane (`abeta-aidlc` · `v0.2.0`)
+# Abeta-dev AI-DLC Control Plane (`abeta-aidlc` · `v0.2.1`)
 
 **Federated Context Graph, Knowledge Graph, Cross-Repo Wire-Parity Harness, Reusable Guardrails, Deterministic AI-DLC Evals, 6 Portable Cross-Repo Skills, Multi-IDE Support (8 AI IDEs/CLIs), and Zero-Dependency MCP Server** unifying all **8 active `Abeta-dev` open-source repositories**.
 

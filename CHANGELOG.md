@@ -4,6 +4,23 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-17
+
+### Added
+- **Security & Supply-Chain Workflows**:
+  - Added `.github/workflows/codeql.yml` (`CodeQL Analysis` for `python` and `actions` with `security-extended` queries, SHA-pinned actions, and `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true`).
+  - Added `.github/workflows/scorecard.yml` (`OpenSSF Scorecard` weekly & `main` analysis with SARIF artifact + GitHub Code Scanning upload).
+- **Portable Release Bundle & Hosted Skills on GitHub Pages**:
+  - Updated `.github/workflows/release.yml` to build and attach `abeta-aidlc-skills-${TAG}.tar.gz` (all 6 skills, `install_skills.sh`, `IDE_AND_AI_SETUP.md`, and native configs for all 8 AI IDEs/CLIs) alongside the 4 federated graph/RAG/eval assets.
+  - Updated `.github/workflows/pages.yml` to publish `skills/*/SKILL.md`, `IDE_AND_AI_SETUP.md`, and `install_skills.sh` directly to `https://abeta-dev.github.io/abeta-aidlc/`.
+- **Workflow Hardening Tests**:
+  - Added `test_github_actions_workflows_hardened` in `tests/test_ide_configs_and_skills.py` asserting all 7 workflows declare explicit `permissions:`, `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true`, and `persist-credentials: false`.
+
+### Changed
+- Upgraded `.github/workflows/ci.yml` and `.github/workflows/nightly-sync.yml` with `bash -n` + `shellcheck`, live federated graph freshness checks (`python3 ./scripts/sync_ecosystem_graph.py --mode remote --check`), SHA-pinned `actions/checkout`, explicit timeouts, and Node 24 action runtime.
+- Upgraded `.github/workflows/reusable-hygiene-gate.yml` with optional `check_skills_and_ide_configs` (default `true`) validating `skills/*/SKILL.md` frontmatter, `.codex/config.toml` TOML, and JSON IDE/MCP configs for any consuming Abeta-dev repository.
+- Synchronized `v0.2.1` across all docs, IDE instruction files, scripts, portal HTML, `llms.txt` ↔ `docs/llms.txt`, and `llms-full.txt`.
+
 ## [0.2.0] - 2026-12-16
 
 ### Added

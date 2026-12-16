@@ -4,7 +4,7 @@
 
 | Version Series | Security Updates | Status |
 | :--- | :---: | :--- |
-| `0.2.x` | Yes | **Active / Current** (currently `v0.2.0`) |
+| `0.2.x` | Yes | **Active / Current** (currently `v0.2.1`) |
 | `0.1.x` | Yes | Maintenance |
 
 ## Reporting a Vulnerability
@@ -13,4 +13,4 @@ Please report security issues privately via GitHub Security Advisories on `Abeta
 
 ## Supply-Chain & Hygiene Controls
 - Zero third-party Python runtime dependencies in `scripts/`, `harness/`, `evals/`, and `mcp/`.
-- Automated `gitleaks` secret scanning, CodeQL analysis, local-path-leak blocking, and wire-contract security invariant verification on every pull request.
+- Automated `gitleaks` secret scanning, `ShellCheck`, CodeQL analysis (`python` + `actions`), OpenSSF Scorecard, SHA-pinned GitHub Actions, local-path-leak blocking, and wire-contract security invariant verification on every pull request.

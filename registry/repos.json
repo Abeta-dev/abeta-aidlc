@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "ecosystem": "Abeta-dev",
   "hub_repo": "Abeta-dev/abeta-aidlc",
-  "hub_version": "v0.2.0",
+  "hub_version": "v0.2.1",
   "hub_skills": [
     "abeta-ecosystem",
     "abeta-aidlc-grounding",

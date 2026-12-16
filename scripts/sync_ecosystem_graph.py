@@ -48,7 +48,7 @@ def fetch_text(repo: dict[str, Any], rel_path: str, mode: str) -> str | None:
         if mode == "local":
             return None
     raw_url = f"https://raw.githubusercontent.com/{repo['repo']}/main/{rel_path}"
-    req = urllib.request.Request(raw_url, headers={"User-Agent": "abeta-aidlc-sync/0.2.0"})
+    req = urllib.request.Request(raw_url, headers={"User-Agent": "abeta-aidlc-sync/0.2.1"})
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
             return resp.read().decode("utf-8", errors="ignore")
