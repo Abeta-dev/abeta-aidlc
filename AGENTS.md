@@ -1,8 +1,9 @@
 # Abeta-dev AI-DLC Control Plane — Agent Instructions (`AGENTS.md`)
 
-`Abeta-dev/abeta-aidlc` (`v0.1.0`) is the **central federated AI-DLC (AI-Driven Development Life Cycle) Control Plane** unifying all **8 active `Abeta-dev` open-source repositories** with a deterministic Context Graph, Knowledge Graph report, RAG corpus (`graph/rag-chunks.jsonl`), cross-repo wire-parity harness, reusable CI guardrails, deterministic AI-DLC evaluation suite, and zero-dependency stdio MCP server (`mcp/server.py`).
+`Abeta-dev/abeta-aidlc` (`v0.2.0`) is the **central federated AI-DLC (AI-Driven Development Life Cycle) Control Plane** unifying all **8 active `Abeta-dev` open-source repositories** with a deterministic Context Graph, Knowledge Graph report, RAG corpus (`graph/rag-chunks.jsonl`), cross-repo wire-parity harness, reusable CI guardrails, deterministic AI-DLC evaluation suite, **6 portable AI-DLC skills**, **native configs for 8 AI IDEs/CLIs** (Codex, Claude Code, Gemini/Antigravity, Cursor, Windsurf, Copilot/VS Code, Junie, OpenCode), and a zero-dependency stdio MCP server (`mcp/server.py`).
 
-- **Master Ecosystem Skill**: [`skills/abeta-ecosystem/SKILL.md`](skills/abeta-ecosystem/SKILL.md)
+- **Portable AI-DLC Skills (6)**: [`abeta-ecosystem`](skills/abeta-ecosystem/SKILL.md) · [`abeta-aidlc-grounding`](skills/abeta-aidlc-grounding/SKILL.md) · [`abeta-aidlc-wire-parity`](skills/abeta-aidlc-wire-parity/SKILL.md) · [`abeta-aidlc-evals-harness`](skills/abeta-aidlc-evals-harness/SKILL.md) · [`abeta-aidlc-release-protocol`](skills/abeta-aidlc-release-protocol/SKILL.md) · [`abeta-aidlc-push-fullstack`](skills/abeta-aidlc-push-fullstack/SKILL.md)
+- **Multi-IDE Setup**: [`docs/IDE_AND_AI_SETUP.md`](docs/IDE_AND_AI_SETUP.md) (`.codex/config.toml`, `.mcp.json`, `.claude/`, `.gemini/settings.json`, `.agent/`, `.cursor/`, `.windsurfrules`, `.vscode/mcp.json`, `.github/agents/`, `.junie/`, `opencode.json`)
 - **Federated Context Graph**: [`graph/ecosystem-context-graph.json`](graph/ecosystem-context-graph.json)
 - **Knowledge Report**: [`graph/ecosystem-knowledge-report.md`](graph/ecosystem-knowledge-report.md)
 - **Canonical Wire Contracts**: [`contracts/push-wire-v1.json`](contracts/push-wire-v1.json) · [`contracts/sdui-wire-v1.json`](contracts/sdui-wire-v1.json)

@@ -95,6 +95,10 @@ class TestAbetaAidlcMCP(unittest.TestCase):
         self.assertEqual(len(lines), 2)
         status = json.loads(lines[1]["result"]["content"][0]["text"])
         self.assertEqual(status["stats"]["repositories"], 8)
+        self.assertEqual(status["stats"]["hub_skills"], 6)
+        self.assertEqual(status["stats"]["supported_ides"], 8)
+        self.assertEqual(len(status["hub_skills"]), 6)
+        self.assertEqual(len(status["supported_ides"]), 8)
         self.assertGreater(status["stats"]["total_symbols"], 2500)
 
 

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "hub_repo": "Abeta-dev/abeta-aidlc",
-  "hub_version": "v0.1.0",
+  "hub_version": "v0.2.0",
   "grounding_order": [
     "AGENTS.md",
     "Architecture Docs (docs/ARCHITECTURE.md or docs/architecture.md)",
@@ -10,14 +10,34 @@
     "CodeGraph / Context Graph / llms.txt + local graphify-out/",
     "Targeted Source Reads Only for Verification"
   ],
+  "hub_skills": [
+    "abeta-ecosystem",
+    "abeta-aidlc-grounding",
+    "abeta-aidlc-wire-parity",
+    "abeta-aidlc-evals-harness",
+    "abeta-aidlc-release-protocol",
+    "abeta-aidlc-push-fullstack"
+  ],
+  "supported_ides": [
+    "OpenAI Codex CLI",
+    "Claude Code",
+    "Google Antigravity & Gemini CLI",
+    "Cursor",
+    "Windsurf",
+    "GitHub Copilot & VS Code",
+    "JetBrains Junie",
+    "OpenCode"
+  ],
   "stats": {
     "repositories": 8,
     "total_symbols": 4394,
-    "total_skills": 41,
+    "total_skills": 46,
+    "hub_skills": 6,
+    "supported_ides": 8,
     "wire_contracts": 2,
     "cross_repo_bridges": 6,
-    "rag_chunks": 150,
-    "graph_nodes": 50,
+    "rag_chunks": 156,
+    "graph_nodes": 56,
     "graph_edges": 64
   },
   "repositories": [
@@ -617,6 +637,42 @@
       "kind": "wire_contract",
       "label": "sdui-wire-v1",
       "version": "1.0.0"
+    },
+    {
+      "id": "skill:abeta-ecosystem",
+      "kind": "hub_skill",
+      "repo": "abeta-aidlc",
+      "label": "abeta-ecosystem"
+    },
+    {
+      "id": "skill:abeta-aidlc-grounding",
+      "kind": "hub_skill",
+      "repo": "abeta-aidlc",
+      "label": "abeta-aidlc-grounding"
+    },
+    {
+      "id": "skill:abeta-aidlc-wire-parity",
+      "kind": "hub_skill",
+      "repo": "abeta-aidlc",
+      "label": "abeta-aidlc-wire-parity"
+    },
+    {
+      "id": "skill:abeta-aidlc-evals-harness",
+      "kind": "hub_skill",
+      "repo": "abeta-aidlc",
+      "label": "abeta-aidlc-evals-harness"
+    },
+    {
+      "id": "skill:abeta-aidlc-release-protocol",
+      "kind": "hub_skill",
+      "repo": "abeta-aidlc",
+      "label": "abeta-aidlc-release-protocol"
+    },
+    {
+      "id": "skill:abeta-aidlc-push-fullstack",
+      "kind": "hub_skill",
+      "repo": "abeta-aidlc",
+      "label": "abeta-aidlc-push-fullstack"
     }
   ],
   "edges": [

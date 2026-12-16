@@ -1,5 +1,5 @@
 {
-  "hub_version": "v0.1.0",
+  "hub_version": "v0.2.0",
   "status": "PASS",
   "suites": {
     "routing": {
@@ -189,7 +189,8 @@
           "symbol_verified": true,
           "expected_repo": "go-app-kit",
           "top_repos": [
-            "go-app-kit"
+            "go-app-kit",
+            "abeta-aidlc"
           ]
         },
         {
@@ -200,7 +201,8 @@
           "symbol_verified": true,
           "expected_repo": "go-app-kit",
           "top_repos": [
-            "go-app-kit"
+            "go-app-kit",
+            "abeta-aidlc"
           ]
         },
         {
@@ -211,7 +213,8 @@
           "symbol_verified": true,
           "expected_repo": "go-app-kit",
           "top_repos": [
-            "go-app-kit"
+            "go-app-kit",
+            "abeta-aidlc"
           ]
         },
         {
@@ -222,7 +225,8 @@
           "symbol_verified": true,
           "expected_repo": "go-app-kit",
           "top_repos": [
-            "go-app-kit"
+            "go-app-kit",
+            "abeta-aidlc"
           ]
         },
         {
@@ -233,7 +237,8 @@
           "symbol_verified": true,
           "expected_repo": "go-app-kit",
           "top_repos": [
-            "go-app-kit"
+            "go-app-kit",
+            "abeta-aidlc"
           ]
         },
         {
@@ -400,10 +405,10 @@
           "expected_repo": "abeta-aidlc",
           "top_repos": [
             "abeta-aidlc",
-            "go-app-kit",
-            "sdui-bff",
             "abeta-aidlc",
-            "kmp"
+            "abeta-aidlc",
+            "go-app-kit",
+            "sdui-bff"
           ]
         },
         {
@@ -416,9 +421,9 @@
           "top_repos": [
             "cloud-native-observability",
             "cloud-native-observability",
+            "abeta-aidlc",
             "go-libs",
-            "kmp",
-            "go-app-kit"
+            "kmp"
           ]
         }
       ]

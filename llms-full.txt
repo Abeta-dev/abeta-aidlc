@@ -1,6 +1,6 @@
-# Abeta-dev AI-DLC Ecosystem Control Plane (Abeta-dev/abeta-aidlc@v0.1.0)
+# Abeta-dev AI-DLC Ecosystem Control Plane (Abeta-dev/abeta-aidlc@v0.2.0)
 
-> Single federated entrypoint for AI coding agents (Antigravity, Claude Code, Codex, Cursor, Windsurf, Copilot) spanning all 8 active Abeta-dev repositories (Go 1.26, Indian FinTech, Push/Outbox/PDF, SDUI BFF, Layout Engine, React 19, Kotlin Multiplatform/Compose, and LGTM Observability).
+> Single federated entrypoint for AI coding agents (Codex, Claude Code, Antigravity & Gemini CLI, Cursor, Windsurf, GitHub Copilot, JetBrains Junie, OpenCode) spanning all 8 active Abeta-dev repositories (Go 1.26, Indian FinTech, Push/Outbox/PDF, SDUI BFF, Layout Engine, React 19, Kotlin Multiplatform/Compose, and LGTM Observability).
 
 ## Mandatory 6-Step Grounding Order
 1. AGENTS.md
@@ -22,13 +22,15 @@
 
 ## Federated Artifacts, Harness & Evals
 - Context Graph JSON (`4394` symbols): `graph/ecosystem-context-graph.json`
-- RAG Corpus JSONL (`150` chunks): `graph/rag-chunks.jsonl`
+- RAG Corpus JSONL (`156` chunks): `graph/rag-chunks.jsonl`
 - Knowledge Report: `graph/ecosystem-knowledge-report.md`
 - Canonical Wire Contracts: `contracts/push-wire-v1.json`, `contracts/sdui-wire-v1.json`
 - Cross-Repo Wire-Parity Harness: `python3 ./harness/wire_parity_check.py`
 - AI-DLC Evaluation Suite: `python3 ./evals/run_evals.py`
 - Federated Stdio MCP Server: `python3 ./mcp/server.py`
-- Master Orchestrator Skill: `skills/abeta-ecosystem/SKILL.md`
+- Master Orchestrator & AI-DLC Skills (6): `skills/abeta-ecosystem/SKILL.md`, `skills/abeta-aidlc-grounding/SKILL.md`, `skills/abeta-aidlc-wire-parity/SKILL.md`, `skills/abeta-aidlc-evals-harness/SKILL.md`, `skills/abeta-aidlc-release-protocol/SKILL.md`, `skills/abeta-aidlc-push-fullstack/SKILL.md`
+- Multi-IDE & Multi-Agent Configs (8): Codex (`.codex/config.toml`), Claude Code (`.mcp.json`, `.claude/`), Gemini/Antigravity (`.gemini/settings.json`, `.agent/`), Cursor (`.cursor/`), Windsurf (`.windsurfrules`), VS Code/Copilot (`.vscode/mcp.json`, `.github/agents/`), JetBrains Junie (`.junie/guidelines.md`), OpenCode (`opencode.json`)
+- Setup Guide & Installer: `docs/IDE_AND_AI_SETUP.md` · `./scripts/install_skills.sh`
 
 ## Cross-Repo Architectural Bridges
 - `go-app-kit` -> `go-libs` (`urlguard + workerpool + fieldcrypto` / `go_module_dependency`): go-app-kit builds anti-SSRF push validation, bounded async notification fan-out, and encryption atop zero-business-logic go-libs primitives.

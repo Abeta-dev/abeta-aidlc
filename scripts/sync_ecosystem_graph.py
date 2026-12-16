@@ -48,7 +48,7 @@ def fetch_text(repo: dict[str, Any], rel_path: str, mode: str) -> str | None:
         if mode == "local":
             return None
     raw_url = f"https://raw.githubusercontent.com/{repo['repo']}/main/{rel_path}"
-    req = urllib.request.Request(raw_url, headers={"User-Agent": "abeta-aidlc-sync/0.1.0"})
+    req = urllib.request.Request(raw_url, headers={"User-Agent": "abeta-aidlc-sync/0.2.0"})
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
             return resp.read().decode("utf-8", errors="ignore")
@@ -355,15 +355,40 @@ def build_federated_artifacts(mode: str) -> tuple[dict[str, Any], list[dict[str,
             }
         )
 
+    hub_skills: list[str] = reg.get("hub_skills", ["abeta-ecosystem"])
+    for hsk in hub_skills:
+        nodes.append({"id": f"skill:{hsk}", "kind": "hub_skill", "repo": "abeta-aidlc", "label": hsk})
+        sk_file = ROOT / "skills" / hsk / "SKILL.md"
+        if sk_file.is_file():
+            sk_text = sk_file.read_text(encoding="utf-8", errors="ignore")
+            rag_chunks.append(
+                {
+                    "id": f"hub-skill:{hsk}",
+                    "repo": "abeta-aidlc",
+                    "version": reg["hub_version"],
+                    "kind": "hub_skill",
+                    "title": f"Abeta-dev AI-DLC Skill: {hsk}",
+                    "url": f"https://github.com/{reg['hub_repo']}/blob/main/skills/{hsk}/SKILL.md",
+                    "domains": ["aidlc", "skill", hsk],
+                    "skills": [hsk],
+                    "symbols": [],
+                    "text": sk_text[:1200],
+                }
+            )
+
     graph_doc = {
         "schema_version": reg["schema_version"],
         "hub_repo": reg["hub_repo"],
         "hub_version": reg["hub_version"],
         "grounding_order": reg["grounding_order"],
+        "hub_skills": hub_skills,
+        "supported_ides": reg.get("supported_ides", []),
         "stats": {
             "repositories": len(repos),
             "total_symbols": len(all_symbols),
-            "total_skills": sum(len(r["skills"]) for r in repos) + 1,
+            "total_skills": sum(len(r["skills"]) for r in repos) + len(hub_skills),
+            "hub_skills": len(hub_skills),
+            "supported_ides": len(reg.get("supported_ides", [])),
             "wire_contracts": len(contracts),
             "cross_repo_bridges": len(bridges),
             "rag_chunks": len(rag_chunks),
@@ -419,7 +444,7 @@ def build_federated_artifacts(mode: str) -> tuple[dict[str, Any], list[dict[str,
     llms_lines = [
         f"# Abeta-dev AI-DLC Ecosystem Control Plane ({reg['hub_repo']}@{reg['hub_version']})",
         "",
-        "> Single federated entrypoint for AI coding agents (Antigravity, Claude Code, Codex, Cursor, Windsurf, Copilot) spanning all 8 active Abeta-dev repositories (Go 1.26, Indian FinTech, Push/Outbox/PDF, SDUI BFF, Layout Engine, React 19, Kotlin Multiplatform/Compose, and LGTM Observability).",
+        "> Single federated entrypoint for AI coding agents (Codex, Claude Code, Antigravity & Gemini CLI, Cursor, Windsurf, GitHub Copilot, JetBrains Junie, OpenCode) spanning all 8 active Abeta-dev repositories (Go 1.26, Indian FinTech, Push/Outbox/PDF, SDUI BFF, Layout Engine, React 19, Kotlin Multiplatform/Compose, and LGTM Observability).",
         "",
         "## Mandatory 6-Step Grounding Order",
     ]
@@ -443,7 +468,9 @@ def build_federated_artifacts(mode: str) -> tuple[dict[str, Any], list[dict[str,
         "- Cross-Repo Wire-Parity Harness: `python3 ./harness/wire_parity_check.py`",
         "- AI-DLC Evaluation Suite: `python3 ./evals/run_evals.py`",
         "- Federated Stdio MCP Server: `python3 ./mcp/server.py`",
-        "- Master Orchestrator Skill: `skills/abeta-ecosystem/SKILL.md`",
+        "- Master Orchestrator & AI-DLC Skills (6): `skills/abeta-ecosystem/SKILL.md`, `skills/abeta-aidlc-grounding/SKILL.md`, `skills/abeta-aidlc-wire-parity/SKILL.md`, `skills/abeta-aidlc-evals-harness/SKILL.md`, `skills/abeta-aidlc-release-protocol/SKILL.md`, `skills/abeta-aidlc-push-fullstack/SKILL.md`",
+        "- Multi-IDE & Multi-Agent Configs (8): Codex (`.codex/config.toml`), Claude Code (`.mcp.json`, `.claude/`), Gemini/Antigravity (`.gemini/settings.json`, `.agent/`), Cursor (`.cursor/`), Windsurf (`.windsurfrules`), VS Code/Copilot (`.vscode/mcp.json`, `.github/agents/`), JetBrains Junie (`.junie/guidelines.md`), OpenCode (`opencode.json`)",
+        "- Setup Guide & Installer: `docs/IDE_AND_AI_SETUP.md` · `./scripts/install_skills.sh`",
     ]
     llms_txt_out = "\n".join(llms_lines) + "\n"
 

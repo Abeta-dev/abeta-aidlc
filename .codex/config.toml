@@ -1,0 +1,11 @@
+# OpenAI Codex CLI project configuration for Abeta-dev/abeta-aidlc (v0.2.0)
+# Connects Codex directly to the zero-dependency federated Abeta-dev MCP server.
+
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[mcp_servers.abeta_aidlc]
+command = "python3"
+args = ["./mcp/server.py"]
+startup_timeout_sec = 10
+tool_timeout_sec = 30

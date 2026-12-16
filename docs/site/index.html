@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Abeta-dev AI-DLC Control Plane · v0.1.0</title>
+  <title>Abeta-dev AI-DLC Control Plane · v0.2.0</title>
   <meta name="description" content="Federated Context Graph, Knowledge Graph, cross-repo wire-parity harness, deterministic AI-DLC evals, and stdio MCP server across all 8 active Abeta-dev repositories.">
   <style>
     :root {
@@ -130,7 +130,7 @@
     <div class="container topbar">
       <div class="brand">
         <span>Abeta-dev AI-DLC Control Plane</span>
-        <span class="pill">v0.1.0</span>
+        <span class="pill">v0.2.0</span>
       </div>
       <nav aria-label="Primary navigation">
         <a href="https://github.com/Abeta-dev/abeta-aidlc">GitHub</a>
@@ -151,9 +151,9 @@
     <section class="metrics" aria-label="Ecosystem summary metrics">
       <div class="metric"><div class="metric-val">8</div><div class="metric-label">Active Repositories</div></div>
       <div class="metric"><div class="metric-val" id="sym-count">4,394</div><div class="metric-label">Indexed AST Symbols</div></div>
-      <div class="metric"><div class="metric-val">44</div><div class="metric-label">Deterministic AI-DLC Evals</div></div>
-      <div class="metric"><div class="metric-val">2</div><div class="metric-label">Frozen Wire Contracts</div></div>
-      <div class="metric"><div class="metric-val">0</div><div class="metric-label">Local Path Leaks</div></div>
+      <div class="metric"><div class="metric-val">6</div><div class="metric-label">Hub AI-DLC Skills</div></div>
+      <div class="metric"><div class="metric-val">8</div><div class="metric-label">Supported AI IDEs/CLIs</div></div>
+      <div class="metric"><div class="metric-val">44</div><div class="metric-label">Deterministic Evals</div></div>
     </section>
 
     <section aria-labelledby="repos-heading">
@@ -234,8 +234,11 @@
         </div>
       </div>
 
-      <pre><code># Run full AI-DLC verification &amp; connect the zero-dependency federated MCP server
+      <pre><code># Install all 6 portable AI-DLC skills (Codex, Claude Code, Gemini/Antigravity, Cursor)
 git clone https://github.com/Abeta-dev/abeta-aidlc.git &amp;&amp; cd abeta-aidlc
+./scripts/install_skills.sh all
+
+# Run full AI-DLC verification &amp; connect the zero-dependency federated MCP server
 ./harness/check_hygiene.sh
 python3 ./harness/wire_parity_check.py --mode remote
 python3 ./evals/run_evals.py
@@ -245,8 +248,9 @@ python3 ./mcp/server.py</code></pre>
 
   <footer>
     <div class="container">
-      Abeta-dev AI-DLC Control Plane (v0.1.0) · Apache-2.0 · Zero external runtime dependencies ·
+      Abeta-dev AI-DLC Control Plane (v0.2.0) · Apache-2.0 · Codex, Claude Code, Gemini/Antigravity, Cursor, Windsurf, Copilot, Junie &amp; OpenCode ·
       <a href="https://github.com/Abeta-dev/abeta-aidlc/blob/main/AGENTS.md">AGENTS.md</a> ·
+      <a href="https://github.com/Abeta-dev/abeta-aidlc/blob/main/docs/IDE_AND_AI_SETUP.md">IDE Setup</a> ·
       <a href="https://github.com/Abeta-dev/abeta-aidlc/blob/main/docs/ARCHITECTURE.md">ARCHITECTURE.md</a> ·
       <a href="https://github.com/Abeta-dev/abeta-aidlc/blob/main/docs/FLOWS.md">FLOWS.md</a>
     </div>

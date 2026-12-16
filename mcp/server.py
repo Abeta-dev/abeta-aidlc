@@ -150,6 +150,8 @@ class AbetaAidlcMCP:
             return {
                 "hub_repo": self.registry["hub_repo"],
                 "hub_version": self.registry["hub_version"],
+                "hub_skills": self.registry.get("hub_skills", []),
+                "supported_ides": self.registry.get("supported_ides", []),
                 "stats": self.graph["stats"],
                 "repositories": self.graph["repositories"],
                 "latest_evals": eval_summary,

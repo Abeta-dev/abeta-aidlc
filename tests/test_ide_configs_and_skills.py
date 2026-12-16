@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Automated validation tests for all 6 portable AI-DLC skills and all 8 AI IDE/CLI configs."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import tempfile
+import tomllib
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class TestSkillsAndMultiIDEConfigs(unittest.TestCase):
+    def test_all_six_hub_skills_have_valid_frontmatter(self) -> None:
+        expected = {
+            "abeta-ecosystem",
+            "abeta-aidlc-grounding",
+            "abeta-aidlc-wire-parity",
+            "abeta-aidlc-evals-harness",
+            "abeta-aidlc-release-protocol",
+            "abeta-aidlc-push-fullstack",
+        }
+        found = {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")}
+        self.assertEqual(found, expected)
+
+        for name in sorted(expected):
+            text = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+            self.assertTrue(text.startswith("---\n"), f"{name}: missing YAML frontmatter start")
+            fm_match = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+            self.assertIsNotNone(fm_match, f"{name}: unclosed YAML frontmatter")
+            fm = fm_match.group(1) if fm_match else ""
+            self.assertIn(f"name: {name}", fm)
+            self.assertIn("description:", fm)
+
+    def test_codex_toml_config_valid(self) -> None:
+        raw = (ROOT / ".codex" / "config.toml").read_text(encoding="utf-8")
+        parsed = tomllib.loads(raw)
+        self.assertIn("mcp_servers", parsed)
+        self.assertIn("abeta_aidlc", parsed["mcp_servers"])
+        self.assertEqual(parsed["mcp_servers"]["abeta_aidlc"]["command"], "python3")
+        self.assertEqual(parsed["mcp_servers"]["abeta_aidlc"]["args"], ["./mcp/server.py"])
+
+    def test_all_json_ide_and_mcp_configs_valid(self) -> None:
+        json_configs = [
+            (".mcp.json", ("mcpServers", "abeta-aidlc")),
+            (".claude/settings.json", ("enableAllProjectMcpServers",)),
+            (".gemini/settings.json", ("mcpServers", "abeta-aidlc")),
+            (".cursor/mcp.json", ("mcpServers", "abeta-aidlc")),
+            (".vscode/mcp.json", ("servers", "abeta-aidlc")),
+            ("opencode.json", ("mcp", "abeta-aidlc")),
+        ]
+        for rel, key_path in json_configs:
+            data = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+            cur = data
+            for k in key_path:
+                self.assertIn(k, cur, f"{rel} missing key {k}")
+                cur = cur[k]
+
+    def test_all_ide_instruction_and_agent_files_exist_nonempty(self) -> None:
+        required_files = [
+            "AGENTS.md",
+            "CLAUDE.md",
+            "GEMINI.md",
+            ".codex/AGENTS.md",
+            ".claude/commands/aidlc-check.md",
+            ".claude/commands/aidlc-route.md",
+            ".agent/workflows/aidlc-verify.md",
+            ".cursor/rules/00-abeta-aidlc-core.mdc",
+            ".windsurfrules",
+            ".github/copilot-instructions.md",
+            ".github/instructions/aidlc-guardrails.instructions.md",
+            ".github/agents/aidlc-architect.agent.md",
+            ".github/agents/aidlc-evaluator.agent.md",
+            ".junie/guidelines.md",
+            "docs/IDE_AND_AI_SETUP.md",
+            "scripts/install_skills.sh",
+        ]
+        for rel in required_files:
+            p = ROOT / rel
+            self.assertTrue(p.is_file(), f"Missing IDE/agent file: {rel}")
+            self.assertGreater(p.stat().st_size, 50, f"Empty IDE/agent file: {rel}")
+
+    def test_install_skills_script_copy_symlink_and_invalid_mode(self) -> None:
+        script = str(ROOT / "scripts" / "install_skills.sh")
+        with tempfile.TemporaryDirectory() as tmp:
+            env = {**os.environ, "HOME": tmp}
+            res_copy = subprocess.run(
+                ["bash", script, "all", "--copy"],
+                env=env,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            self.assertIn("Done.", res_copy.stdout)
+            for rel_dir in [
+                ".codex/skills",
+                ".claude/skills",
+                ".gemini/skills",
+                ".gemini/config/skills",
+                ".cursor/skills",
+            ]:
+                installed = sorted(p.parent.name for p in (Path(tmp) / rel_dir).glob("*/SKILL.md"))
+                self.assertEqual(len(installed), 6, f"Expected 6 skills in {rel_dir}, got {installed}")
+
+            res_link = subprocess.run(
+                ["bash", script, "codex", "--symlink"],
+                env=env,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            self.assertIn("abeta-ecosystem", res_link.stdout)
+            self.assertTrue((Path(tmp) / ".codex" / "skills" / "abeta-ecosystem").is_symlink())
+
+            res_bad = subprocess.run(
+                ["bash", script, "codex", "--bogus"],
+                env=env,
+                capture_output=True,
+                text=True,
+            )
+            self.assertNotEqual(res_bad.returncode, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

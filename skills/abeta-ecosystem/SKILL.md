@@ -28,7 +28,14 @@ Route every cross-stack task cleanly across all 8 active `Abeta-dev` repositorie
 | Kotlin Multiplatform & Compose Multiplatform (Android, iOS, macOS, watchOS, JVM, WasmJS): `:push`, 37 WCAG AA atoms, SDUI, Storybook, XCFrameworks | `io.github.abeta-dev:*` (`Abeta-dev/kmp` + `kmp-spm`, 14 Maven arts) | `v0.12.0` | `io.github.abeta-dev:bom:0.12.0`, `:push` (`PushCoordinator`), `:ui-atoms` (`UiPushPermissionBanner`, `UiNotificationPreferencesCard`, `UiNotificationInboxRow`) |
 | OpenTelemetry Collector PII redaction, Prometheus burn-rate SLO alerts, 9 Grafana dashboards, Loki/Tempo, ArgoCD, Terraform | `Abeta-dev/cloud-native-observability` | `v0.6.0` | `deploy/single-node-vps`, `dashboards/`, `alerts/` |
 
-## 3. Running Cross-Repo Guardrails, Evals & MCP
+## 3. Companion Cross-Repo AI-DLC Skills in This Hub
+- `skills/abeta-aidlc-grounding/SKILL.md` — Mandatory 6-step grounding & zero-hallucination MCP lookup order.
+- `skills/abeta-aidlc-wire-parity/SKILL.md` — Contract-first evolution (`push-wire-v1`, `sdui-wire-v1`) across Go, TypeScript & Kotlin.
+- `skills/abeta-aidlc-evals-harness/SKILL.md` — Authoring & running deterministic Routing, RAG & Guardrail evals.
+- `skills/abeta-aidlc-release-protocol/SKILL.md` — Full PR review, `/impeccable`, docs/CodeGraph, SemVer tag & multi-registry release protocol.
+- `skills/abeta-aidlc-push-fullstack/SKILL.md` — End-to-end Push Notifications (VAPID, FCM v1, APNs `.p8`) & SSE Inbox wiring.
+
+## 4. Running Cross-Repo Guardrails, Evals & MCP
 
 ```bash
 # Rebuild federated graph from sibling workspace or remote GitHub

@@ -2,7 +2,25 @@
   "schema_version": "1.0.0",
   "ecosystem": "Abeta-dev",
   "hub_repo": "Abeta-dev/abeta-aidlc",
-  "hub_version": "v0.1.0",
+  "hub_version": "v0.2.0",
+  "hub_skills": [
+    "abeta-ecosystem",
+    "abeta-aidlc-grounding",
+    "abeta-aidlc-wire-parity",
+    "abeta-aidlc-evals-harness",
+    "abeta-aidlc-release-protocol",
+    "abeta-aidlc-push-fullstack"
+  ],
+  "supported_ides": [
+    "OpenAI Codex CLI",
+    "Claude Code",
+    "Google Antigravity & Gemini CLI",
+    "Cursor",
+    "Windsurf",
+    "GitHub Copilot & VS Code",
+    "JetBrains Junie",
+    "OpenCode"
+  ],
   "grounding_order": [
     "AGENTS.md",
     "Architecture Docs (docs/ARCHITECTURE.md or docs/architecture.md)",
