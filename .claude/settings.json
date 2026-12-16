@@ -1,0 +1,16 @@
+{
+  "enableAllProjectMcpServers": true,
+  "permissions": {
+    "allow": [
+      "Bash(./harness/check_hygiene.sh)",
+      "Bash(python3 ./harness/wire_parity_check.py *)",
+      "Bash(python3 ./scripts/sync_ecosystem_graph.py *)",
+      "Bash(python3 ./evals/run_evals.py *)",
+      "Bash(python3 -m unittest discover -s tests -v)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)"
+    ]
+  }
+}

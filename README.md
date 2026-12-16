@@ -1,10 +1,11 @@
-# Abeta-dev AI-DLC Control Plane (`abeta-aidlc` · `v0.1.0`)
+# Abeta-dev AI-DLC Control Plane (`abeta-aidlc` · `v0.2.0`)
 
-**Federated Context Graph, Knowledge Graph, Cross-Repo Wire-Parity Harness, Reusable Guardrails, Deterministic AI-DLC Evals, and Zero-Dependency MCP Server** unifying all **8 active `Abeta-dev` open-source repositories**.
+**Federated Context Graph, Knowledge Graph, Cross-Repo Wire-Parity Harness, Reusable Guardrails, Deterministic AI-DLC Evals, 6 Portable Cross-Repo Skills, Multi-IDE Support (8 AI IDEs/CLIs), and Zero-Dependency MCP Server** unifying all **8 active `Abeta-dev` open-source repositories**.
 
 - **Interactive Portal & Graph Explorer**: [`abeta-dev.github.io/abeta-aidlc`](https://abeta-dev.github.io/abeta-aidlc/)
-- **AI Agent Entrypoint**: [`AGENTS.md`](AGENTS.md) · [`llms.txt`](llms.txt) · [`llms-full.txt`](llms-full.txt)
-- **Master Cross-Stack Skill**: [`skills/abeta-ecosystem/SKILL.md`](skills/abeta-ecosystem/SKILL.md)
+- **Multi-IDE & Multi-Agent Setup Guide**: [`docs/IDE_AND_AI_SETUP.md`](docs/IDE_AND_AI_SETUP.md) (Codex, Claude Code, Gemini/Antigravity, Cursor, Windsurf, Copilot/VS Code, Junie, OpenCode)
+- **AI Agent Entrypoints**: [`AGENTS.md`](AGENTS.md) · [`CLAUDE.md`](CLAUDE.md) · [`GEMINI.md`](GEMINI.md) · [`llms.txt`](llms.txt) · [`llms-full.txt`](llms-full.txt)
+- **Portable AI-DLC Skills (6)**: [`skills/abeta-ecosystem/SKILL.md`](skills/abeta-ecosystem/SKILL.md) · [`abeta-aidlc-grounding`](skills/abeta-aidlc-grounding/SKILL.md) · [`abeta-aidlc-wire-parity`](skills/abeta-aidlc-wire-parity/SKILL.md) · [`abeta-aidlc-evals-harness`](skills/abeta-aidlc-evals-harness/SKILL.md) · [`abeta-aidlc-release-protocol`](skills/abeta-aidlc-release-protocol/SKILL.md) · [`abeta-aidlc-push-fullstack`](skills/abeta-aidlc-push-fullstack/SKILL.md)
 - **Latest AI-DLC Eval Scorecard**: [`evals/reports/latest-eval-report.md`](evals/reports/latest-eval-report.md)
 
 ---
@@ -54,7 +55,10 @@ python3 ./evals/run_evals.py --write-report
 ./harness/check_hygiene.sh
 python3 -m unittest discover -s tests -v
 
-# 6. Connect any MCP-compatible IDE/Agent to the Federated Ecosystem MCP Server
+# 6. Install all 6 portable AI-DLC skills into Codex, Claude Code, Gemini, Antigravity, or Cursor
+./scripts/install_skills.sh all
+
+# 7. Connect any MCP-compatible IDE/Agent to the Federated Ecosystem MCP Server
 python3 ./mcp/server.py
 ```
 

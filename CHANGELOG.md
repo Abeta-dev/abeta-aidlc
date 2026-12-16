@@ -4,6 +4,29 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-16
+
+### Added
+- **5 New Cross-Repo Portable AI-DLC Skills (`skills/*/SKILL.md`, 6 Hub Skills Total)**:
+  - `skills/abeta-aidlc-grounding/SKILL.md`: Mandatory 6-step grounding order & anti-hallucination MCP lookup workflow.
+  - `skills/abeta-aidlc-wire-parity/SKILL.md`: Contract-first cross-language evolution playbook across Go, TypeScript & Kotlin (`push-wire-v1` & `sdui-wire-v1`).
+  - `skills/abeta-aidlc-evals-harness/SKILL.md`: Deterministic Routing, RAG Recall@5/MRR, and Adversarial Guardrail eval authoring & drift auditing.
+  - `skills/abeta-aidlc-release-protocol/SKILL.md`: End-to-end PR review, `/impeccable`, docs/CodeGraph/`llms*.txt`, SemVer tag, multi-registry verification & `graphify-out/` protocol.
+  - `skills/abeta-aidlc-push-fullstack/SKILL.md`: Full-stack Push Notifications (W3C VAPID, FCM HTTP v1, Direct APNs `.p8`) & SSE Inbox wiring across `go-app-kit@v0.12.0`, `sdui-bff@v0.7.0`, `@abeta.dev/push@0.26.0`, and `kmp :push@0.12.0`.
+- **Universal Multi-IDE & Multi-Agent Support (8 AI IDEs/CLIs)**:
+  - **OpenAI Codex CLI**: `.codex/config.toml` (native `mcp_servers.abeta_aidlc` stdio config) & `.codex/AGENTS.md`.
+  - **Claude Code**: `.mcp.json`, `.claude/settings.json`, and slash commands `/aidlc-check` & `/aidlc-route` (`.claude/commands/`).
+  - **Google Gemini CLI & Antigravity**: `.gemini/settings.json`, upgraded `GEMINI.md`, and `.agent/workflows/aidlc-verify.md`.
+  - **Cursor**: `.cursor/rules/00-abeta-aidlc-core.mdc` (`alwaysApply: true`) & `.cursor/mcp.json`.
+  - **Windsurf**: `.windsurfrules`.
+  - **GitHub Copilot & VS Code**: `.vscode/mcp.json`, `.github/instructions/aidlc-guardrails.instructions.md`, and custom agents `@aidlc-architect` & `@aidlc-evaluator` (`.github/agents/`).
+  - **JetBrains Junie & OpenCode**: `.junie/guidelines.md` and `opencode.json`.
+  - Added portable global skill installer (`scripts/install_skills.sh`), unified setup guide (`docs/IDE_AND_AI_SETUP.md`), and automated JSON/TOML/YAML/frontmatter validation tests (`tests/test_ide_configs_and_skills.py`).
+
+### Changed
+- Upgraded `scripts/sync_ecosystem_graph.py` to index all 6 hub AI-DLC skills into `graph/ecosystem-context-graph.json` and `graph/rag-chunks.jsonl`.
+- Synchronized `v0.2.0` across `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `SECURITY.md`, `docs/*`, `docs/site/index.html`, `llms.txt` ↔ `docs/llms.txt`, and `llms-full.txt`.
+
 ## [0.1.0] - 2026-12-16
 
 ### Added

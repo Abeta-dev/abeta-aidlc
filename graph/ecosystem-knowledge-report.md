@@ -1,4 +1,4 @@
-# Abeta-dev Federated Ecosystem Knowledge Report (`v0.1.0`)
+# Abeta-dev Federated Ecosystem Knowledge Report (`v0.2.0`)
 
 Deterministic, 100% local-path-agnostic cross-repository Context Graph & Knowledge Graph spanning all **8 active `Abeta-dev` open-source repositories**.
 
@@ -8,10 +8,10 @@ Deterministic, 100% local-path-agnostic cross-repository Context Graph & Knowled
 | :--- | ---: |
 | **Active Repositories Federated** | `8` |
 | **Indexed Exported Symbols (`file:line`)** | `4394` |
-| **Portable Agent Skills (`SKILL.md`)** | `41` |
+| **Portable Agent Skills (`SKILL.md`)** | `46` |
 | **Canonical Cross-Repo Wire Contracts** | `2` |
 | **Cross-Repo Architectural Bridges** | `6` |
-| **Embedding-Ready RAG Chunks** | `150` |
+| **Embedding-Ready RAG Chunks** | `156` |
 
 ## 2. Repository Matrix & Symbol Coverage
 
