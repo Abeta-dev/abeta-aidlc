@@ -1,0 +1,22 @@
+[
+  { "id": "rag-001", "query": "NewWebPushSender", "expected_repo": "go-app-kit", "expected_symbol": "NewWebPushSender" },
+  { "id": "rag-002", "query": "NewAPNSSender", "expected_repo": "go-app-kit", "expected_symbol": "NewAPNSSender" },
+  { "id": "rag-003", "query": "WithPushAPNS", "expected_repo": "go-app-kit", "expected_symbol": "WithPushAPNS" },
+  { "id": "rag-004", "query": "EvaluateCascadeWithPush", "expected_repo": "go-app-kit", "expected_symbol": "EvaluateCascadeWithPush" },
+  { "id": "rag-005", "query": "NewFCMSender", "expected_repo": "go-app-kit", "expected_symbol": "NewFCMSender" },
+  { "id": "rag-006", "query": "NewKeyring", "expected_repo": "go-libs", "expected_symbol": "NewKeyring" },
+  { "id": "rag-007", "query": "ValidateGSTIN", "expected_repo": "go-fintech-india", "expected_symbol": "ValidateGSTIN" },
+  { "id": "rag-008", "query": "CalculateGST", "expected_repo": "go-fintech-india", "expected_symbol": "CalculateGST" },
+  { "id": "rag-009", "query": "WriteTallyVouchersXML", "expected_repo": "go-fintech-india", "expected_symbol": "WriteTallyVouchersXML" },
+  { "id": "rag-010", "query": "PGStore", "expected_repo": "sdui-bff", "expected_symbol": "PGStore" },
+  { "id": "rag-011", "query": "NewPGOutboxRelay", "expected_repo": "sdui-bff", "expected_symbol": "NewPGOutboxRelay" },
+  { "id": "rag-012", "query": "PushClient", "expected_repo": "react-libs", "expected_symbol": "PushClient" },
+  { "id": "rag-013", "query": "PushCoordinator", "expected_repo": "kmp", "expected_symbol": "PushCoordinator" },
+  { "id": "rag-014", "query": "UiPushPermissionBanner", "expected_repo": "kmp", "expected_symbol": "UiPushPermissionBanner" },
+  { "id": "rag-015", "query": "UiNotificationInboxRow", "expected_repo": "kmp", "expected_symbol": "UiNotificationInboxRow" },
+  { "id": "rag-016", "query": "FoldLedger", "expected_repo": "go-app-kit", "expected_symbol": "FoldLedger" },
+  { "id": "rag-017", "query": "SanitizeCSVCell", "expected_repo": "go-app-kit", "expected_symbol": "SanitizeCSVCell" },
+  { "id": "rag-018", "query": "NewPureGoRenderer", "expected_repo": "go-app-kit", "expected_symbol": "NewPureGoRenderer" },
+  { "id": "rag-019", "query": "push-wire-v1 apns_ios web_vapid", "expected_repo": "abeta-aidlc", "expected_symbol": "apns_ios" },
+  { "id": "rag-020", "query": "cloud-native-observability LGTM Grafana SLO", "expected_repo": "cloud-native-observability", "expected_symbol": "" }
+]

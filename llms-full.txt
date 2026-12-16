@@ -1,0 +1,111 @@
+# Abeta-dev AI-DLC Ecosystem Control Plane (Abeta-dev/abeta-aidlc@v0.1.0)
+
+> Single federated entrypoint for AI coding agents (Antigravity, Claude Code, Codex, Cursor, Windsurf, Copilot) spanning all 8 active Abeta-dev repositories (Go 1.26, Indian FinTech, Push/Outbox/PDF, SDUI BFF, Layout Engine, React 19, Kotlin Multiplatform/Compose, and LGTM Observability).
+
+## Mandatory 6-Step Grounding Order
+1. AGENTS.md
+2. Architecture Docs (docs/ARCHITECTURE.md or docs/architecture.md)
+3. Flow Docs (docs/FLOWS.md or docs/flows.md)
+4. Pattern Docs & Domain Skills (skills/*/SKILL.md)
+5. CodeGraph / Context Graph / llms.txt + local graphify-out/
+6. Targeted Source Reads Only for Verification
+
+## Active Ecosystem Repositories
+- **Abeta-dev/go-libs** (`v0.11.0`, `github.com/abeta-dev/go-libs`): 53 zero-business-logic foundational Go packages (100.0% statement coverage): resilience, concurrency, Gin/net/http middleware, SSE Hub, fieldcrypto, urlguard, piimask, sqlite, pgx db, RBAC, JWKS, OTel.
+- **Abeta-dev/go-fintech-india** (`v0.9.0`, `github.com/abeta-dev/go-fintech-india`): Zero-dependency Indian statutory & FinTech primitives (23 domain files, 318 exported symbols, 100.0% coverage): int64 paise Money, GST tax-split, TDS 194C-194R & Form 24Q, EPF/ESIC/Gratuity, Tally Prime XML, KYC validators (GSTIN/PAN/Aadhaar/IFSC/UPI), Indian PII scanner, and payment gateway webhooks.
+- **Abeta-dev/go-app-kit** (`v0.12.0`, `github.com/abeta-dev/go-app-kit`): 9 enterprise Go application workflow engines (100.0% coverage): transactional outbox, Chromium/pure-Go GST PDF invoices, multi-channel notifications (pure-stdlib Web Push RFC 8291/8292 VAPID, FCM HTTP v1, direct APNs HTTP/2 .p8, PushDispatcher, Resend/Brevo/SMTP/WhatsApp/DLT SMS/Slack/HMAC Webhooks/QuietHours/24h Cascade), partitioned audit, streaming CSV export, atomic/presigned storage, flock/Postgres scheduler, expirywatch & DPDP consent ledger.
+- **Abeta-dev/cloud-native-observability** (`v0.6.0`, `github.com/abeta-dev/cloud-native-observability`): Enterprise LGTM + OpenTelemetry Platform: OTel Collector (RE2 PII redaction, spanmetrics, servicegraph), Single-Node Host-Loopback VPS profile, 9 Grafana dashboards, Loki TSDB v13, Tempo, Promtool-verified SRE burn-rate alerts, ArgoCD App-of-Apps & 3-layer Terraform IaC.
+- **Abeta-dev/sdui-bff** (`v0.7.0`, `github.com/abeta-dev/sdui-bff`): Standalone Go 1.26 Clean Architecture SDUI Domain BFF powering 7 stateful Super-App verticals plus multi-platform Web Push/FCM/APNs registry, PostgreSQL pgx + fieldcrypto + consent + outbox persistence, durable Notification Inbox & live SSE stream.
+- **Abeta-dev/layout-engine** (`v0.5.2`, `github.com/abeta-dev/layout-engine`): Dynamic Server-Driven UI (SDUI) Layout Engine, Rule/Slotting/Schedule Resolver, Transformer, and Admin Studio powering runtime CMS hydration for Abeta SDUI BFF & KMP.
+- **Abeta-dev/react-libs** (`v0.26.0`, `@abeta.dev/react-libs`): Production-grade React 19 component library & enterprise design system (8 npm packages): @abeta.dev/ui, @abeta.dev/india, @abeta.dev/talent, @abeta.dev/auth, @abeta.dev/analytics, @abeta.dev/push (W3C VAPID + optional FCM + SW + SSE Notification Bell Inbox), @abeta.dev/mcp, and @abeta.dev/react-libs.
+- **Abeta-dev/kmp** (`v0.12.0`, `io.github.abeta-dev:bom`): Layered Kotlin Multiplatform + Compose Multiplatform Server-Driven UI (SDUI) & Wearable Kit (12 publishable modules + BOM + Version Catalog = 14 Maven Central artifacts, 37 stateless WCAG AA Compose atoms, 23 SDUI snippets, 18 ActionTypes, 21-story Wasm Storybook, Apple XCFrameworks + Abeta-dev/kmp-spm mirror).
+
+## Federated Artifacts, Harness & Evals
+- Context Graph JSON (`4394` symbols): `graph/ecosystem-context-graph.json`
+- RAG Corpus JSONL (`150` chunks): `graph/rag-chunks.jsonl`
+- Knowledge Report: `graph/ecosystem-knowledge-report.md`
+- Canonical Wire Contracts: `contracts/push-wire-v1.json`, `contracts/sdui-wire-v1.json`
+- Cross-Repo Wire-Parity Harness: `python3 ./harness/wire_parity_check.py`
+- AI-DLC Evaluation Suite: `python3 ./evals/run_evals.py`
+- Federated Stdio MCP Server: `python3 ./mcp/server.py`
+- Master Orchestrator Skill: `skills/abeta-ecosystem/SKILL.md`
+
+## Cross-Repo Architectural Bridges
+- `go-app-kit` -> `go-libs` (`urlguard + workerpool + fieldcrypto` / `go_module_dependency`): go-app-kit builds anti-SSRF push validation, bounded async notification fan-out, and encryption atop zero-business-logic go-libs primitives.
+- `sdui-bff` -> `go-app-kit` (`push-wire-v1 + outbox + consent` / `go_module_dependency`): sdui-bff wires go-app-kit/notifications (WebPush/FCM/APNs), go-app-kit/consent receipts, and go-app-kit/outbox relay.
+- `react-libs` -> `sdui-bff` (`push-wire-v1` / `http_sse_wire_contract`): @abeta.dev/push consumes /api/v1/push/*, /api/v1/notifications/*, and /api/v1/notifications/stream SSE with identical JSON contracts.
+- `kmp` -> `sdui-bff` (`push-wire-v1 + sdui-wire-v1` / `http_sse_wire_contract`): kmp :push and :sdui-layout consume identical /api/v1/push/*, /api/v1/notifications/*, and SDUI v1 contracts.
+- `sdui-bff` -> `layout-engine` (`sdui-wire-v1` / `http_hydration_contract`): sdui-bff optionally hydrates SDUI screens from layout-engine with zero-dependency standalone fallback.
+- `sdui-bff` -> `cloud-native-observability` (`otlp-lgtm-v1` / `telemetry_contract`): Go services export OTLP traces/metrics/logs to cloud-native-observability LGTM stack with RE2 edge PII redaction.
+
+## Canonical Wire Contracts Summary
+### `push-wire-v1` (v1.0.0)
+```json
+{
+  "contract_id": "push-wire-v1",
+  "version": "1.0.0",
+  "max_payload_bytes": 4096,
+  "transports": [
+    "web_vapid",
+    "fcm_web",
+    "fcm_android",
+    "fcm_ios",
+    "apns_ios"
+  ],
+  "platforms": [
+    "web_desktop",
+    "web_android",
+    "web_ios_pwa",
+    "android",
+    "ios",
+    "desktop"
+  ],
+  "endpoints": [
+    "GET /api/v1/push/config",
+    "PUT /api/v1/push/devices",
+    "GET /api/v1/push/devices",
+    "DELETE /api/v1/push/devices/{deviceId}",
+    "GET /api/v1/push/preferences",
+    "PATCH /api/v1/push/preferences",
+    "GET /api/v1/notifications",
+    "POST /api/v1/notifications/read",
+    "GET /api/v1/notifications/stream",
+    "POST /api/v1/push/receipts",
+    "POST /api/v1/push/test"
+  ],
+  "implementations": {
+    "go-app-kit": "notifications/push_types.go",
+    "sdui-bff": "internal/domain/push.go",
+    "react-libs": "packages/push/src/types.ts",
+    "kmp": "kmp/push/src/commonMain/kotlin/dev/abeta/kmp/push/PushContracts.kt"
+  },
+  "security_invariants": [
+    "Web Push endpoints MUST be HTTPS port 443 validated via SSRF allowlist (go-libs/urlguard).",
+    "clickPath MUST be a relative app path starting with '/' and rejecting '//', backslashes, and control characters.",
+    "Push payload MUST NOT exceed 4096 bytes and MUST NOT contain lock-screen PII (OTPs, PAN/Aadhaar, balances).",
+    "Logout MUST revoke local subscription/token and DELETE /api/v1/push/devices/{deviceId}; backend enforces UNIQUE(tenant_id, device_id)."
+  ]
+}
+```
+### `sdui-wire-v1` (v1.0.0)
+```json
+{
+  "contract_id": "sdui-wire-v1",
+  "version": "1.0.0",
+  "snippet_types_count": 23,
+  "action_types_count": 18,
+  "compose_atoms_count": 37,
+  "kmp_publishable_modules_count": 12,
+  "kmp_storybook_stories_count": 21,
+  "implementations": {
+    "kmp": "docs/codegraph/symbols.json",
+    "sdui-bff": "AGENTS.md",
+    "layout-engine": "AGENTS.md"
+  },
+  "invariants": [
+    "TrackingContract.properties MUST contain string values only (Map<String, String>) for kotlinx.serialization parity.",
+    "Every PageResponse MUST carry deterministic component IDs normalized via snippets.EnsureComponentIDs.",
+    "ActionTypes and SnippetTypes MUST maintain 1:1 wire parity between KMP and Go BFF."
+  ]
+}
+```

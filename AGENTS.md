@@ -1,0 +1,57 @@
+# Abeta-dev AI-DLC Control Plane — Agent Instructions (`AGENTS.md`)
+
+`Abeta-dev/abeta-aidlc` (`v0.1.0`) is the **central federated AI-DLC (AI-Driven Development Life Cycle) Control Plane** unifying all **8 active `Abeta-dev` open-source repositories** with a deterministic Context Graph, Knowledge Graph report, RAG corpus (`graph/rag-chunks.jsonl`), cross-repo wire-parity harness, reusable CI guardrails, deterministic AI-DLC evaluation suite, and zero-dependency stdio MCP server (`mcp/server.py`).
+
+- **Master Ecosystem Skill**: [`skills/abeta-ecosystem/SKILL.md`](skills/abeta-ecosystem/SKILL.md)
+- **Federated Context Graph**: [`graph/ecosystem-context-graph.json`](graph/ecosystem-context-graph.json)
+- **Knowledge Report**: [`graph/ecosystem-knowledge-report.md`](graph/ecosystem-knowledge-report.md)
+- **Canonical Wire Contracts**: [`contracts/push-wire-v1.json`](contracts/push-wire-v1.json) · [`contracts/sdui-wire-v1.json`](contracts/sdui-wire-v1.json)
+
+---
+
+## 0. Mandatory 6-Step Grounding Order (Before Any Code Generation)
+
+Every AI coding agent (Antigravity, Claude Code, Codex, Cursor, Windsurf, Copilot) MUST follow this exact analysis order across all 8 Abeta-dev repositories:
+
+1. **`AGENTS.md`** — Match the target repository, canonical version, domain skill, and non-negotiable truth gates.
+2. **Architecture Docs** — Read `<repo>/docs/ARCHITECTURE.md` (or `docs/architecture.md`) and ADRs.
+3. **Flow Docs** — Read `<repo>/docs/FLOWS.md` (or `docs/flows.md`) for request, concurrency, and failure-handling paths.
+4. **Pattern Docs & Domain Skills** — Load the narrowest `<repo>/skills/*/SKILL.md` (or `skills/abeta-ecosystem/SKILL.md`).
+5. **CodeGraph / Context Graph & `llms.txt`** — Query `graph/ecosystem-context-graph.json`, `llms.txt`, `<repo>/docs/CODEGRAPH.md`, or `mcp/server.py` (`abeta_lookup_symbol`) to pinpoint exact `file:line` targets.
+6. **Targeted Source Reads Only for Verification** — Open raw source files solely to verify exact signatures, edge cases, and tests for the targets identified in Steps 1–5.
+
+---
+
+## 1. Anti-Drift Federated Control Plane Invariants
+
+1. **Single Source of Truth**: Never hand-copy library source code or per-repo prose into `abeta-aidlc`. Each active repo owns its own `llms.txt`, CodeGraph, OpenAPI, and skills; `scripts/sync_ecosystem_graph.py` ingests them deterministically.
+2. **100% Local-Path-Agnostic**: Zero machine-specific user/home filesystem paths may ever enter any tracked file, generated graph, or RAG chunk (enforced by `harness/check_hygiene.sh`).
+3. **Cross-Repo Wire Parity**: `contracts/push-wire-v1.json` (`web_vapid`, `fcm_web`, `fcm_android`, `fcm_ios`, `apns_ios`, 6 platforms, 4,096 B ceiling) and `contracts/sdui-wire-v1.json` (23 snippets, 18 actions, 37 Compose atoms, 12 KMP modules) MUST pass `python3 ./harness/wire_parity_check.py`.
+4. **AI-DLC Eval Floor**: Every PR MUST pass `python3 ./evals/run_evals.py` (`Routing >= 90%`, `RAG Recall@5 >= 95%`, `MRR >= 0.85`, `Guardrails = 100%`).
+
+---
+
+## 2. Ecosystem Routing Matrix (8 Active Repositories)
+
+| Repository | Canonical Release | Stack / Coordinates | Primary Scope |
+| :--- | :---: | :--- | :--- |
+| **`Abeta-dev/go-libs`** | `v0.11.0` | Go 1.26 (`github.com/abeta-dev/go-libs`) | 53 zero-business-logic foundational Go packages (`urlguard`, `fieldcrypto`, `sse.Hub`, `workerpool`, `ginmw`, `httpmw`, `piimask`, `sqlite`, `db`, `rbac`, `jwks`) |
+| **`Abeta-dev/go-fintech-india`** | `v0.9.0` | Go 1.26 (`github.com/abeta-dev/go-fintech-india`) | Zero-dep Indian FinTech & statutory engine (`Money`, GST, TDS 194C–194R & Form 24Q, EPF/ESIC/Gratuity, Tally XML, GSTIN/PAN/Aadhaar/IFSC/UPI, webhooks) |
+| **`Abeta-dev/go-app-kit`** | `v0.12.0` | Go 1.26 (`github.com/abeta-dev/go-app-kit`) | 9 enterprise Go workflow engines (`outbox`, `pdf`, `notifications` incl. Web Push VAPID + FCM HTTP v1 + Direct APNs `.p8` + `PushDispatcher`, `audit`, `export`, `storage`, `scheduler`, `expirywatch`, `consent`) |
+| **`Abeta-dev/cloud-native-observability`** | `v0.6.0` | OTel + LGTM + Terraform | OTel Collector PII redaction, Single-Node VPS profile, 9 Grafana dashboards, Loki TSDB v13, Tempo, Promtool SRE burn-rate alerts, ArgoCD & Terraform |
+| **`Abeta-dev/sdui-bff`** | `v0.7.0` | Go 1.26 (`github.com/abeta-dev/sdui-bff`) | Clean Architecture SDUI Domain BFF (7 verticals) + Postgres `pgx`/`fieldcrypto`/`consent`/`outbox` push store + Web Push/FCM/APNs + Notification Inbox & SSE |
+| **`Abeta-dev/layout-engine`** | `v0.5.2` | Go 1.26 (`github.com/abeta-dev/layout-engine`) | Dynamic SDUI Layout Engine, rule/slotting/schedule resolver & CMS hydration |
+| **`Abeta-dev/react-libs`** | `v0.26.0` | React 19 + TS (`@abeta.dev/*`, 8 npm pkgs) | `@abeta.dev/ui`, `india`, `talent`, `auth`, `analytics`, **`push`** (W3C VAPID + optional FCM + SW + SSE Bell Inbox), `mcp`, `react-libs` |
+| **`Abeta-dev/kmp`** | `v0.12.0` | KMP + Compose (`io.github.abeta-dev:*`, 14 Maven arts) | 12 publishable KMP modules (incl. **`:push`**) + BOM + Catalog, 37 WCAG AA Compose atoms, 21-story Wasm Storybook, Apple XCFrameworks & `Abeta-dev/kmp-spm@0.12.0` |
+
+---
+
+## 3. Verification Truth Gates
+
+```bash
+./harness/check_hygiene.sh
+python3 ./scripts/sync_ecosystem_graph.py --mode auto --check
+python3 ./harness/wire_parity_check.py --mode auto
+python3 ./evals/run_evals.py
+python3 -m unittest discover -s tests -v
+```

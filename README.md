@@ -1,0 +1,88 @@
+# Abeta-dev AI-DLC Control Plane (`abeta-aidlc` · `v0.1.0`)
+
+**Federated Context Graph, Knowledge Graph, Cross-Repo Wire-Parity Harness, Reusable Guardrails, Deterministic AI-DLC Evals, and Zero-Dependency MCP Server** unifying all **8 active `Abeta-dev` open-source repositories**.
+
+- **Interactive Portal & Graph Explorer**: [`abeta-dev.github.io/abeta-aidlc`](https://abeta-dev.github.io/abeta-aidlc/)
+- **AI Agent Entrypoint**: [`AGENTS.md`](AGENTS.md) · [`llms.txt`](llms.txt) · [`llms-full.txt`](llms-full.txt)
+- **Master Cross-Stack Skill**: [`skills/abeta-ecosystem/SKILL.md`](skills/abeta-ecosystem/SKILL.md)
+- **Latest AI-DLC Eval Scorecard**: [`evals/reports/latest-eval-report.md`](evals/reports/latest-eval-report.md)
+
+---
+
+## Why a Federated AI-DLC Control Plane?
+
+When an engineering ecosystem spans **Go 1.26 backend libraries**, **Indian FinTech statutory engines**, **React 19 TypeScript packages**, **Kotlin Multiplatform + Compose Multiplatform**, **Server-Driven UI**, and **OpenTelemetry/LGTM observability**, individual repo docs alone cannot prevent:
+- **Cross-repo wire drift** (e.g. a new push transport like `apns_ios` added in Go but missed in TypeScript or Kotlin).
+- **Agent hallucinations & primitive reinvention** (an AI agent writing a custom retry loop, barrel-importing `@abeta.dev/ui`, or picking deprecated `WkhtmlRenderer`).
+- **Stale context & local-path leakage** across RAG indexes and knowledge graphs.
+
+`Abeta-dev/abeta-aidlc` solves this without duplicating source code: each library remains the single source of truth for its own `llms.txt`, AST CodeGraph, OpenAPI, and skills, while this hub **federates, verifies, evaluates, and serves** them through one zero-dependency control plane.
+
+---
+
+## Active Ecosystem Matrix (`registry/repos.json`)
+
+| Repository | Canonical Release | Stack / Registry | Scope |
+| :--- | :---: | :--- | :--- |
+| [`Abeta-dev/go-libs`](https://github.com/Abeta-dev/go-libs) | **`v0.11.0`** | Go 1.26 (`proxy.golang.org`) | 53 zero-business-logic foundational Go packages (`100.0%` coverage) |
+| [`Abeta-dev/go-fintech-india`](https://github.com/Abeta-dev/go-fintech-india) | **`v0.9.0`** | Go 1.26 (`proxy.golang.org`) | 23 Indian statutory & FinTech domain files (`318` symbols, `100.0%` coverage) |
+| [`Abeta-dev/go-app-kit`](https://github.com/Abeta-dev/go-app-kit) | **`v0.12.0`** | Go 1.26 (`proxy.golang.org`) | 9 enterprise Go workflow engines incl. W3C Web Push, FCM HTTP v1 & Direct APNs `.p8` (`100.0%` coverage) |
+| [`Abeta-dev/cloud-native-observability`](https://github.com/Abeta-dev/cloud-native-observability) | **`v0.6.0`** | OTel + LGTM + Terraform | OTel PII redaction, Single-Node VPS LGTM, 9 Grafana dashboards, SRE burn-rate SLO alerts |
+| [`Abeta-dev/sdui-bff`](https://github.com/Abeta-dev/sdui-bff) | **`v0.7.0`** | Go 1.26 (`proxy.golang.org`) | Clean Architecture SDUI Domain BFF (7 verticals) + Postgres `pgx`/`fieldcrypto`/`consent`/`outbox` Push & SSE Inbox |
+| [`Abeta-dev/layout-engine`](https://github.com/Abeta-dev/layout-engine) | **`v0.5.2`** | Go 1.26 (`proxy.golang.org`) | Dynamic SDUI CMS, targeting rules, slotting & schedule hydration |
+| [`Abeta-dev/react-libs`](https://github.com/Abeta-dev/react-libs) | **`v0.26.0`** | React 19 + TS (`npm`, 8 pkgs) | `@abeta.dev/{ui,india,talent,auth,analytics,push,mcp,react-libs}` with Sigstore provenance |
+| [`Abeta-dev/kmp`](https://github.com/Abeta-dev/kmp) | **`v0.12.0`** | KMP + Compose (`Maven Central`, 14 arts + `kmp-spm@0.12.0`) | 12 publishable KMP modules (incl. `:push`), 37 WCAG AA Compose atoms, 21-story Wasm Storybook, Apple XCFrameworks |
+
+---
+
+## Quickstart (Zero External Dependencies — Python 3.10+ Stdlib Only)
+
+```bash
+# 1. Sync federated Context Graph, Knowledge Report, RAG JSONL & unified llms*.txt
+python3 ./scripts/sync_ecosystem_graph.py --mode auto
+
+# 2. Verify cross-repo wire parity (push-wire-v1 + sdui-wire-v1)
+python3 ./harness/wire_parity_check.py --mode auto
+
+# 3. Verify live GitHub Releases & public registry parity (Go Proxy / npm / Maven Central / SwiftPM)
+python3 ./harness/check_ecosystem_drift.py
+
+# 4. Run deterministic AI-DLC Evals (Routing, RAG Recall@5 & MRR, Adversarial Guardrails)
+python3 ./evals/run_evals.py --write-report
+
+# 5. Run hygiene, path-leak & MCP unit tests
+./harness/check_hygiene.sh
+python3 -m unittest discover -s tests -v
+
+# 6. Connect any MCP-compatible IDE/Agent to the Federated Ecosystem MCP Server
+python3 ./mcp/server.py
+```
+
+---
+
+## Repository Layout
+
+```text
+abeta-aidlc/
+├── registry/repos.json                 # Single declarative manifest of all 8 active Abeta-dev repos & bridges
+├── contracts/
+│   ├── push-wire-v1.json               # Frozen Push & Inbox wire contract across Go, TS & KMP
+│   └── sdui-wire-v1.json               # Frozen SDUI v1 wire contract across KMP, sdui-bff & layout-engine
+├── graph/
+│   ├── ecosystem-context-graph.json    # Federated multi-repo Context Graph (nodes, edges & file:line symbols)
+│   ├── ecosystem-knowledge-report.md   # Architectural hub & cross-repo bridge summary
+│   └── rag-chunks.jsonl                # Embedding-ready cross-repo RAG corpus
+├── harness/
+│   ├── wire_parity_check.py            # Automated Go <-> TypeScript <-> Kotlin contract verifier
+│   ├── check_ecosystem_drift.py        # Live GitHub Release & public registry drift detector
+│   └── check_hygiene.sh                # Local-path, secret, llms.txt parity & version lock-step gate
+├── evals/
+│   ├── datasets/                       # Routing (12), RAG Retrieval (20) & Adversarial Guardrail (12) datasets
+│   ├── run_evals.py                    # Deterministic AI-DLC eval runner with strict CI gates
+│   └── reports/                        # Generated latest-eval-report.{json,md}
+├── mcp/server.py                       # Pure-stdlib JSON-RPC 2.0 stdio MCP server (5 grounding tools)
+├── scripts/sync_ecosystem_graph.py     # Local/remote federated graph & llms*.txt builder
+├── skills/abeta-ecosystem/SKILL.md     # Portable master Agent Skill across all 8 repos
+├── docs/                               # Architecture, Flows, Patterns, AI-DLC Methodology & GitHub Pages portal
+└── .github/workflows/                  # CI Quality Gate, Nightly Drift Sync, Pages Deploy, Release & Reusable Gate
+```

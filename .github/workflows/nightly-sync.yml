@@ -1,0 +1,25 @@
+name: Nightly Ecosystem Drift & Eval Audit
+
+on:
+  schedule:
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ecosystem-drift-and-evals:
+    name: Live Release, Registry & Wire-Parity Drift Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check live GitHub Releases & public registries across all 8 repos
+        run: python3 ./harness/check_ecosystem_drift.py
+      - name: Check cross-repo wire parity against live upstream main branches
+        run: python3 ./harness/wire_parity_check.py --mode remote
+      - name: Re-run AI-DLC evaluation suite
+        run: python3 ./evals/run_evals.py

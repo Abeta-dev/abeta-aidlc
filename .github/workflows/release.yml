@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Verify & Publish GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run full verification gates before release
+        run: |
+          chmod +x ./harness/check_hygiene.sh
+          ./harness/check_hygiene.sh
+          python3 ./harness/wire_parity_check.py --mode remote
+          python3 ./evals/run_evals.py
+          python3 -m unittest discover -s tests -v
+      - name: Extract changelog notes for tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          tag = os.environ["TAG"].lstrip("v")
+          text = Path("CHANGELOG.md").read_text(encoding="utf-8")
+          m = re.search(rf"^## \[{re.escape(tag)}\].*?(?=^## \[|\Z)", text, re.M | re.S)
+          notes = m.group(0).strip() if m else f"Release v{tag}"
+          Path("release-notes.md").write_text(notes + "\n", encoding="utf-8")
+          PY
+      - name: Create or update GitHub Release with federated Context Graph & RAG corpus assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "${TAG}" \
+            graph/ecosystem-context-graph.json \
+            graph/rag-chunks.jsonl \
+            graph/ecosystem-knowledge-report.md \
+            evals/reports/latest-eval-report.json \
+            --title "Abeta-dev AI-DLC Control Plane ${TAG}" \
+            --notes-file release-notes.md \
+            --latest

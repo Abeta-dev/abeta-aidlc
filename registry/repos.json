@@ -1,0 +1,321 @@
+{
+  "schema_version": "1.0.0",
+  "ecosystem": "Abeta-dev",
+  "hub_repo": "Abeta-dev/abeta-aidlc",
+  "hub_version": "v0.1.0",
+  "grounding_order": [
+    "AGENTS.md",
+    "Architecture Docs (docs/ARCHITECTURE.md or docs/architecture.md)",
+    "Flow Docs (docs/FLOWS.md or docs/flows.md)",
+    "Pattern Docs & Domain Skills (skills/*/SKILL.md)",
+    "CodeGraph / Context Graph / llms.txt + local graphify-out/",
+    "Targeted Source Reads Only for Verification"
+  ],
+  "repositories": [
+    {
+      "id": "go-libs",
+      "repo": "Abeta-dev/go-libs",
+      "layer": "foundation-go",
+      "stack": "go",
+      "toolchain": "Go 1.26.0",
+      "version": "v0.11.0",
+      "local_rel_path": "../go-backend-libraries/go-libs",
+      "module": "github.com/abeta-dev/go-libs",
+      "summary": "53 zero-business-logic foundational Go packages (100.0% statement coverage): resilience, concurrency, Gin/net/http middleware, SSE Hub, fieldcrypto, urlguard, piimask, sqlite, pgx db, RBAC, JWKS, OTel.",
+      "metrics": {
+        "packages": 53,
+        "coverage_percent": 100.0,
+        "skills": 5
+      },
+      "artifacts": {
+        "llms_txt": "llms.txt",
+        "codegraph_md": "docs/CODEGRAPH.md",
+        "pages_url": "https://abeta-dev.github.io/go-libs/"
+      },
+      "registries": [
+        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-libs/@v/v0.11.0.info" }
+      ],
+      "skills": [
+        "go-libs",
+        "go-libs-resilience",
+        "go-libs-http-gin",
+        "go-libs-data-security",
+        "go-libs-foundation"
+      ],
+      "domains": ["resilience", "http", "gin", "sse", "security", "crypto", "ssrf", "sqlite", "postgres", "rbac", "jwks", "telemetry", "pii"],
+      "depends_on": []
+    },
+    {
+      "id": "go-fintech-india",
+      "repo": "Abeta-dev/go-fintech-india",
+      "layer": "domain-go",
+      "stack": "go",
+      "toolchain": "Go 1.26.0",
+      "version": "v0.9.0",
+      "local_rel_path": "../go-backend-libraries/go-fintech-india",
+      "module": "github.com/abeta-dev/go-fintech-india",
+      "summary": "Zero-dependency Indian statutory & FinTech primitives (23 domain files, 318 exported symbols, 100.0% coverage): int64 paise Money, GST tax-split, TDS 194C-194R & Form 24Q, EPF/ESIC/Gratuity, Tally Prime XML, KYC validators (GSTIN/PAN/Aadhaar/IFSC/UPI), Indian PII scanner, and payment gateway webhooks.",
+      "metrics": {
+        "domain_files": 23,
+        "exported_symbols": 318,
+        "coverage_percent": 100.0,
+        "skills": 4
+      },
+      "artifacts": {
+        "llms_txt": "llms.txt",
+        "codegraph_md": "docs/CODEGRAPH.md",
+        "pages_url": "https://abeta-dev.github.io/go-fintech-india/"
+      },
+      "registries": [
+        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-fintech-india/@v/v0.9.0.info" }
+      ],
+      "skills": [
+        "go-fintech-india",
+        "go-fintech-india-money-tax",
+        "go-fintech-india-kyc-statutory",
+        "go-fintech-india-payments-upi"
+      ],
+      "domains": ["india", "fintech", "gst", "tds", "gstin", "pan", "aadhaar", "ifsc", "upi", "epf", "esic", "tally", "razorpay", "cashfree", "phonepe"],
+      "depends_on": []
+    },
+    {
+      "id": "go-app-kit",
+      "repo": "Abeta-dev/go-app-kit",
+      "layer": "application-go",
+      "stack": "go",
+      "toolchain": "Go 1.26.0",
+      "version": "v0.12.0",
+      "local_rel_path": "../go-backend-libraries/go-app-kit",
+      "module": "github.com/abeta-dev/go-app-kit",
+      "summary": "9 enterprise Go application workflow engines (100.0% coverage): transactional outbox, Chromium/pure-Go GST PDF invoices, multi-channel notifications (pure-stdlib Web Push RFC 8291/8292 VAPID, FCM HTTP v1, direct APNs HTTP/2 .p8, PushDispatcher, Resend/Brevo/SMTP/WhatsApp/DLT SMS/Slack/HMAC Webhooks/QuietHours/24h Cascade), partitioned audit, streaming CSV export, atomic/presigned storage, flock/Postgres scheduler, expirywatch & DPDP consent ledger.",
+      "metrics": {
+        "packages": 9,
+        "coverage_percent": 100.0,
+        "skills": 10
+      },
+      "artifacts": {
+        "llms_txt": "llms.txt",
+        "codegraph_md": "docs/CODEGRAPH.md",
+        "pages_url": "https://abeta-dev.github.io/go-app-kit/"
+      },
+      "registries": [
+        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/@v/v0.12.0.info" }
+      ],
+      "skills": [
+        "go-app-kit",
+        "go-app-kit-outbox",
+        "go-app-kit-pdf",
+        "go-app-kit-notifications",
+        "go-app-kit-audit",
+        "go-app-kit-export",
+        "go-app-kit-storage",
+        "go-app-kit-scheduler",
+        "go-app-kit-expirywatch",
+        "go-app-kit-consent"
+      ],
+      "domains": ["outbox", "pdf", "invoice", "notifications", "push", "webpush", "vapid", "fcm", "apns", "audit", "csv", "storage", "scheduler", "expiry", "consent", "dpdp"],
+      "depends_on": ["go-libs", "go-fintech-india"]
+    },
+    {
+      "id": "cloud-native-observability",
+      "repo": "Abeta-dev/cloud-native-observability",
+      "layer": "observability-infra",
+      "stack": "observability",
+      "toolchain": "OTel + LGTM + Terraform",
+      "version": "v0.6.0",
+      "local_rel_path": "../go-backend-libraries/cloud-native-observability",
+      "module": "github.com/abeta-dev/cloud-native-observability",
+      "summary": "Enterprise LGTM + OpenTelemetry Platform: OTel Collector (RE2 PII redaction, spanmetrics, servicegraph), Single-Node Host-Loopback VPS profile, 9 Grafana dashboards, Loki TSDB v13, Tempo, Promtool-verified SRE burn-rate alerts, ArgoCD App-of-Apps & 3-layer Terraform IaC.",
+      "metrics": {
+        "dashboards": 9,
+        "coverage_percent": 100.0,
+        "skills": 4
+      },
+      "artifacts": {
+        "llms_txt": "llms.txt",
+        "codegraph_md": "docs/CODEGRAPH.md",
+        "pages_url": "https://abeta-dev.github.io/cloud-native-observability/"
+      },
+      "registries": [],
+      "skills": [
+        "cloud-native-observability",
+        "cno-otel-lgtm-stack",
+        "cno-sre-slo-alerting",
+        "cno-gitops-terraform"
+      ],
+      "domains": ["observability", "opentelemetry", "prometheus", "grafana", "loki", "tempo", "slo", "alerts", "argocd", "terraform"],
+      "depends_on": ["go-libs"]
+    },
+    {
+      "id": "sdui-bff",
+      "repo": "Abeta-dev/sdui-bff",
+      "layer": "runtime-bff",
+      "stack": "go",
+      "toolchain": "Go 1.26.0",
+      "version": "v0.7.0",
+      "local_rel_path": "../sdui-bff",
+      "module": "github.com/abeta-dev/sdui-bff",
+      "summary": "Standalone Go 1.26 Clean Architecture SDUI Domain BFF powering 7 stateful Super-App verticals plus multi-platform Web Push/FCM/APNs registry, PostgreSQL pgx + fieldcrypto + consent + outbox persistence, durable Notification Inbox & live SSE stream.",
+      "metrics": {
+        "verticals": 7,
+        "skills": 1
+      },
+      "artifacts": {
+        "llms_txt": "llms.txt",
+        "llms_full_txt": "llms-full.txt"
+      },
+      "registries": [
+        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/sdui-bff/@v/v0.7.0.info" }
+      ],
+      "skills": ["abeta-sdui-bff"],
+      "domains": ["sdui", "bff", "push", "inbox", "sse", "postgres", "verticals", "openapi"],
+      "depends_on": ["go-libs", "go-app-kit", "kmp", "layout-engine"]
+    },
+    {
+      "id": "layout-engine",
+      "repo": "Abeta-dev/layout-engine",
+      "layer": "sdui-cms",
+      "stack": "go",
+      "toolchain": "Go 1.26.0",
+      "version": "v0.5.2",
+      "local_rel_path": "../layout-engine",
+      "module": "github.com/abeta-dev/layout-engine",
+      "summary": "Dynamic Server-Driven UI (SDUI) Layout Engine, Rule/Slotting/Schedule Resolver, Transformer, and Admin Studio powering runtime CMS hydration for Abeta SDUI BFF & KMP.",
+      "metrics": {
+        "skills": 1
+      },
+      "artifacts": {
+        "llms_txt": "llms.txt"
+      },
+      "registries": [
+        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/layout-engine/@v/v0.5.2.info" }
+      ],
+      "skills": ["abeta-layout-engine"],
+      "domains": ["sdui", "layout", "cms", "targeting", "rules", "slotting", "scheduling"],
+      "depends_on": ["go-libs", "kmp"]
+    },
+    {
+      "id": "react-libs",
+      "repo": "Abeta-dev/react-libs",
+      "layer": "web-frontend",
+      "stack": "typescript-react",
+      "toolchain": "React 19 + TypeScript 5 + Tailwind v4",
+      "version": "v0.26.0",
+      "local_rel_path": "../react-libs",
+      "module": "@abeta.dev/react-libs",
+      "summary": "Production-grade React 19 component library & enterprise design system (8 npm packages): @abeta.dev/ui, @abeta.dev/india, @abeta.dev/talent, @abeta.dev/auth, @abeta.dev/analytics, @abeta.dev/push (W3C VAPID + optional FCM + SW + SSE Notification Bell Inbox), @abeta.dev/mcp, and @abeta.dev/react-libs.",
+      "metrics": {
+        "packages": 8,
+        "skills": 8
+      },
+      "artifacts": {
+        "llms_txt": "llms.txt",
+        "llms_full_txt": "public/llms-full.txt",
+        "context_graph_json": "public/context-graph.json",
+        "rag_chunks_jsonl": "public/rag-chunks.jsonl",
+        "pages_url": "https://abeta-dev.github.io/react-libs/"
+      },
+      "registries": [
+        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/push/0.26.0" },
+        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/ui/0.26.0" },
+        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/mcp/0.26.0" }
+      ],
+      "skills": [
+        "react-libs",
+        "react-libs-ui",
+        "react-libs-india",
+        "react-libs-talent",
+        "react-libs-auth",
+        "react-libs-analytics",
+        "react-libs-push",
+        "react-libs-mcp"
+      ],
+      "domains": ["react", "ui", "tailwind", "radix", "wcag", "india", "talent", "auth", "analytics", "push", "pwa", "service-worker", "inbox", "mcp"],
+      "depends_on": ["sdui-bff"]
+    },
+    {
+      "id": "kmp",
+      "repo": "Abeta-dev/kmp",
+      "layer": "native-multiplatform",
+      "stack": "kotlin-kmp",
+      "toolchain": "Kotlin Multiplatform + Compose Multiplatform + Go 1.26 BFF",
+      "version": "v0.12.0",
+      "local_rel_path": "../kmp",
+      "module": "io.github.abeta-dev:bom",
+      "summary": "Layered Kotlin Multiplatform + Compose Multiplatform Server-Driven UI (SDUI) & Wearable Kit (12 publishable modules + BOM + Version Catalog = 14 Maven Central artifacts, 37 stateless WCAG AA Compose atoms, 23 SDUI snippets, 18 ActionTypes, 21-story Wasm Storybook, Apple XCFrameworks + Abeta-dev/kmp-spm mirror).",
+      "metrics": {
+        "modules": 12,
+        "maven_artifacts": 14,
+        "compose_atoms": 37,
+        "storybook_stories": 21,
+        "skills": 10
+      },
+      "artifacts": {
+        "llms_txt": "llms.txt",
+        "llms_full_txt": "llms-full.txt",
+        "codegraph_symbols_json": "docs/codegraph/symbols.json",
+        "pages_url": "https://abeta-dev.github.io/kmp/"
+      },
+      "registries": [
+        { "kind": "maven_central", "url": "https://repo1.maven.org/maven2/io/github/abeta-dev/push/0.12.0/push-0.12.0.pom" },
+        { "kind": "maven_central", "url": "https://repo1.maven.org/maven2/io/github/abeta-dev/bom/0.12.0/bom-0.12.0.pom" },
+        { "kind": "swiftpm_mirror", "url": "https://api.github.com/repos/Abeta-dev/kmp-spm/git/ref/tags/0.12.0" }
+      ],
+      "skills": [
+        "abeta-kmp-kit",
+        "abeta-kmp-architecture",
+        "abeta-kmp-atomic",
+        "abeta-kmp-cicd",
+        "abeta-kmp-demo",
+        "abeta-kmp-platforms",
+        "abeta-kmp-usage"
+      ],
+      "domains": ["kmp", "kotlin", "compose", "android", "ios", "watchos", "macos", "wasm", "sdui", "push", "storybook", "swiftpm"],
+      "depends_on": ["sdui-bff"]
+    }
+  ],
+  "cross_repo_bridges": [
+    {
+      "from": "go-app-kit",
+      "to": "go-libs",
+      "contract": "urlguard + workerpool + fieldcrypto",
+      "kind": "go_module_dependency",
+      "description": "go-app-kit builds anti-SSRF push validation, bounded async notification fan-out, and encryption atop zero-business-logic go-libs primitives."
+    },
+    {
+      "from": "sdui-bff",
+      "to": "go-app-kit",
+      "contract": "push-wire-v1 + outbox + consent",
+      "kind": "go_module_dependency",
+      "description": "sdui-bff wires go-app-kit/notifications (WebPush/FCM/APNs), go-app-kit/consent receipts, and go-app-kit/outbox relay."
+    },
+    {
+      "from": "react-libs",
+      "to": "sdui-bff",
+      "contract": "push-wire-v1",
+      "kind": "http_sse_wire_contract",
+      "description": "@abeta.dev/push consumes /api/v1/push/*, /api/v1/notifications/*, and /api/v1/notifications/stream SSE with identical JSON contracts."
+    },
+    {
+      "from": "kmp",
+      "to": "sdui-bff",
+      "contract": "push-wire-v1 + sdui-wire-v1",
+      "kind": "http_sse_wire_contract",
+      "description": "kmp :push and :sdui-layout consume identical /api/v1/push/*, /api/v1/notifications/*, and SDUI v1 contracts."
+    },
+    {
+      "from": "sdui-bff",
+      "to": "layout-engine",
+      "contract": "sdui-wire-v1",
+      "kind": "http_hydration_contract",
+      "description": "sdui-bff optionally hydrates SDUI screens from layout-engine with zero-dependency standalone fallback."
+    },
+    {
+      "from": "sdui-bff",
+      "to": "cloud-native-observability",
+      "contract": "otlp-lgtm-v1",
+      "kind": "telemetry_contract",
+      "description": "Go services export OTLP traces/metrics/logs to cloud-native-observability LGTM stack with RE2 edge PII redaction."
+    }
+  ]
+}

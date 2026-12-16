@@ -1,0 +1,37 @@
+name: Reusable Hygiene & Local-Path Guardrail
+
+on:
+  workflow_call:
+    inputs:
+      check_llms_parity:
+        description: "Verify llms.txt and docs/llms.txt are byte-for-byte identical when both exist"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene-gate:
+    name: Abeta AI-DLC Hygiene & Path-Agnostic Gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify zero hardcoded local machine paths in tracked files
+        run: |
+          set -euo pipefail
+          REGEX='(/Users/[A-Za-z0-9._-]+/|/home/[A-Za-z0-9._-]+/|C:[\\/]Users[\\/]|~/Documents|~/Downloads)'
+          HITS="$(git ls-files | grep -Ev '(check_hygiene|check_docs_guardrails|check_version|guardrail_evals|\.(png|jpg|jpeg|gif|ico|woff2|pdf|zip))$' | xargs -r grep -nE "${REGEX}" || true)"
+          if [ -n "${HITS}" ]; then
+            echo "Hardcoded local machine path(s) detected:" >&2
+            printf '%s\n' "${HITS}" >&2
+            exit 1
+          fi
+          echo "PASS: 0 local machine path leaks across tracked files."
+      - name: Verify llms.txt <-> docs/llms.txt parity
+        if: inputs.check_llms_parity == true
+        run: |
+          if [ -f "llms.txt" ] && [ -f "docs/llms.txt" ]; then
+            cmp -s "llms.txt" "docs/llms.txt" || { echo "llms.txt and docs/llms.txt drifted!" >&2; exit 1; }
+            echo "PASS: llms.txt <-> docs/llms.txt byte-for-byte identical."
+          fi

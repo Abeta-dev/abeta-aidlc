@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abeta-dev AI-DLC Control Plane · v0.1.0</title>
+  <meta name="description" content="Federated Context Graph, Knowledge Graph, cross-repo wire-parity harness, deterministic AI-DLC evals, and stdio MCP server across all 8 active Abeta-dev repositories.">
+  <style>
+    :root {
+      --bg: #0c1117;
+      --surface: #141b24;
+      --surface-alt: #1b2430;
+      --border: #2a3647;
+      --text: #e6edf3;
+      --muted: #9ba8b8;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: #34d399; text-decoration: none; }
+    a:hover, a:focus-visible { text-decoration: underline; outline: 2px solid var(--accent); outline-offset: 2px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.25rem 1.5rem;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 700; font-size: 1.1rem; }
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.92rem; }
+    main { padding: 2.5rem 0 4rem; }
+    h1 { font-size: clamp(1.85rem, 3.2vw, 2.55rem); line-height: 1.2; margin: 0 0 0.75rem; letter-spacing: -0.02em; }
+    .lead { color: var(--muted); max-width: 72ch; font-size: 1.05rem; margin: 0 0 1.75rem; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 2.5rem;
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+    .metric-val { font-family: var(--mono); font-size: 1.55rem; font-weight: 700; color: var(--text); }
+    .metric-label { font-size: 0.84rem; color: var(--muted); margin-top: 0.2rem; }
+    h2 { font-size: 1.35rem; margin: 2.5rem 0 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.45rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .filter-btn {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.45rem 0.85rem;
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #6ee7b7;
+    }
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+    .card-title { font-weight: 700; font-size: 1rem; }
+    .card-meta { font-family: var(--mono); font-size: 0.78rem; color: var(--amber); }
+    .card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .links-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: auto; padding-top: 0.4rem; font-size: 0.84rem; font-family: var(--mono); }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      color: #d2dce6;
+    }
+    .artifacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.9rem;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <div class="brand">
+        <span>Abeta-dev AI-DLC Control Plane</span>
+        <span class="pill">v0.1.0</span>
+      </div>
+      <nav aria-label="Primary navigation">
+        <a href="https://github.com/Abeta-dev/abeta-aidlc">GitHub</a>
+        <a href="./llms.txt">llms.txt</a>
+        <a href="./graph/ecosystem-context-graph.json">Context Graph JSON</a>
+        <a href="./graph/rag-chunks.jsonl">RAG Corpus</a>
+        <a href="./evals/latest-eval-report.json">Eval Report</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Federated Context Graph, Harness &amp; AI-DLC Evals</h1>
+    <p class="lead">
+      Single zero-drift AI-DLC Control Plane spanning all <strong>8 active Abeta-dev repositories</strong> across Go 1.26, Indian FinTech, Multi-Platform Push (Web Push VAPID, FCM HTTP v1 &amp; Direct APNs .p8), React 19, Kotlin Multiplatform/Compose, SDUI, and OpenTelemetry/LGTM observability.
+    </p>
+
+    <section class="metrics" aria-label="Ecosystem summary metrics">
+      <div class="metric"><div class="metric-val">8</div><div class="metric-label">Active Repositories</div></div>
+      <div class="metric"><div class="metric-val" id="sym-count">4,394</div><div class="metric-label">Indexed AST Symbols</div></div>
+      <div class="metric"><div class="metric-val">44</div><div class="metric-label">Deterministic AI-DLC Evals</div></div>
+      <div class="metric"><div class="metric-val">2</div><div class="metric-label">Frozen Wire Contracts</div></div>
+      <div class="metric"><div class="metric-val">0</div><div class="metric-label">Local Path Leaks</div></div>
+    </section>
+
+    <section aria-labelledby="repos-heading">
+      <h2 id="repos-heading">Active Abeta-dev Ecosystem Matrix</h2>
+      <div class="filters" role="group" aria-label="Filter repositories by stack">
+        <button type="button" class="filter-btn" data-stack="all" aria-pressed="true">All (8)</button>
+        <button type="button" class="filter-btn" data-stack="go" aria-pressed="false">Go 1.26 (5)</button>
+        <button type="button" class="filter-btn" data-stack="typescript-react" aria-pressed="false">React 19 (1)</button>
+        <button type="button" class="filter-btn" data-stack="kotlin-kmp" aria-pressed="false">KMP / Compose (1)</button>
+        <button type="button" class="filter-btn" data-stack="observability" aria-pressed="false">Observability (1)</button>
+      </div>
+      <div class="repo-grid" id="repo-grid">
+        <article class="card" data-stack="go">
+          <div class="card-head"><span class="card-title">Abeta-dev/go-libs</span><span class="card-meta">v0.11.0</span></div>
+          <p>53 zero-business-logic foundational Go packages (100.0% coverage): urlguard, fieldcrypto, sse.Hub, workerpool, ginmw, httpmw, piimask, sqlite, RBAC, JWKS.</p>
+          <div class="links-row"><a href="https://github.com/Abeta-dev/go-libs">Repo</a><a href="https://abeta-dev.github.io/go-libs/">Docs</a></div>
+        </article>
+        <article class="card" data-stack="go">
+          <div class="card-head"><span class="card-title">Abeta-dev/go-fintech-india</span><span class="card-meta">v0.9.0</span></div>
+          <p>Zero-dependency Indian statutory &amp; FinTech engine (23 files, 318 symbols, 100.0% coverage): Money paise, GST, TDS 194C–194R, Form 24Q, EPF/ESIC, Tally XML, GSTIN/PAN/Aadhaar/IFSC/UPI.</p>
+          <div class="links-row"><a href="https://github.com/Abeta-dev/go-fintech-india">Repo</a><a href="https://abeta-dev.github.io/go-fintech-india/">Docs</a></div>
+        </article>
+        <article class="card" data-stack="go">
+          <div class="card-head"><span class="card-title">Abeta-dev/go-app-kit</span><span class="card-meta">v0.12.0</span></div>
+          <p>9 enterprise Go engines (100.0% coverage): transactional outbox, Chromium/pure-Go GST PDFs, Web Push VAPID + FCM v1 + Direct APNs .p8, audit, CSV, storage, scheduler, expirywatch &amp; DPDP consent.</p>
+          <div class="links-row"><a href="https://github.com/Abeta-dev/go-app-kit">Repo</a><a href="https://abeta-dev.github.io/go-app-kit/">Docs</a></div>
+        </article>
+        <article class="card" data-stack="go">
+          <div class="card-head"><span class="card-title">Abeta-dev/sdui-bff</span><span class="card-meta">v0.7.0</span></div>
+          <p>Clean Architecture Go 1.26 SDUI Domain BFF (7 verticals) + Postgres pgx/fieldcrypto/consent/outbox push store + Web Push/FCM/APNs + Notification Inbox &amp; live SSE.</p>
+          <div class="links-row"><a href="https://github.com/Abeta-dev/sdui-bff">Repo</a><a href="https://github.com/Abeta-dev/sdui-bff/releases/tag/v0.7.0">Release</a></div>
+        </article>
+        <article class="card" data-stack="go">
+          <div class="card-head"><span class="card-title">Abeta-dev/layout-engine</span><span class="card-meta">v0.5.2</span></div>
+          <p>Dynamic Server-Driven UI (SDUI) Layout Engine, rule/slotting/schedule resolver, transformer, and CMS hydration engine.</p>
+          <div class="links-row"><a href="https://github.com/Abeta-dev/layout-engine">Repo</a></div>
+        </article>
+        <article class="card" data-stack="typescript-react">
+          <div class="card-head"><span class="card-title">Abeta-dev/react-libs</span><span class="card-meta">v0.26.0</span></div>
+          <p>8 React 19 npm packages with Sigstore provenance: @abeta.dev/{ui,india,talent,auth,analytics,push,mcp,react-libs} (W3C VAPID + optional FCM + SW + SSE Bell Inbox).</p>
+          <div class="links-row"><a href="https://github.com/Abeta-dev/react-libs">Repo</a><a href="https://abeta-dev.github.io/react-libs/">Docs</a></div>
+        </article>
+        <article class="card" data-stack="kotlin-kmp">
+          <div class="card-head"><span class="card-title">Abeta-dev/kmp</span><span class="card-meta">v0.12.0</span></div>
+          <p>12 publishable KMP modules (incl. :push) + BOM + Catalog (14 Maven Central artifacts), 37 WCAG AA Compose atoms, 21-story Wasm Storybook &amp; kmp-spm@0.12.0 XCFrameworks.</p>
+          <div class="links-row"><a href="https://github.com/Abeta-dev/kmp">Repo</a><a href="https://abeta-dev.github.io/kmp/">Portal</a><a href="https://abeta-dev.github.io/kmp/api/push/index.html">:push Dokka</a></div>
+        </article>
+        <article class="card" data-stack="observability">
+          <div class="card-head"><span class="card-title">Abeta-dev/cloud-native-observability</span><span class="card-meta">v0.6.0</span></div>
+          <p>OTel Collector RE2 PII redaction, Single-Node VPS LGTM profile, 9 Grafana dashboards, Loki TSDB v13, Tempo, Promtool SRE burn-rate SLO alerts, ArgoCD &amp; Terraform.</p>
+          <div class="links-row"><a href="https://github.com/Abeta-dev/cloud-native-observability">Repo</a><a href="https://abeta-dev.github.io/cloud-native-observability/">Docs</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="artifacts-heading">
+      <h2 id="artifacts-heading">Machine-Readable AI-DLC Artifacts &amp; MCP</h2>
+      <div class="artifacts-grid">
+        <div class="card">
+          <div class="card-title">Federated Context Graph</div>
+          <p>Typed nodes, cross-repo wire bridges, and exact file:line symbol coordinates.</p>
+          <div class="links-row"><a href="./graph/ecosystem-context-graph.json">ecosystem-context-graph.json</a></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Embedding-Ready RAG Corpus</div>
+          <p>Structured JSONL chunks for direct drop-in into Qdrant, Weaviate, pgvector, or GraphRAG.</p>
+          <div class="links-row"><a href="./graph/rag-chunks.jsonl">rag-chunks.jsonl</a></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Frozen Cross-Repo Contracts</div>
+          <p>Mechanically enforced across Go, TypeScript &amp; Kotlin Multiplatform.</p>
+          <div class="links-row"><a href="./contracts/push-wire-v1.json">push-wire-v1.json</a><a href="./contracts/sdui-wire-v1.json">sdui-wire-v1.json</a></div>
+        </div>
+        <div class="card">
+          <div class="card-title">AI-DLC Eval Scorecard</div>
+          <p>Routing accuracy, RAG Recall@5 &amp; MRR, and 100% adversarial guardrail checks.</p>
+          <div class="links-row"><a href="./evals/latest-eval-report.json">latest-eval-report.json</a></div>
+        </div>
+      </div>
+
+      <pre><code># Run full AI-DLC verification &amp; connect the zero-dependency federated MCP server
+git clone https://github.com/Abeta-dev/abeta-aidlc.git &amp;&amp; cd abeta-aidlc
+./harness/check_hygiene.sh
+python3 ./harness/wire_parity_check.py --mode remote
+python3 ./evals/run_evals.py
+python3 ./mcp/server.py</code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Abeta-dev AI-DLC Control Plane (v0.1.0) · Apache-2.0 · Zero external runtime dependencies ·
+      <a href="https://github.com/Abeta-dev/abeta-aidlc/blob/main/AGENTS.md">AGENTS.md</a> ·
+      <a href="https://github.com/Abeta-dev/abeta-aidlc/blob/main/docs/ARCHITECTURE.md">ARCHITECTURE.md</a> ·
+      <a href="https://github.com/Abeta-dev/abeta-aidlc/blob/main/docs/FLOWS.md">FLOWS.md</a>
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#repo-grid .card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const stack = btn.dataset.stack;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        cards.forEach((c) => {
+          c.style.display = (stack === 'all' || c.dataset.stack === stack) ? 'flex' : 'none';
+        });
+      });
+    });
+    fetch('./graph/ecosystem-context-graph.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((g) => {
+        if (g && g.stats && typeof g.stats.total_symbols === 'number') {
+          const el = document.getElementById('sym-count');
+          if (el) el.textContent = g.stats.total_symbols.toLocaleString();
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

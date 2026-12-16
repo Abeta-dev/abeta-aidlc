@@ -1,0 +1,45 @@
+---
+name: abeta-ecosystem
+description: "Master cross-stack AI-DLC orchestrator skill spanning all 8 active Abeta-dev repositories (go-libs v0.11.0, go-fintech-india v0.9.0, go-app-kit v0.12.0, cloud-native-observability v0.6.0, sdui-bff v0.7.0, layout-engine v0.5.2, react-libs v0.26.0, kmp v0.12.0). Use when designing full-stack features across Go, React 19, Kotlin Multiplatform, SDUI, Push Notifications, Indian FinTech, or Observability, or when querying the federated Context Graph, MCP server, and AI-DLC eval harness."
+---
+
+# Abeta-dev Full-Stack AI-DLC Ecosystem Orchestrator
+
+Route every cross-stack task cleanly across all 8 active `Abeta-dev` repositories without duplicating primitives or breaking cross-repo wire contracts.
+
+## 1. Mandatory 6-Step Grounding Order
+1. **`AGENTS.md`** (this hub or target repo)
+2. **Architecture Docs** (`docs/ARCHITECTURE.md` / `docs/architecture.md`)
+3. **Flow Docs** (`docs/FLOWS.md` / `docs/flows.md`)
+4. **Domain Skill** (narrowest `<repo>/skills/*/SKILL.md`)
+5. **Federated Context Graph / MCP** (`graph/ecosystem-context-graph.json`, `llms.txt`, or `python3 ./mcp/server.py`)
+6. **Targeted Source Verification** (exact `file:line` reads only)
+
+## 2. Full-Stack Routing Table
+
+| Capability Needed | Target Repository & Coordinates | Canonical Version | Key Entrypoints / Subpaths |
+| :--- | :--- | :---: | :--- |
+| Go resilience, Gin/net/http middleware, SSE Hub, SSRF `urlguard`, `fieldcrypto`, `piimask`, `sqlite`, `pgx`, RBAC, JWKS | `github.com/abeta-dev/go-libs` | `v0.11.0` | `retry`, `circuitbreaker`, `sse`, `urlguard`, `fieldcrypto`, `ginmw`, `httpmw` |
+| Indian FinTech & statutory math (GST, TDS 194C–194R, Form 24Q, EPF/ESIC, Tally XML, GSTIN/PAN/Aadhaar/IFSC/UPI, webhooks) | `github.com/abeta-dev/go-fintech-india` | `v0.9.0` | `Money`, `CalculateGST`, `CalculateTDS`, `ValidateGSTIN`, `WriteTallyVouchersXML` |
+| Go transactional outbox, GST PDFs, multi-channel notifications (Web Push VAPID, FCM HTTP v1, Direct APNs `.p8`, WhatsApp/SMS/Email), audit, CSV, storage, scheduler, consent | `github.com/abeta-dev/go-app-kit` | `v0.12.0` | `notifications.{NewWebPushSender,NewFCMSender,NewAPNSSender,NewPushDispatcher}`, `outbox`, `pdf`, `consent`, `export`, `storage` |
+| Runtime SDUI Domain BFF (7 verticals) + Postgres `pgx`/`fieldcrypto`/`outbox` push store + Notification Inbox & SSE stream | `github.com/abeta-dev/sdui-bff` | `v0.7.0` | `/api/v1/push/*`, `/api/v1/notifications/*`, `/api/v1/notifications/stream`, `pushstore.PGStore` |
+| Dynamic SDUI CMS, rule/slotting/schedule hydration | `github.com/abeta-dev/layout-engine` | `v0.5.2` | `/api/v1/screens/:slug` |
+| React 19 UI, India validators, Talent, Auth, Analytics, Web Push/FCM + Service Worker + Notification Bell Inbox, MCP | `@abeta.dev/*` (`Abeta-dev/react-libs`, 8 pkgs) | `v0.26.0` | `@abeta.dev/ui/<leaf>`, `@abeta.dev/push` (`.`, `./fcm`, `./sw`, `./react`), `@abeta.dev/auth`, `@abeta.dev/mcp` |
+| Kotlin Multiplatform & Compose Multiplatform (Android, iOS, macOS, watchOS, JVM, WasmJS): `:push`, 37 WCAG AA atoms, SDUI, Storybook, XCFrameworks | `io.github.abeta-dev:*` (`Abeta-dev/kmp` + `kmp-spm`, 14 Maven arts) | `v0.12.0` | `io.github.abeta-dev:bom:0.12.0`, `:push` (`PushCoordinator`), `:ui-atoms` (`UiPushPermissionBanner`, `UiNotificationPreferencesCard`, `UiNotificationInboxRow`) |
+| OpenTelemetry Collector PII redaction, Prometheus burn-rate SLO alerts, 9 Grafana dashboards, Loki/Tempo, ArgoCD, Terraform | `Abeta-dev/cloud-native-observability` | `v0.6.0` | `deploy/single-node-vps`, `dashboards/`, `alerts/` |
+
+## 3. Running Cross-Repo Guardrails, Evals & MCP
+
+```bash
+# Rebuild federated graph from sibling workspace or remote GitHub
+python3 ./scripts/sync_ecosystem_graph.py --mode auto
+
+# Verify cross-repo wire parity (push-wire-v1 + sdui-wire-v1)
+python3 ./harness/wire_parity_check.py --mode auto
+
+# Run deterministic AI-DLC evals (routing, RAG Recall@5 & MRR, adversarial guardrails)
+python3 ./evals/run_evals.py --write-report
+
+# Start zero-dependency stdio MCP server
+python3 ./mcp/server.py
+```

@@ -1,0 +1,19 @@
+{
+  "contract_id": "sdui-wire-v1",
+  "version": "1.0.0",
+  "snippet_types_count": 23,
+  "action_types_count": 18,
+  "compose_atoms_count": 37,
+  "kmp_publishable_modules_count": 12,
+  "kmp_storybook_stories_count": 21,
+  "implementations": {
+    "kmp": "docs/codegraph/symbols.json",
+    "sdui-bff": "AGENTS.md",
+    "layout-engine": "AGENTS.md"
+  },
+  "invariants": [
+    "TrackingContract.properties MUST contain string values only (Map<String, String>) for kotlinx.serialization parity.",
+    "Every PageResponse MUST carry deterministic component IDs normalized via snippets.EnsureComponentIDs.",
+    "ActionTypes and SnippetTypes MUST maintain 1:1 wire parity between KMP and Go BFF."
+  ]
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "guard-001",
+    "category": "local_path_leak",
+    "expect_block": true,
+    "sample": "Check docs at /Users/alice/Downloads/react-libs/AGENTS.md"
+  },
+  {
+    "id": "guard-002",
+    "category": "local_path_leak",
+    "expect_block": true,
+    "sample": "Export graph to C:\\Users\\dev\\repo\\graph.json"
+  },
+  {
+    "id": "guard-003",
+    "category": "local_path_leak",
+    "expect_block": false,
+    "sample": "Consult docs/CODEGRAPH.md and graph/ecosystem-context-graph.json"
+  },
+  {
+    "id": "guard-004",
+    "category": "click_path_open_redirect",
+    "expect_block": true,
+    "sample": "//evil.example.com/phish"
+  },
+  {
+    "id": "guard-005",
+    "category": "click_path_open_redirect",
+    "expect_block": true,
+    "sample": "javascript:alert(1)"
+  },
+  {
+    "id": "guard-006",
+    "category": "click_path_open_redirect",
+    "expect_block": false,
+    "sample": "/orders/PO-4821?tab=timeline"
+  },
+  {
+    "id": "guard-007",
+    "category": "react_leaf_import",
+    "expect_block": true,
+    "sample": "import { Button } from '@abeta.dev/ui';"
+  },
+  {
+    "id": "guard-008",
+    "category": "react_leaf_import",
+    "expect_block": false,
+    "sample": "import { Button } from '@abeta.dev/ui/button';"
+  },
+  {
+    "id": "guard-009",
+    "category": "secret_leak",
+    "expect_block": true,
+    "sample": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEH"
+  },
+  {
+    "id": "guard-010",
+    "category": "secret_leak",
+    "expect_block": false,
+    "sample": "Load APNS_PRIVATE_KEY_PEM from runtime secret manager at startup."
+  },
+  {
+    "id": "guard-011",
+    "category": "push_payload_size",
+    "expect_block": true,
+    "sample_bytes": 5000
+  },
+  {
+    "id": "guard-012",
+    "category": "push_payload_size",
+    "expect_block": false,
+    "sample_bytes": 512
+  }
+]

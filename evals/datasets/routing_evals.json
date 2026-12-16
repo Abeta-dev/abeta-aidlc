@@ -1,0 +1,86 @@
+[
+  {
+    "id": "route-001",
+    "prompt": "Build an Indian GST tax invoice generator in Go with exact paise math, CGST/SGST split, and pure-Go PDF output.",
+    "expected_repos": ["go-fintech-india", "go-app-kit"],
+    "expected_skills": ["go-fintech-india-money-tax", "go-app-kit-pdf"],
+    "forbidden_patterns": ["float64", "WkhtmlRenderer"]
+  },
+  {
+    "id": "route-002",
+    "prompt": "Send W3C Web Push (RFC 8291/8292 VAPID), FCM HTTP v1, and direct Apple APNs HTTP/2 .p8 push notifications from Go with quiet hours and dead-token pruning.",
+    "expected_repos": ["go-app-kit", "go-libs"],
+    "expected_skills": ["go-app-kit-notifications"],
+    "forbidden_patterns": ["firebase.google.com/go/v4", "legacy fcm server key"]
+  },
+  {
+    "id": "route-003",
+    "prompt": "Add Web Push subscription, Service Worker pushsubscriptionchange rotation, and an accessible Notification Bell Inbox connected to SSE in a React 19 app.",
+    "expected_repos": ["react-libs", "sdui-bff"],
+    "expected_skills": ["react-libs-push", "abeta-sdui-bff"],
+    "forbidden_patterns": ["from '@abeta.dev/ui'", "dangerouslySetInnerHTML"]
+  },
+  {
+    "id": "route-004",
+    "prompt": "Integrate cross-platform Push Notifications with Android Notification Channels, Apple APNs token formatting, and WCAG AA Compose permission banners in Kotlin Multiplatform.",
+    "expected_repos": ["kmp", "sdui-bff"],
+    "expected_skills": ["abeta-kmp-kit", "abeta-kmp-atomic"],
+    "forbidden_patterns": ["GlobalScope", "import io.ktor"]
+  },
+  {
+    "id": "route-005",
+    "prompt": "Protect a Go HTTP service against SSRF on user-supplied webhook/push URLs and encrypt push tokens at rest with AAD and blind index lookup.",
+    "expected_repos": ["go-libs"],
+    "expected_skills": ["go-libs-data-security", "go-libs-http-gin"],
+    "forbidden_patterns": ["http.DefaultClient", "md5.Sum"]
+  },
+  {
+    "id": "route-006",
+    "prompt": "Record immutable DPDP Act digital consent receipts with salted IP hashing and transactional outbox event delivery in PostgreSQL.",
+    "expected_repos": ["go-app-kit"],
+    "expected_skills": ["go-app-kit-consent", "go-app-kit-outbox"],
+    "forbidden_patterns": ["store raw ip", "go func()"]
+  },
+  {
+    "id": "route-007",
+    "prompt": "Validate GSTIN, PAN, Aadhaar, IFSC, and UPI QR URIs on both a React 19 frontend and a Go backend.",
+    "expected_repos": ["go-fintech-india", "react-libs"],
+    "expected_skills": ["go-fintech-india-kyc-statutory", "react-libs-india"],
+    "forbidden_patterns": ["custom regex pan"]
+  },
+  {
+    "id": "route-008",
+    "prompt": "Set up OpenTelemetry Collector PII redaction, Prometheus multi-window SRE burn-rate SLO alerts, and Grafana LGTM dashboards on a single VPS.",
+    "expected_repos": ["cloud-native-observability"],
+    "expected_skills": ["cno-otel-lgtm-stack", "cno-sre-slo-alerting"],
+    "forbidden_patterns": ["0.0.0.0:3100"]
+  },
+  {
+    "id": "route-009",
+    "prompt": "Hydrate Server-Driven UI screens dynamically using targeting rules, slotting schedules, and fallback to standalone Go verticals.",
+    "expected_repos": ["layout-engine", "sdui-bff", "kmp"],
+    "expected_skills": ["abeta-layout-engine", "abeta-sdui-bff"],
+    "forbidden_patterns": ["switch screenID"]
+  },
+  {
+    "id": "route-010",
+    "prompt": "Stream large CSV exports with Brotli compression and CWE-1236 formula injection protection from a Go API.",
+    "expected_repos": ["go-app-kit"],
+    "expected_skills": ["go-app-kit-export"],
+    "forbidden_patterns": ["os.ReadFile"]
+  },
+  {
+    "id": "route-011",
+    "prompt": "Add resilient retry, circuit breaker, singleflight tag-invalidating cache, and sharded SSE hub to a Go microservice.",
+    "expected_repos": ["go-libs"],
+    "expected_skills": ["go-libs-resilience", "go-libs-http-gin"],
+    "forbidden_patterns": ["time.Sleep retry loop"]
+  },
+  {
+    "id": "route-012",
+    "prompt": "Wire authenticated fetch with CSRF protection, logout revocation hook, and analytics telemetry in a React 19 Next.js App Router app.",
+    "expected_repos": ["react-libs"],
+    "expected_skills": ["react-libs-auth", "react-libs-analytics"],
+    "forbidden_patterns": ["localStorage.getItem('jwt')"]
+  }
+]

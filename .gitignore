@@ -1,0 +1,10 @@
+# Local caches & generated environments
+graphify-out/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.DS_Store
+*.log
+.env
+.env.*

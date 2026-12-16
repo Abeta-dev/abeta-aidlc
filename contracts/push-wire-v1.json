@@ -1,0 +1,45 @@
+{
+  "contract_id": "push-wire-v1",
+  "version": "1.0.0",
+  "max_payload_bytes": 4096,
+  "transports": [
+    "web_vapid",
+    "fcm_web",
+    "fcm_android",
+    "fcm_ios",
+    "apns_ios"
+  ],
+  "platforms": [
+    "web_desktop",
+    "web_android",
+    "web_ios_pwa",
+    "android",
+    "ios",
+    "desktop"
+  ],
+  "endpoints": [
+    "GET /api/v1/push/config",
+    "PUT /api/v1/push/devices",
+    "GET /api/v1/push/devices",
+    "DELETE /api/v1/push/devices/{deviceId}",
+    "GET /api/v1/push/preferences",
+    "PATCH /api/v1/push/preferences",
+    "GET /api/v1/notifications",
+    "POST /api/v1/notifications/read",
+    "GET /api/v1/notifications/stream",
+    "POST /api/v1/push/receipts",
+    "POST /api/v1/push/test"
+  ],
+  "implementations": {
+    "go-app-kit": "notifications/push_types.go",
+    "sdui-bff": "internal/domain/push.go",
+    "react-libs": "packages/push/src/types.ts",
+    "kmp": "kmp/push/src/commonMain/kotlin/dev/abeta/kmp/push/PushContracts.kt"
+  },
+  "security_invariants": [
+    "Web Push endpoints MUST be HTTPS port 443 validated via SSRF allowlist (go-libs/urlguard).",
+    "clickPath MUST be a relative app path starting with '/' and rejecting '//', backslashes, and control characters.",
+    "Push payload MUST NOT exceed 4096 bytes and MUST NOT contain lock-screen PII (OTPs, PAN/Aadhaar, balances).",
+    "Logout MUST revoke local subscription/token and DELETE /api/v1/push/devices/{deviceId}; backend enforces UNIQUE(tenant_id, device_id)."
+  ]
+}

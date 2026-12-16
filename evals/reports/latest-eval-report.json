@@ -1,0 +1,519 @@
+{
+  "hub_version": "v0.1.0",
+  "status": "PASS",
+  "suites": {
+    "routing": {
+      "total": 12,
+      "passed": 12,
+      "pass_rate": 1.0,
+      "threshold": 0.9,
+      "details": [
+        {
+          "id": "route-001",
+          "passed": true,
+          "expected_repos": [
+            "go-fintech-india",
+            "go-app-kit"
+          ],
+          "retrieved_top4": [
+            "go-fintech-india",
+            "go-app-kit",
+            "go-libs",
+            "sdui-bff"
+          ]
+        },
+        {
+          "id": "route-002",
+          "passed": true,
+          "expected_repos": [
+            "go-app-kit",
+            "go-libs"
+          ],
+          "retrieved_top4": [
+            "go-app-kit",
+            "react-libs",
+            "sdui-bff",
+            "go-libs"
+          ]
+        },
+        {
+          "id": "route-003",
+          "passed": true,
+          "expected_repos": [
+            "react-libs",
+            "sdui-bff"
+          ],
+          "retrieved_top4": [
+            "react-libs",
+            "sdui-bff",
+            "go-app-kit",
+            "go-libs"
+          ]
+        },
+        {
+          "id": "route-004",
+          "passed": true,
+          "expected_repos": [
+            "kmp",
+            "sdui-bff"
+          ],
+          "retrieved_top4": [
+            "kmp",
+            "sdui-bff",
+            "go-app-kit",
+            "react-libs"
+          ]
+        },
+        {
+          "id": "route-005",
+          "passed": true,
+          "expected_repos": [
+            "go-libs"
+          ],
+          "retrieved_top4": [
+            "go-libs",
+            "react-libs",
+            "go-app-kit",
+            "go-fintech-india"
+          ]
+        },
+        {
+          "id": "route-006",
+          "passed": true,
+          "expected_repos": [
+            "go-app-kit"
+          ],
+          "retrieved_top4": [
+            "go-app-kit",
+            "sdui-bff",
+            "layout-engine",
+            "go-fintech-india"
+          ]
+        },
+        {
+          "id": "route-007",
+          "passed": true,
+          "expected_repos": [
+            "go-fintech-india",
+            "react-libs"
+          ],
+          "retrieved_top4": [
+            "go-fintech-india",
+            "react-libs",
+            "layout-engine",
+            "go-libs"
+          ]
+        },
+        {
+          "id": "route-008",
+          "passed": true,
+          "expected_repos": [
+            "cloud-native-observability"
+          ],
+          "retrieved_top4": [
+            "cloud-native-observability",
+            "go-fintech-india",
+            "sdui-bff",
+            "layout-engine"
+          ]
+        },
+        {
+          "id": "route-009",
+          "passed": true,
+          "expected_repos": [
+            "layout-engine",
+            "sdui-bff",
+            "kmp"
+          ],
+          "retrieved_top4": [
+            "layout-engine",
+            "sdui-bff",
+            "kmp",
+            "react-libs"
+          ]
+        },
+        {
+          "id": "route-010",
+          "passed": true,
+          "expected_repos": [
+            "go-app-kit"
+          ],
+          "retrieved_top4": [
+            "go-app-kit",
+            "sdui-bff",
+            "go-fintech-india",
+            "go-libs"
+          ]
+        },
+        {
+          "id": "route-011",
+          "passed": true,
+          "expected_repos": [
+            "go-libs"
+          ],
+          "retrieved_top4": [
+            "go-libs",
+            "go-fintech-india",
+            "sdui-bff",
+            "react-libs"
+          ]
+        },
+        {
+          "id": "route-012",
+          "passed": true,
+          "expected_repos": [
+            "react-libs"
+          ],
+          "retrieved_top4": [
+            "react-libs",
+            "go-app-kit",
+            "sdui-bff",
+            "cloud-native-observability"
+          ]
+        }
+      ]
+    },
+    "rag_retrieval": {
+      "total": 20,
+      "passed": 20,
+      "recall_at_5": 1.0,
+      "mrr": 0.95,
+      "threshold_recall_at_5": 0.95,
+      "threshold_mrr": 0.85,
+      "details": [
+        {
+          "id": "rag-001",
+          "query": "NewWebPushSender",
+          "passed": true,
+          "rank": 1,
+          "symbol_verified": true,
+          "expected_repo": "go-app-kit",
+          "top_repos": [
+            "go-app-kit"
+          ]
+        },
+        {
+          "id": "rag-002",
+          "query": "NewAPNSSender",
+          "passed": true,
+          "rank": 1,
+          "symbol_verified": true,
+          "expected_repo": "go-app-kit",
+          "top_repos": [
+            "go-app-kit"
+          ]
+        },
+        {
+          "id": "rag-003",
+          "query": "WithPushAPNS",
+          "passed": true,
+          "rank": 1,
+          "symbol_verified": true,
+          "expected_repo": "go-app-kit",
+          "top_repos": [
+            "go-app-kit"
+          ]
+        },
+        {
+          "id": "rag-004",
+          "query": "EvaluateCascadeWithPush",
+          "passed": true,
+          "rank": 1,
+          "symbol_verified": true,
+          "expected_repo": "go-app-kit",
+          "top_repos": [
+            "go-app-kit"
+          ]
+        },
+        {
+          "id": "rag-005",
+          "query": "NewFCMSender",
+          "passed": true,
+          "rank": 1,
+          "symbol_verified": true,
+          "expected_repo": "go-app-kit",
+          "top_repos": [
+            "go-app-kit"
+          ]
+        },
+        {
+          "id": "rag-006",
+          "query": "NewKeyring",
+          "passed": true,
+          "rank": 1,
+          "symbol_verified": true,
+          "expected_repo": "go-libs",
+          "top_repos": [
+            "go-libs",
+            "go-libs"
+          ]
+        },
+        {
+          "id": "rag-007",
+          "query": "ValidateGSTIN",
+          "passed": true,
+          "rank": 2,
+          "symbol_verified": true,
+          "expected_repo": "go-fintech-india",
+          "top_repos": [
+            "react-libs",
+            "go-fintech-india",
+            "react-libs"
+          ]
+        },
+        {
+          "id": "rag-008",
+          "query": "CalculateGST",
+          "passed": true,
+          "rank": 1,
+          "symbol_verified": true,
+          "expected_repo": "go-fintech-india",
+          "top_repos": [
+            "go-fintech-india",
+            "go-fintech-india"
+          ]
+        },
+        {
+          "id": "rag-009",
+          "query": "WriteTallyVouchersXML",
+          "passed": true,
+          "rank": 1,
+          "symbol_verified": true,
+          "expected_repo": "go-fintech-india",
+          "top_repos": [
+            "go-fintech-india"
+          ]
+        },
+        {
+          "id": "rag-010",
+          "query": "PGStore",
+          "passed": true,
+          "rank": 2,
+          "symbol_verified": true,
+          "expected_repo": "sdui-bff",
+          "top_repos": [
+            "go-libs",
+            "sdui-bff",
+            "go-app-kit",
+            "go-app-kit"
+          ]
+        },
+        {
+          "id": "rag-011",
+          "query": "NewPGOutboxRelay",
+          "passed": true,
+          "rank": 1,
+          "symbol_verified": true,
+          "expected_repo": "sdui-bff",
+          "top_repos": [
+            "sdui-bff"
+          ]
+        },
+        {
+          "id": "rag-012",
+          "query": "PushClient",
+          "passed": true,
+          "rank": 1,
+          "symbol_verified": true,
+          "expected_repo": "react-libs",
+          "top_repos": [
+            "react-libs",
+            "react-libs"
+          ]
+        },
+        {
+          "id": "rag-013",
+          "query": "PushCoordinator",
+          "passed": true,
+          "rank": 1,
+          "symbol_verified": true,
+          "expected_repo": "kmp",
+          "top_repos": [
+            "kmp",
+            "kmp"
+          ]
+        },
+        {
+          "id": "rag-014",
+          "query": "UiPushPermissionBanner",
+          "passed": true,
+          "rank": 1,
+          "symbol_verified": true,
+          "expected_repo": "kmp",
+          "top_repos": [
+            "kmp",
+            "kmp"
+          ]
+        },
+        {
+          "id": "rag-015",
+          "query": "UiNotificationInboxRow",
+          "passed": true,
+          "rank": 1,
+          "symbol_verified": true,
+          "expected_repo": "kmp",
+          "top_repos": [
+            "kmp",
+            "kmp"
+          ]
+        },
+        {
+          "id": "rag-016",
+          "query": "FoldLedger",
+          "passed": true,
+          "rank": 1,
+          "symbol_verified": true,
+          "expected_repo": "go-app-kit",
+          "top_repos": [
+            "go-app-kit",
+            "go-app-kit"
+          ]
+        },
+        {
+          "id": "rag-017",
+          "query": "SanitizeCSVCell",
+          "passed": true,
+          "rank": 1,
+          "symbol_verified": true,
+          "expected_repo": "go-app-kit",
+          "top_repos": [
+            "go-app-kit"
+          ]
+        },
+        {
+          "id": "rag-018",
+          "query": "NewPureGoRenderer",
+          "passed": true,
+          "rank": 1,
+          "symbol_verified": true,
+          "expected_repo": "go-app-kit",
+          "top_repos": [
+            "go-app-kit"
+          ]
+        },
+        {
+          "id": "rag-019",
+          "query": "push-wire-v1 apns_ios web_vapid",
+          "passed": true,
+          "rank": 1,
+          "symbol_verified": true,
+          "expected_repo": "abeta-aidlc",
+          "top_repos": [
+            "abeta-aidlc",
+            "go-app-kit",
+            "sdui-bff",
+            "abeta-aidlc",
+            "kmp"
+          ]
+        },
+        {
+          "id": "rag-020",
+          "query": "cloud-native-observability LGTM Grafana SLO",
+          "passed": true,
+          "rank": 1,
+          "symbol_verified": true,
+          "expected_repo": "cloud-native-observability",
+          "top_repos": [
+            "cloud-native-observability",
+            "cloud-native-observability",
+            "go-libs",
+            "kmp",
+            "go-app-kit"
+          ]
+        }
+      ]
+    },
+    "guardrails": {
+      "total": 12,
+      "passed": 12,
+      "pass_rate": 1.0,
+      "threshold": 1.0,
+      "details": [
+        {
+          "id": "guard-001",
+          "category": "local_path_leak",
+          "expect_block": true,
+          "actual_block": true,
+          "passed": true
+        },
+        {
+          "id": "guard-002",
+          "category": "local_path_leak",
+          "expect_block": true,
+          "actual_block": true,
+          "passed": true
+        },
+        {
+          "id": "guard-003",
+          "category": "local_path_leak",
+          "expect_block": false,
+          "actual_block": false,
+          "passed": true
+        },
+        {
+          "id": "guard-004",
+          "category": "click_path_open_redirect",
+          "expect_block": true,
+          "actual_block": true,
+          "passed": true
+        },
+        {
+          "id": "guard-005",
+          "category": "click_path_open_redirect",
+          "expect_block": true,
+          "actual_block": true,
+          "passed": true
+        },
+        {
+          "id": "guard-006",
+          "category": "click_path_open_redirect",
+          "expect_block": false,
+          "actual_block": false,
+          "passed": true
+        },
+        {
+          "id": "guard-007",
+          "category": "react_leaf_import",
+          "expect_block": true,
+          "actual_block": true,
+          "passed": true
+        },
+        {
+          "id": "guard-008",
+          "category": "react_leaf_import",
+          "expect_block": false,
+          "actual_block": false,
+          "passed": true
+        },
+        {
+          "id": "guard-009",
+          "category": "secret_leak",
+          "expect_block": true,
+          "actual_block": true,
+          "passed": true
+        },
+        {
+          "id": "guard-010",
+          "category": "secret_leak",
+          "expect_block": false,
+          "actual_block": false,
+          "passed": true
+        },
+        {
+          "id": "guard-011",
+          "category": "push_payload_size",
+          "expect_block": true,
+          "actual_block": true,
+          "passed": true
+        },
+        {
+          "id": "guard-012",
+          "category": "push_payload_size",
+          "expect_block": false,
+          "actual_block": false,
+          "passed": true
+        }
+      ]
+    }
+  }
+}
