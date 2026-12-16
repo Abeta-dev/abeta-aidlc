@@ -9,18 +9,27 @@ on:
 permissions:
   contents: read
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   hygiene-and-secrets:
-    name: Hygiene, Local-Path & Secret Scan
+    name: Hygiene, ShellCheck, Local-Path & Secret Scan
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
+      - name: Lint shell scripts (bash -n & ShellCheck)
+        run: |
+          bash -n ./scripts/install_skills.sh ./harness/check_hygiene.sh
+          shellcheck -x ./scripts/install_skills.sh ./harness/check_hygiene.sh
       - name: Run local-path, llms parity & version lock-step gate
         run: |
           chmod +x ./harness/check_hygiene.sh
@@ -33,18 +42,23 @@ jobs:
           /tmp/gitleaks git --redact --verbose .
 
   harness-evals-and-mcp:
-    name: Wire-Parity Harness, AI-DLC Evals & MCP Tests
+    name: Graph Freshness, Wire-Parity, AI-DLC Evals, Skills & MCP Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Verify federated Context Graph & llms.txt freshness against live upstream main
+        run: python3 ./scripts/sync_ecosystem_graph.py --mode remote --check
       - name: Verify cross-repo wire parity (push-wire-v1 & sdui-wire-v1)
         run: python3 ./harness/wire_parity_check.py --mode remote
       - name: Run deterministic AI-DLC evaluation suite (Routing, RAG, Guardrails)
         run: python3 ./evals/run_evals.py
-      - name: Run MCP stdio JSON-RPC & harness unit tests
+      - name: Run Skills, Multi-IDE Configs, Installer, Harness & MCP unit tests
         run: python3 -m unittest discover -s tests -v
 
   ci-quality-gate:
@@ -52,11 +66,15 @@ jobs:
     needs: [hygiene-and-secrets, harness-evals-and-mcp]
     if: always()
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Verify all required jobs succeeded
+        env:
+          HYGIENE_RESULT: ${{ needs.hygiene-and-secrets.result }}
+          HARNESS_RESULT: ${{ needs.harness-evals-and-mcp.result }}
         run: |
-          if [ "${{ needs.hygiene-and-secrets.result }}" != "success" ] || \
-             [ "${{ needs.harness-evals-and-mcp.result }}" != "success" ]; then
+          if [ "${HYGIENE_RESULT}" != "success" ] || \
+             [ "${HARNESS_RESULT}" != "success" ]; then
             echo "One or more required CI jobs failed." >&2
             exit 1
           fi

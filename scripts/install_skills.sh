@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ==============================================================================
-# Portable Skill Installer for Abeta-dev/abeta-aidlc (v0.2.0)
+# Portable Skill Installer for Abeta-dev/abeta-aidlc (v0.2.1)
 # Installs all 6 cross-repo AI-DLC skills into Codex, Claude Code, Gemini CLI,
 # Antigravity, or Cursor user skill directories (symlink or copy).
 # Strictly Bash 3.2 compatible.

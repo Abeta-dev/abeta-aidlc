@@ -8,22 +8,49 @@ on:
 permissions:
   contents: write
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 jobs:
   release:
     name: Verify & Publish GitHub Release
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Run full verification gates before release
         run: |
+          bash -n ./scripts/install_skills.sh ./harness/check_hygiene.sh
+          shellcheck -x ./scripts/install_skills.sh ./harness/check_hygiene.sh
           chmod +x ./harness/check_hygiene.sh
           ./harness/check_hygiene.sh
+          python3 ./scripts/sync_ecosystem_graph.py --mode remote --check
           python3 ./harness/wire_parity_check.py --mode remote
           python3 ./evals/run_evals.py
           python3 -m unittest discover -s tests -v
+      - name: Package portable AI-DLC skills & multi-IDE config bundle
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          tar -czf "abeta-aidlc-skills-${TAG}.tar.gz" \
+            skills \
+            scripts/install_skills.sh \
+            docs/IDE_AND_AI_SETUP.md \
+            .codex \
+            .mcp.json \
+            .claude \
+            .gemini \
+            .agent \
+            .cursor \
+            .windsurfrules \
+            .vscode \
+            .junie \
+            opencode.json
       - name: Extract changelog notes for tag
         env:
           TAG: ${{ github.ref_name }}
@@ -37,7 +64,7 @@ jobs:
           notes = m.group(0).strip() if m else f"Release v{tag}"
           Path("release-notes.md").write_text(notes + "\n", encoding="utf-8")
           PY
-      - name: Create or update GitHub Release with federated Context Graph & RAG corpus assets
+      - name: Create GitHub Release with federated Context Graph, RAG corpus & skills bundle
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.ref_name }}
@@ -47,6 +74,7 @@ jobs:
             graph/rag-chunks.jsonl \
             graph/ecosystem-knowledge-report.md \
             evals/reports/latest-eval-report.json \
+            "abeta-aidlc-skills-${TAG}.tar.gz" \
             --title "Abeta-dev AI-DLC Control Plane ${TAG}" \
             --notes-file release-notes.md \
             --latest

@@ -125,6 +125,26 @@ class TestSkillsAndMultiIDEConfigs(unittest.TestCase):
             )
             self.assertNotEqual(res_bad.returncode, 0)
 
+    def test_github_actions_workflows_hardened(self) -> None:
+        expected_workflows = {
+            "ci.yml",
+            "pages.yml",
+            "nightly-sync.yml",
+            "release.yml",
+            "reusable-hygiene-gate.yml",
+            "codeql.yml",
+            "scorecard.yml",
+        }
+        wf_dir = ROOT / ".github" / "workflows"
+        found = {p.name for p in wf_dir.glob("*.yml")}
+        self.assertEqual(found, expected_workflows)
+        for name in sorted(expected_workflows):
+            text = (wf_dir / name).read_text(encoding="utf-8")
+            self.assertIn("permissions:", text, f"{name} missing explicit permissions")
+            self.assertIn("FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true", text, f"{name} missing Node 24 env")
+            self.assertIn("persist-credentials: false", text, f"{name} missing persist-credentials: false")
+            self.assertIn("timeout-minutes:", text, f"{name} missing timeout-minutes")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -8,20 +8,36 @@ on:
 permissions:
   contents: read
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 jobs:
   ecosystem-drift-and-evals:
-    name: Live Release, Registry & Wire-Parity Drift Audit
+    name: Live Release, Registry, Graph Freshness & Wire-Parity Audit
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Verify shell scripts & hygiene lock-step
+        run: |
+          bash -n ./scripts/install_skills.sh ./harness/check_hygiene.sh
+          shellcheck -x ./scripts/install_skills.sh ./harness/check_hygiene.sh
+          chmod +x ./harness/check_hygiene.sh
+          ./harness/check_hygiene.sh
       - name: Check live GitHub Releases & public registries across all 8 repos
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 ./harness/check_ecosystem_drift.py
+      - name: Check federated Context Graph & llms.txt freshness against live upstream main
+        run: python3 ./scripts/sync_ecosystem_graph.py --mode remote --check
       - name: Check cross-repo wire parity against live upstream main branches
         run: python3 ./harness/wire_parity_check.py --mode remote
-      - name: Re-run AI-DLC evaluation suite
-        run: python3 ./evals/run_evals.py
+      - name: Re-run AI-DLC evaluation suite & Skills/IDE/MCP unit tests
+        run: |
+          python3 ./evals/run_evals.py
+          python3 -m unittest discover -s tests -v

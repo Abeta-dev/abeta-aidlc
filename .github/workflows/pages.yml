@@ -10,6 +10,9 @@ permissions:
   pages: write
   id-token: write
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -17,12 +20,18 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - name: Assemble static AI-DLC Control Plane portal & machine-readable graph artifacts
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Assemble static AI-DLC Control Plane portal, skills & machine-readable graph artifacts
         run: |
-          mkdir -p _site/graph _site/contracts _site/evals
+          mkdir -p _site/graph _site/contracts _site/evals _site/skills
           cp docs/site/index.html _site/index.html
+          cp docs/IDE_AND_AI_SETUP.md _site/IDE_AND_AI_SETUP.md
+          cp scripts/install_skills.sh _site/install_skills.sh
+          cp -R skills/. _site/skills/
           cp llms.txt _site/llms.txt
           cp llms-full.txt _site/llms-full.txt
           cp registry/repos.json _site/repos.json
@@ -32,8 +41,8 @@ jobs:
           cp contracts/*.json _site/contracts/
           cp evals/reports/latest-eval-report.json _site/evals/latest-eval-report.json
           cp evals/reports/latest-eval-report.md _site/evals/latest-eval-report.md
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -42,7 +51,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: build
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

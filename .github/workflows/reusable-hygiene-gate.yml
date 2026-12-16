@@ -7,16 +7,26 @@ on:
         description: "Verify llms.txt and docs/llms.txt are byte-for-byte identical when both exist"
         type: boolean
         default: true
+      check_skills_and_ide_configs:
+        description: "Validate SKILL.md YAML frontmatter, .codex/config.toml, and JSON IDE/MCP configs when present"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 jobs:
   hygiene-gate:
-    name: Abeta AI-DLC Hygiene & Path-Agnostic Gate
+    name: Abeta AI-DLC Hygiene, Skills & Path-Agnostic Gate
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Verify zero hardcoded local machine paths in tracked files
         run: |
           set -euo pipefail
@@ -35,3 +45,56 @@ jobs:
             cmp -s "llms.txt" "docs/llms.txt" || { echo "llms.txt and docs/llms.txt drifted!" >&2; exit 1; }
             echo "PASS: llms.txt <-> docs/llms.txt byte-for-byte identical."
           fi
+      - name: Set up Python 3.12 for Skills & IDE config validation
+        if: inputs.check_skills_and_ide_configs == true
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate SKILL.md frontmatter & Codex/Claude/Gemini/Cursor/VS Code/OpenCode configs
+        if: inputs.check_skills_and_ide_configs == true
+        run: |
+          python3 - <<'PY'
+          import json, re, sys, tomllib
+          from pathlib import Path
+
+          root = Path(".")
+          errors = []
+
+          for skill_md in sorted(root.glob("skills/*/SKILL.md")):
+              text = skill_md.read_text(encoding="utf-8")
+              m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+              if not m:
+                  errors.append(f"{skill_md}: missing YAML frontmatter")
+                  continue
+              fm = m.group(1)
+              if "name:" not in fm or "description:" not in fm:
+                  errors.append(f"{skill_md}: frontmatter missing name or description")
+
+          codex_toml = root / ".codex" / "config.toml"
+          if codex_toml.is_file():
+              try:
+                  tomllib.loads(codex_toml.read_text(encoding="utf-8"))
+              except Exception as exc:
+                  errors.append(f".codex/config.toml invalid TOML: {exc}")
+
+          for rel in [
+              ".mcp.json",
+              ".claude/settings.json",
+              ".gemini/settings.json",
+              ".cursor/mcp.json",
+              ".vscode/mcp.json",
+              "opencode.json",
+          ]:
+              p = root / rel
+              if p.is_file():
+                  try:
+                      json.loads(p.read_text(encoding="utf-8"))
+                  except Exception as exc:
+                      errors.append(f"{rel} invalid JSON: {exc}")
+
+          if errors:
+              for e in errors:
+                  print(f"FAIL: {e}", file=sys.stderr)
+              raise SystemExit(1)
+          print("PASS: All present SKILL.md frontmatter and AI IDE/MCP configs are valid.")
+          PY
