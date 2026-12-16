@@ -60,7 +60,7 @@ while IFS= read -r f; do
   if [ -n "${m}" ]; then
     HITS="${HITS}${f}:\n${m}\n"
   fi
-done < <(find . -maxdepth 4 -type f -not -path './.git/*' -not -path './graphify-out/*' -not -path './__pycache__/*' | sed 's|^\./||' | sort)
+done < <(find . -maxdepth 4 -type f -not -path './.git/*' -not -path './graphify-out/*' -not -path '*/__pycache__/*' -not -name '*.pyc' | sed 's|^\./||' | sort)
 
 if [ -n "${HITS}" ]; then
   fail "Hardcoded machine-specific path(s) found:\n${HITS}"
@@ -82,7 +82,7 @@ while IFS= read -r f; do
   if [ -n "${m}" ]; then
     SHITS="${SHITS}${f}:\n${m}\n"
   fi
-done < <(find . -maxdepth 4 -type f -not -path './.git/*' -not -path './graphify-out/*' -not -path './__pycache__/*' | sed 's|^\./||' | sort)
+done < <(find . -maxdepth 4 -type f -not -path './.git/*' -not -path './graphify-out/*' -not -path '*/__pycache__/*' -not -name '*.pyc' | sed 's|^\./||' | sort)
 
 if [ -n "${SHITS}" ]; then
   fail "Potential secret material detected:\n${SHITS}"

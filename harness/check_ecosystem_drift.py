@@ -10,6 +10,7 @@ SwiftPM mirror), and GitHub Pages portals to flag version or publication drift.
 from __future__ import annotations
 
 import json
+import os
 import sys
 import urllib.error
 import urllib.request
@@ -22,6 +23,9 @@ def http_get(url: str, gh: bool = False) -> tuple[int, str]:
     headers = {"User-Agent": "abeta-aidlc-drift-check/0.1.0"}
     if gh:
         headers["Accept"] = "application/vnd.github+json"
+        token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=20) as resp:
         return resp.status, resp.read().decode("utf-8", errors="ignore")
