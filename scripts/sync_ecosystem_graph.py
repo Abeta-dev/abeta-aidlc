@@ -17,11 +17,13 @@ raw/Pages endpoints via --mode remote) and deterministically generates:
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import re
 import sys
+import tarfile
 import urllib.request
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -141,36 +143,75 @@ def extract_symbols_from_react_context_graph(repo_id: str, repo_slug: str, raw_j
     return symbols
 
 
-def extract_go_ast_fallback(repo: dict[str, Any]) -> list[dict[str, Any]]:
-    local_dir = (ROOT / repo["local_rel_path"]).resolve()
-    if not local_dir.is_dir():
-        return []
+def _extract_go_symbols_from_text(
+    repo_id: str, repo_slug: str, rel: str, text: str
+) -> list[dict[str, Any]]:
     symbols: list[dict[str, Any]] = []
+    pkg = PurePosixPath(rel).parent.as_posix()
+    for idx, line in enumerate(text.splitlines(), start=1):
+        m = GO_EXPORT_RX.match(line)
+        if not m:
+            continue
+        name = next((g for g in m.groups() if g), "")
+        if not name:
+            continue
+        symbols.append(
+            {
+                "id": f"{repo_id}:{pkg}:{name}",
+                "repo": repo_id,
+                "package": pkg,
+                "name": name,
+                "file": rel,
+                "line": idx,
+                "url": f"https://github.com/{repo_slug}/blob/main/{rel}#L{idx}",
+            }
+        )
+    return symbols
+
+
+def extract_go_ast_fallback(repo: dict[str, Any], mode: str) -> list[dict[str, Any]]:
     repo_id = repo["id"]
     repo_slug = repo["repo"]
-    for go_file in sorted(local_dir.rglob("*.go")):
-        rel = go_file.relative_to(local_dir).as_posix()
-        if rel.endswith("_test.go") or ".git/" in rel or "vendor/" in rel:
-            continue
-        pkg = Path(rel).parent.as_posix()
-        for idx, line in enumerate(go_file.read_text(encoding="utf-8", errors="ignore").splitlines(), start=1):
-            m = GO_EXPORT_RX.match(line)
-            if not m:
+    if mode in ("local", "auto"):
+        local_dir = (ROOT / repo["local_rel_path"]).resolve()
+        if local_dir.is_dir():
+            symbols: list[dict[str, Any]] = []
+            for go_file in sorted(local_dir.rglob("*.go")):
+                rel = go_file.relative_to(local_dir).as_posix()
+                if rel.endswith("_test.go") or ".git/" in rel or "vendor/" in rel:
+                    continue
+                text = go_file.read_text(encoding="utf-8", errors="ignore")
+                symbols.extend(_extract_go_symbols_from_text(repo_id, repo_slug, rel, text))
+            return symbols
+        if mode == "local":
+            return []
+
+    tar_url = f"https://codeload.github.com/{repo_slug}/tar.gz/refs/heads/main"
+    req = urllib.request.Request(tar_url, headers={"User-Agent": "abeta-aidlc-sync/0.2.1"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            raw_bytes = resp.read()
+    except Exception:
+        return []
+
+    symbols = []
+    with tarfile.open(fileobj=io.BytesIO(raw_bytes), mode="r:gz") as tf:
+        members = sorted(
+            (m for m in tf.getmembers() if m.isfile()),
+            key=lambda m: m.name,
+        )
+        for member in members:
+            parts = PurePosixPath(member.name).parts
+            if len(parts) < 2:
                 continue
-            name = next((g for g in m.groups() if g), "")
-            if not name:
+            rel = "/".join(parts[1:])
+            if not rel.endswith(".go") or rel.endswith("_test.go") or ".git/" in rel or "vendor/" in rel:
                 continue
-            symbols.append(
-                {
-                    "id": f"{repo_id}:{pkg}:{name}",
-                    "repo": repo_id,
-                    "package": pkg,
-                    "name": name,
-                    "file": rel,
-                    "line": idx,
-                    "url": f"https://github.com/{repo_slug}/blob/main/{rel}#L{idx}",
-                }
-            )
+            fh = tf.extractfile(member)
+            if fh is None:
+                continue
+            text = fh.read().decode("utf-8", errors="ignore")
+            symbols.extend(_extract_go_symbols_from_text(repo_id, repo_slug, rel, text))
     return symbols
 
 
@@ -210,7 +251,7 @@ def build_federated_artifacts(mode: str) -> tuple[dict[str, Any], list[dict[str,
                 repo_symbols = extract_symbols_from_react_context_graph(rid, slug, txt)
 
         if not repo_symbols and repo["stack"] == "go":
-            repo_symbols = extract_go_ast_fallback(repo)
+            repo_symbols = extract_go_ast_fallback(repo, mode)
 
         # Deduplicate deterministically by (repo, package, name, file, line)
         seen: set[tuple[str, str, str, str, int]] = set()
