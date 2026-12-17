@@ -18,8 +18,8 @@
           "retrieved_top4": [
             "go-fintech-india",
             "go-app-kit",
-            "go-libs",
-            "sdui-bff"
+            "react-libs",
+            "go-libs"
           ]
         },
         {
@@ -32,8 +32,8 @@
           "retrieved_top4": [
             "go-app-kit",
             "react-libs",
-            "go-libs",
-            "sdui-bff"
+            "sdui-bff",
+            "go-libs"
           ]
         },
         {
@@ -71,8 +71,8 @@
             "go-libs"
           ],
           "retrieved_top4": [
-            "react-libs",
             "go-libs",
+            "react-libs",
             "go-app-kit",
             "go-fintech-india"
           ]

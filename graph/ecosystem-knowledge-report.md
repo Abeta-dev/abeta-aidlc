@@ -23,7 +23,7 @@ Deterministic, 100% local-path-agnostic cross-repository Context Graph & Knowled
 | [`Abeta-dev/cloud-native-observability`](https://github.com/Abeta-dev/cloud-native-observability) | **`v0.7.0`** | `observability` (`observability-infra`) | `0` | `0` | `4` | https://abeta-dev.github.io/cloud-native-observability/ |
 | [`Abeta-dev/sdui-bff`](https://github.com/Abeta-dev/sdui-bff) | **`v0.7.0`** | `go` (`runtime-bff`) | `192` | `14` | `1` | https://github.com/Abeta-dev/sdui-bff |
 | [`Abeta-dev/layout-engine`](https://github.com/Abeta-dev/layout-engine) | **`v0.5.2`** | `go` (`sdui-cms`) | `166` | `9` | `1` | https://github.com/Abeta-dev/layout-engine |
-| [`Abeta-dev/react-libs`](https://github.com/Abeta-dev/react-libs) | **`v0.26.0`** | `typescript-react` (`web-frontend`) | `856` | `16` | `8` | https://abeta-dev.github.io/react-libs/ |
+| [`Abeta-dev/react-libs`](https://github.com/Abeta-dev/react-libs) | **`v0.27.0`** | `typescript-react` (`web-frontend`) | `856` | `16` | `8` | https://abeta-dev.github.io/react-libs/ |
 | [`Abeta-dev/kmp`](https://github.com/Abeta-dev/kmp) | **`v0.12.0`** | `kotlin-kmp` (`native-multiplatform`) | `1491` | `29` | `7` | https://abeta-dev.github.io/kmp/ |
 
 ## 3. Cross-Repo Architectural & Wire-Contract Bridges
