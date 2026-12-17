@@ -32,8 +32,8 @@
           "retrieved_top4": [
             "go-app-kit",
             "react-libs",
-            "sdui-bff",
-            "go-libs"
+            "go-libs",
+            "sdui-bff"
           ]
         },
         {
@@ -71,8 +71,8 @@
             "go-libs"
           ],
           "retrieved_top4": [
-            "go-libs",
             "react-libs",
+            "go-libs",
             "go-app-kit",
             "go-fintech-india"
           ]
@@ -86,8 +86,8 @@
           "retrieved_top4": [
             "go-app-kit",
             "sdui-bff",
-            "layout-engine",
-            "go-fintech-india"
+            "go-fintech-india",
+            "layout-engine"
           ]
         },
         {
@@ -101,7 +101,7 @@
             "go-fintech-india",
             "react-libs",
             "layout-engine",
-            "go-libs"
+            "go-app-kit"
           ]
         },
         {
@@ -153,8 +153,8 @@
           ],
           "retrieved_top4": [
             "go-libs",
-            "go-fintech-india",
             "sdui-bff",
+            "go-fintech-india",
             "react-libs"
           ]
         },
@@ -370,7 +370,6 @@
           "symbol_verified": true,
           "expected_repo": "go-app-kit",
           "top_repos": [
-            "go-app-kit",
             "go-app-kit"
           ]
         },

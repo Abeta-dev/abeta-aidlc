@@ -41,12 +41,12 @@
       "layer": "foundation-go",
       "stack": "go",
       "toolchain": "Go 1.26.0",
-      "version": "v0.11.0",
+      "version": "v0.12.0",
       "local_rel_path": "../go-backend-libraries/go-libs",
       "module": "github.com/abeta-dev/go-libs",
-      "summary": "53 zero-business-logic foundational Go packages (100.0% statement coverage): resilience, concurrency, Gin/net/http middleware, SSE Hub, fieldcrypto, urlguard, piimask, sqlite, pgx db, RBAC, JWKS, OTel.",
+      "summary": "55 zero-business-logic foundational Go packages (100.0% statement coverage): resilience, concurrency, Gin/net/http middleware, featureflag, RFC 8693 impersonation guard, SLI quantiles, SSE Hub, fieldcrypto, urlguard, piimask, sqlite, pgx db, RBAC, JWKS, OTel.",
       "metrics": {
-        "packages": 53,
+        "packages": 55,
         "coverage_percent": 100.0,
         "skills": 5
       },
@@ -56,7 +56,7 @@
         "pages_url": "https://abeta-dev.github.io/go-libs/"
       },
       "registries": [
-        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-libs/@v/v0.11.0.info" }
+        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-libs/@v/v0.12.0.info" }
       ],
       "skills": [
         "go-libs",
@@ -74,13 +74,13 @@
       "layer": "domain-go",
       "stack": "go",
       "toolchain": "Go 1.26.0",
-      "version": "v0.9.0",
+      "version": "v0.10.0",
       "local_rel_path": "../go-backend-libraries/go-fintech-india",
       "module": "github.com/abeta-dev/go-fintech-india",
-      "summary": "Zero-dependency Indian statutory & FinTech primitives (23 domain files, 318 exported symbols, 100.0% coverage): int64 paise Money, GST tax-split, TDS 194C-194R & Form 24Q, EPF/ESIC/Gratuity, Tally Prime XML, KYC validators (GSTIN/PAN/Aadhaar/IFSC/UPI), Indian PII scanner, and payment gateway webhooks.",
+      "summary": "Zero-dependency Indian statutory & FinTech primitives (26 domain files, 373 exported symbols, 100.0% coverage): int64 paise Money, GST tax-split, TDS 194C-194R & Form 24Q, IT Act 1961/2025 taxref concordance, Section 80G/133 cash cap, cash runway projector, EPF/ESIC/Gratuity, Tally Prime XML, KYC validators (GSTIN/PAN/Aadhaar/IFSC/UPI), Indian PII scanner, and payment gateway webhooks.",
       "metrics": {
-        "domain_files": 23,
-        "exported_symbols": 318,
+        "domain_files": 26,
+        "exported_symbols": 373,
         "coverage_percent": 100.0,
         "skills": 4
       },
@@ -90,7 +90,7 @@
         "pages_url": "https://abeta-dev.github.io/go-fintech-india/"
       },
       "registries": [
-        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-fintech-india/@v/v0.9.0.info" }
+        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-fintech-india/@v/v0.10.0.info" }
       ],
       "skills": [
         "go-fintech-india",
@@ -107,12 +107,12 @@
       "layer": "application-go",
       "stack": "go",
       "toolchain": "Go 1.26.0",
-      "version": "v0.12.0",
+      "version": "v0.13.0",
       "local_rel_path": "../go-backend-libraries/go-app-kit",
       "module": "github.com/abeta-dev/go-app-kit",
-      "summary": "9 enterprise Go application workflow engines (100.0% coverage): transactional outbox, Chromium/pure-Go GST PDF invoices, multi-channel notifications (pure-stdlib Web Push RFC 8291/8292 VAPID, FCM HTTP v1, direct APNs HTTP/2 .p8, PushDispatcher, Resend/Brevo/SMTP/WhatsApp/DLT SMS/Slack/HMAC Webhooks/QuietHours/24h Cascade), partitioned audit, streaming CSV export, atomic/presigned storage, flock/Postgres scheduler, expirywatch & DPDP consent ledger.",
+      "summary": "10 enterprise Go application workflow engines (100.0% coverage): transactional outbox, Chromium/pure-Go GST PDF invoices, multi-channel notifications (pure-stdlib Web Push RFC 8291/8292 VAPID, FCM HTTP v1, direct APNs HTTP/2 .p8, PushDispatcher, Resend/Brevo/SMTP/WhatsApp/DLT SMS/Slack/HMAC Webhooks/QuietHours/24h Cascade), partitioned audit + VerifyChain, streaming CSV export, atomic/presigned storage, flock/Postgres scheduler, expirywatch, DPDP consent ledger & dataport CSV FSM.",
       "metrics": {
-        "packages": 9,
+        "packages": 10,
         "coverage_percent": 100.0,
         "skills": 10
       },
@@ -122,7 +122,7 @@
         "pages_url": "https://abeta-dev.github.io/go-app-kit/"
       },
       "registries": [
-        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/@v/v0.12.0.info" }
+        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/@v/v0.13.0.info" }
       ],
       "skills": [
         "go-app-kit",
@@ -145,10 +145,10 @@
       "layer": "observability-infra",
       "stack": "observability",
       "toolchain": "OTel + LGTM + Terraform",
-      "version": "v0.6.0",
+      "version": "v0.7.0",
       "local_rel_path": "../go-backend-libraries/cloud-native-observability",
       "module": "github.com/abeta-dev/cloud-native-observability",
-      "summary": "Enterprise LGTM + OpenTelemetry Platform: OTel Collector (RE2 PII redaction, spanmetrics, servicegraph), Single-Node Host-Loopback VPS profile, 9 Grafana dashboards, Loki TSDB v13, Tempo, Promtool-verified SRE burn-rate alerts, ArgoCD App-of-Apps & 3-layer Terraform IaC.",
+      "summary": "Enterprise LGTM + OpenTelemetry Platform: OTel Collector (RE2 PII redaction, spanmetrics, servicegraph), Single-Node Host-Loopback VPS profile, 9 Grafana dashboards, Loki TSDB v13, Tempo, Promtool-verified SRE burn-rate, compliance/security audit & serverless DB pool alerts, ArgoCD App-of-Apps & 3-layer Terraform IaC.",
       "metrics": {
         "dashboards": 9,
         "coverage_percent": 100.0,

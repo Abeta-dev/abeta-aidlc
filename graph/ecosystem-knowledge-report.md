@@ -7,23 +7,23 @@ Deterministic, 100% local-path-agnostic cross-repository Context Graph & Knowled
 | Metric | Measured Value |
 | :--- | ---: |
 | **Active Repositories Federated** | `8` |
-| **Indexed Exported Symbols (`file:line`)** | `4394` |
+| **Indexed Exported Symbols (`file:line`)** | `4560` |
 | **Portable Agent Skills (`SKILL.md`)** | `51` |
 | **Canonical Cross-Repo Wire Contracts** | `2` |
 | **Cross-Repo Architectural Bridges** | `6` |
-| **Embedding-Ready RAG Chunks** | `161` |
+| **Embedding-Ready RAG Chunks** | `164` |
 
 ## 2. Repository Matrix & Symbol Coverage
 
 | Repository | Version | Stack / Layer | Symbols | Packages | Skills | Portal / Docs |
 | :--- | :---: | :--- | ---: | ---: | ---: | :--- |
-| [`Abeta-dev/go-libs`](https://github.com/Abeta-dev/go-libs) | **`v0.11.0`** | `go` (`foundation-go`) | `1057` | `53` | `5` | https://abeta-dev.github.io/go-libs/ |
-| [`Abeta-dev/go-fintech-india`](https://github.com/Abeta-dev/go-fintech-india) | **`v0.9.0`** | `go` (`domain-go`) | `183` | `1` | `4` | https://abeta-dev.github.io/go-fintech-india/ |
-| [`Abeta-dev/go-app-kit`](https://github.com/Abeta-dev/go-app-kit) | **`v0.12.0`** | `go` (`application-go`) | `475` | `10` | `10` | https://abeta-dev.github.io/go-app-kit/ |
-| [`Abeta-dev/cloud-native-observability`](https://github.com/Abeta-dev/cloud-native-observability) | **`v0.6.0`** | `observability` (`observability-infra`) | `0` | `0` | `4` | https://abeta-dev.github.io/cloud-native-observability/ |
+| [`Abeta-dev/go-libs`](https://github.com/Abeta-dev/go-libs) | **`v0.12.0`** | `go` (`foundation-go`) | `1131` | `55` | `5` | https://abeta-dev.github.io/go-libs/ |
+| [`Abeta-dev/go-fintech-india`](https://github.com/Abeta-dev/go-fintech-india) | **`v0.10.0`** | `go` (`domain-go`) | `204` | `1` | `4` | https://abeta-dev.github.io/go-fintech-india/ |
+| [`Abeta-dev/go-app-kit`](https://github.com/Abeta-dev/go-app-kit) | **`v0.13.0`** | `go` (`application-go`) | `520` | `11` | `10` | https://abeta-dev.github.io/go-app-kit/ |
+| [`Abeta-dev/cloud-native-observability`](https://github.com/Abeta-dev/cloud-native-observability) | **`v0.7.0`** | `observability` (`observability-infra`) | `0` | `0` | `4` | https://abeta-dev.github.io/cloud-native-observability/ |
 | [`Abeta-dev/sdui-bff`](https://github.com/Abeta-dev/sdui-bff) | **`v0.7.0`** | `go` (`runtime-bff`) | `192` | `14` | `1` | https://github.com/Abeta-dev/sdui-bff |
 | [`Abeta-dev/layout-engine`](https://github.com/Abeta-dev/layout-engine) | **`v0.5.2`** | `go` (`sdui-cms`) | `166` | `9` | `1` | https://github.com/Abeta-dev/layout-engine |
-| [`Abeta-dev/react-libs`](https://github.com/Abeta-dev/react-libs) | **`v0.26.0`** | `typescript-react` (`web-frontend`) | `830` | `16` | `8` | https://abeta-dev.github.io/react-libs/ |
+| [`Abeta-dev/react-libs`](https://github.com/Abeta-dev/react-libs) | **`v0.26.0`** | `typescript-react` (`web-frontend`) | `856` | `16` | `8` | https://abeta-dev.github.io/react-libs/ |
 | [`Abeta-dev/kmp`](https://github.com/Abeta-dev/kmp) | **`v0.12.0`** | `kotlin-kmp` (`native-multiplatform`) | `1491` | `29` | `7` | https://abeta-dev.github.io/kmp/ |
 
 ## 3. Cross-Repo Architectural & Wire-Contract Bridges
