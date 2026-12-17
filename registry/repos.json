@@ -223,10 +223,10 @@
       "layer": "web-frontend",
       "stack": "typescript-react",
       "toolchain": "React 19 + TypeScript 5 + Tailwind v4",
-      "version": "v0.26.0",
+      "version": "v0.27.0",
       "local_rel_path": "../react-libs",
       "module": "@abeta.dev/react-libs",
-      "summary": "Production-grade React 19 component library & enterprise design system (8 npm packages): @abeta.dev/ui, @abeta.dev/india, @abeta.dev/talent, @abeta.dev/auth, @abeta.dev/analytics, @abeta.dev/push (W3C VAPID + optional FCM + SW + SSE Notification Bell Inbox), @abeta.dev/mcp, and @abeta.dev/react-libs.",
+      "summary": "Production-grade React 19 component library & enterprise design system (8 npm packages): @abeta.dev/ui, @abeta.dev/india (GSTIN/PAN/IFSC/UPI + pure IST/paise helpers), @abeta.dev/talent, @abeta.dev/auth (FeatureFlagProvider + RFC 8693 ImpersonationBanner), @abeta.dev/analytics, @abeta.dev/push (W3C VAPID + optional FCM + SW + SSE Notification Bell Inbox), @abeta.dev/mcp, and @abeta.dev/react-libs.",
       "metrics": {
         "packages": 8,
         "skills": 8
@@ -239,9 +239,9 @@
         "pages_url": "https://abeta-dev.github.io/react-libs/"
       },
       "registries": [
-        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/push/0.26.0" },
-        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/ui/0.26.0" },
-        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/mcp/0.26.0" }
+        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/push/0.27.0" },
+        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/ui/0.27.0" },
+        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/mcp/0.27.0" }
       ],
       "skills": [
         "react-libs",
