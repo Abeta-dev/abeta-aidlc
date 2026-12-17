@@ -142,6 +142,7 @@ class TestSkillsAndMultiIDEConfigs(unittest.TestCase):
             "reusable-hygiene-gate.yml",
             "reusable-wire-parity.yml",
             "reusable-ruthless-pr-review.yml",
+            "reusable-ruthless-ai-review.yml",
             "codeql.yml",
             "scorecard.yml",
         }
