@@ -370,7 +370,6 @@
           "symbol_verified": true,
           "expected_repo": "go-app-kit",
           "top_repos": [
-            "go-app-kit",
             "go-app-kit"
           ]
         },

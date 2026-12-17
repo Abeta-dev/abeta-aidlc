@@ -35,13 +35,13 @@
   ],
   "stats": {
     "repositories": 8,
-    "total_symbols": 4394,
+    "total_symbols": 4560,
     "total_skills": 51,
     "hub_skills": 11,
     "supported_ides": 8,
     "wire_contracts": 2,
     "cross_repo_bridges": 6,
-    "rag_chunks": 161,
+    "rag_chunks": 164,
     "graph_nodes": 61,
     "graph_edges": 64
   },
@@ -53,8 +53,8 @@
       "stack": "go",
       "layer": "foundation-go",
       "module": "github.com/abeta-dev/go-libs",
-      "symbols_indexed": 1057,
-      "packages_indexed": 53,
+      "symbols_indexed": 1131,
+      "packages_indexed": 55,
       "skills_count": 5,
       "pages_url": "https://abeta-dev.github.io/go-libs/"
     },
@@ -65,7 +65,7 @@
       "stack": "go",
       "layer": "domain-go",
       "module": "github.com/abeta-dev/go-fintech-india",
-      "symbols_indexed": 183,
+      "symbols_indexed": 204,
       "packages_indexed": 1,
       "skills_count": 4,
       "pages_url": "https://abeta-dev.github.io/go-fintech-india/"
@@ -77,8 +77,8 @@
       "stack": "go",
       "layer": "application-go",
       "module": "github.com/abeta-dev/go-app-kit",
-      "symbols_indexed": 475,
-      "packages_indexed": 10,
+      "symbols_indexed": 520,
+      "packages_indexed": 11,
       "skills_count": 10,
       "pages_url": "https://abeta-dev.github.io/go-app-kit/"
     },
@@ -125,7 +125,7 @@
       "stack": "typescript-react",
       "layer": "web-frontend",
       "module": "@abeta.dev/react-libs",
-      "symbols_indexed": 830,
+      "symbols_indexed": 856,
       "packages_indexed": 16,
       "skills_count": 8,
       "pages_url": "https://abeta-dev.github.io/react-libs/"
@@ -152,7 +152,7 @@
       "stack": "go",
       "layer": "foundation-go",
       "module": "github.com/abeta-dev/go-libs",
-      "symbol_count": 1057,
+      "symbol_count": 1131,
       "skills": [
         "go-libs",
         "go-libs-resilience",
@@ -214,7 +214,7 @@
       "stack": "go",
       "layer": "domain-go",
       "module": "github.com/abeta-dev/go-fintech-india",
-      "symbol_count": 183,
+      "symbol_count": 204,
       "skills": [
         "go-fintech-india",
         "go-fintech-india-money-tax",
@@ -271,7 +271,7 @@
       "stack": "go",
       "layer": "application-go",
       "module": "github.com/abeta-dev/go-app-kit",
-      "symbol_count": 475,
+      "symbol_count": 520,
       "skills": [
         "go-app-kit",
         "go-app-kit-outbox",
@@ -480,7 +480,7 @@
       "stack": "typescript-react",
       "layer": "web-frontend",
       "module": "@abeta.dev/react-libs",
-      "symbol_count": 830,
+      "symbol_count": 856,
       "skills": [
         "react-libs",
         "react-libs-ui",
@@ -3737,6 +3737,348 @@
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/etag/etag.go#L283"
     },
     {
+      "id": "go-libs:featureflag:*MemoryStore.DeleteOverride",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "*MemoryStore.DeleteOverride",
+      "file": "featureflag/featureflag.go",
+      "line": 231,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L231"
+    },
+    {
+      "id": "go-libs:featureflag:*MemoryStore.LoadFlags",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "*MemoryStore.LoadFlags",
+      "file": "featureflag/featureflag.go",
+      "line": 141,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L141"
+    },
+    {
+      "id": "go-libs:featureflag:*MemoryStore.LoadOverrides",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "*MemoryStore.LoadOverrides",
+      "file": "featureflag/featureflag.go",
+      "line": 158,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L158"
+    },
+    {
+      "id": "go-libs:featureflag:*MemoryStore.SetOverride",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "*MemoryStore.SetOverride",
+      "file": "featureflag/featureflag.go",
+      "line": 202,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L202"
+    },
+    {
+      "id": "go-libs:featureflag:*MemoryStore.UpsertFlag",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "*MemoryStore.UpsertFlag",
+      "file": "featureflag/featureflag.go",
+      "line": 180,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L180"
+    },
+    {
+      "id": "go-libs:featureflag:*Registry.DeleteTenantOverride",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "*Registry.DeleteTenantOverride",
+      "file": "featureflag/featureflag.go",
+      "line": 458,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L458"
+    },
+    {
+      "id": "go-libs:featureflag:*Registry.Evaluate",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "*Registry.Evaluate",
+      "file": "featureflag/featureflag.go",
+      "line": 327,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L327"
+    },
+    {
+      "id": "go-libs:featureflag:*Registry.Invalidate",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "*Registry.Invalidate",
+      "file": "featureflag/featureflag.go",
+      "line": 475,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L475"
+    },
+    {
+      "id": "go-libs:featureflag:*Registry.InvalidateTenant",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "*Registry.InvalidateTenant",
+      "file": "featureflag/featureflag.go",
+      "line": 485,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L485"
+    },
+    {
+      "id": "go-libs:featureflag:*Registry.IsEnabled",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "*Registry.IsEnabled",
+      "file": "featureflag/featureflag.go",
+      "line": 357,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L357"
+    },
+    {
+      "id": "go-libs:featureflag:*Registry.ListFlags",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "*Registry.ListFlags",
+      "file": "featureflag/featureflag.go",
+      "line": 394,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L394"
+    },
+    {
+      "id": "go-libs:featureflag:*Registry.ResolveAll",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "*Registry.ResolveAll",
+      "file": "featureflag/featureflag.go",
+      "line": 373,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L373"
+    },
+    {
+      "id": "go-libs:featureflag:*Registry.SetTenantOverride",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "*Registry.SetTenantOverride",
+      "file": "featureflag/featureflag.go",
+      "line": 435,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L435"
+    },
+    {
+      "id": "go-libs:featureflag:*Registry.UpsertFlag",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "*Registry.UpsertFlag",
+      "file": "featureflag/featureflag.go",
+      "line": 411,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L411"
+    },
+    {
+      "id": "go-libs:featureflag:Bucket",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "Bucket",
+      "file": "featureflag/featureflag.go",
+      "line": 90,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L90"
+    },
+    {
+      "id": "go-libs:featureflag:Decision",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "Decision",
+      "file": "featureflag/featureflag.go",
+      "line": 71,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L71"
+    },
+    {
+      "id": "go-libs:featureflag:DefaultTTL",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "DefaultTTL",
+      "file": "featureflag/featureflag.go",
+      "line": 19,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L19"
+    },
+    {
+      "id": "go-libs:featureflag:ErrEmptyTenantID",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "ErrEmptyTenantID",
+      "file": "featureflag/featureflag.go",
+      "line": 47,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L47"
+    },
+    {
+      "id": "go-libs:featureflag:ErrFlagNotFound",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "ErrFlagNotFound",
+      "file": "featureflag/featureflag.go",
+      "line": 41,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L41"
+    },
+    {
+      "id": "go-libs:featureflag:ErrInvalidFlagKey",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "ErrInvalidFlagKey",
+      "file": "featureflag/featureflag.go",
+      "line": 43,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L43"
+    },
+    {
+      "id": "go-libs:featureflag:ErrInvalidRolloutPct",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "ErrInvalidRolloutPct",
+      "file": "featureflag/featureflag.go",
+      "line": 45,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L45"
+    },
+    {
+      "id": "go-libs:featureflag:Flag",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "Flag",
+      "file": "featureflag/featureflag.go",
+      "line": 51,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L51"
+    },
+    {
+      "id": "go-libs:featureflag:MemoryStore",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "MemoryStore",
+      "file": "featureflag/featureflag.go",
+      "line": 116,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L116"
+    },
+    {
+      "id": "go-libs:featureflag:NewMemoryStore",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "NewMemoryStore",
+      "file": "featureflag/featureflag.go",
+      "line": 124,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L124"
+    },
+    {
+      "id": "go-libs:featureflag:NewRegistry",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "NewRegistry",
+      "file": "featureflag/featureflag.go",
+      "line": 300,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L300"
+    },
+    {
+      "id": "go-libs:featureflag:Option",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "Option",
+      "file": "featureflag/featureflag.go",
+      "line": 255,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L255"
+    },
+    {
+      "id": "go-libs:featureflag:Override",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "Override",
+      "file": "featureflag/featureflag.go",
+      "line": 62,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L62"
+    },
+    {
+      "id": "go-libs:featureflag:Registry",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "Registry",
+      "file": "featureflag/featureflag.go",
+      "line": 284,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L284"
+    },
+    {
+      "id": "go-libs:featureflag:Source",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "Source",
+      "file": "featureflag/featureflag.go",
+      "line": 22,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L22"
+    },
+    {
+      "id": "go-libs:featureflag:SourceDefault",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "SourceDefault",
+      "file": "featureflag/featureflag.go",
+      "line": 36,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L36"
+    },
+    {
+      "id": "go-libs:featureflag:SourceGlobalDisabled",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "SourceGlobalDisabled",
+      "file": "featureflag/featureflag.go",
+      "line": 28,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L28"
+    },
+    {
+      "id": "go-libs:featureflag:SourceGlobalEnabled",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "SourceGlobalEnabled",
+      "file": "featureflag/featureflag.go",
+      "line": 30,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L30"
+    },
+    {
+      "id": "go-libs:featureflag:SourceRolloutBucket",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "SourceRolloutBucket",
+      "file": "featureflag/featureflag.go",
+      "line": 34,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L34"
+    },
+    {
+      "id": "go-libs:featureflag:SourceRolloutZero",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "SourceRolloutZero",
+      "file": "featureflag/featureflag.go",
+      "line": 32,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L32"
+    },
+    {
+      "id": "go-libs:featureflag:SourceTenantOverride",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "SourceTenantOverride",
+      "file": "featureflag/featureflag.go",
+      "line": 26,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L26"
+    },
+    {
+      "id": "go-libs:featureflag:Store",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "Store",
+      "file": "featureflag/featureflag.go",
+      "line": 80,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L80"
+    },
+    {
+      "id": "go-libs:featureflag:WithNow",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "WithNow",
+      "file": "featureflag/featureflag.go",
+      "line": 269,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L269"
+    },
+    {
+      "id": "go-libs:featureflag:WithTTL",
+      "repo": "go-libs",
+      "package": "featureflag",
+      "name": "WithTTL",
+      "file": "featureflag/featureflag.go",
+      "line": 259,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/featureflag/featureflag.go#L259"
+    },
+    {
       "id": "go-libs:fieldcrypto:*Keyring.BlindIndex",
       "repo": "go-libs",
       "package": "fieldcrypto",
@@ -4115,6 +4457,24 @@
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L30"
     },
     {
+      "id": "go-libs:ginmw:*MetricsTracker.Quantile",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "*MetricsTracker.Quantile",
+      "file": "ginmw/red_metrics.go",
+      "line": 103,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/red_metrics.go#L103"
+    },
+    {
+      "id": "go-libs:ginmw:*MetricsTracker.Snapshot",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "*MetricsTracker.Snapshot",
+      "file": "ginmw/red_metrics.go",
+      "line": 141,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/red_metrics.go#L141"
+    },
+    {
       "id": "go-libs:ginmw:*ginCompressWriter.Flush",
       "repo": "go-libs",
       "package": "ginmw",
@@ -4309,8 +4669,8 @@
       "package": "ginmw",
       "name": "DefaultMetrics",
       "file": "ginmw/red_metrics.go",
-      "line": 100,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/red_metrics.go#L100"
+      "line": 194,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/red_metrics.go#L194"
     },
     {
       "id": "go-libs:ginmw:DefaultTenantContextKey",
@@ -4412,6 +4772,15 @@
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/tenant.go#L285"
     },
     {
+      "id": "go-libs:ginmw:FeatureGateConfig",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "FeatureGateConfig",
+      "file": "ginmw/featureflag.go",
+      "line": 15,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/featureflag.go#L15"
+    },
+    {
       "id": "go-libs:ginmw:GenerateToken",
       "repo": "go-libs",
       "package": "ginmw",
@@ -4455,6 +4824,24 @@
       "file": "ginmw/idempotency.go",
       "line": 36,
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/idempotency.go#L36"
+    },
+    {
+      "id": "go-libs:ginmw:ImpersonationGuard",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "ImpersonationGuard",
+      "file": "ginmw/impersonation.go",
+      "line": 42,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/impersonation.go#L42"
+    },
+    {
+      "id": "go-libs:ginmw:ImpersonationGuardConfig",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "ImpersonationGuardConfig",
+      "file": "ginmw/impersonation.go",
+      "line": 16,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/impersonation.go#L16"
     },
     {
       "id": "go-libs:ginmw:LimitBodyAuth",
@@ -4507,8 +4894,8 @@
       "package": "ginmw",
       "name": "MetricsEndpoint",
       "file": "ginmw/red_metrics.go",
-      "line": 140,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/red_metrics.go#L140"
+      "line": 234,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/red_metrics.go#L234"
     },
     {
       "id": "go-libs:ginmw:MetricsOption",
@@ -4516,8 +4903,17 @@
       "package": "ginmw",
       "name": "MetricsOption",
       "file": "ginmw/red_metrics.go",
-      "line": 26,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/red_metrics.go#L26"
+      "line": 28,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/red_metrics.go#L28"
+    },
+    {
+      "id": "go-libs:ginmw:MetricsSnapshot",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "MetricsSnapshot",
+      "file": "ginmw/red_metrics.go",
+      "line": 50,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/red_metrics.go#L50"
     },
     {
       "id": "go-libs:ginmw:MetricsTracker",
@@ -4525,8 +4921,8 @@
       "package": "ginmw",
       "name": "MetricsTracker",
       "file": "ginmw/red_metrics.go",
-      "line": 40,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/red_metrics.go#L40"
+      "line": 65,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/red_metrics.go#L65"
     },
     {
       "id": "go-libs:ginmw:NewLoopbackGuard",
@@ -4543,8 +4939,8 @@
       "package": "ginmw",
       "name": "NewMetricsTracker",
       "file": "ginmw/red_metrics.go",
-      "line": 56,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/red_metrics.go#L56"
+      "line": 82,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/red_metrics.go#L82"
     },
     {
       "id": "go-libs:ginmw:PermissionProvider",
@@ -4588,8 +4984,8 @@
       "package": "ginmw",
       "name": "REDMetrics",
       "file": "ginmw/red_metrics.go",
-      "line": 103,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/red_metrics.go#L103"
+      "line": 197,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/red_metrics.go#L197"
     },
     {
       "id": "go-libs:ginmw:RateLimitWithLimiter",
@@ -4644,6 +5040,15 @@
       "file": "ginmw/rbac.go",
       "line": 67,
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/rbac.go#L67"
+    },
+    {
+      "id": "go-libs:ginmw:RequireFeature",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "RequireFeature",
+      "file": "ginmw/featureflag.go",
+      "line": 37,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/featureflag.go#L37"
     },
     {
       "id": "go-libs:ginmw:RequirePermission",
@@ -4880,13 +5285,22 @@
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/recovery.go#L26"
     },
     {
+      "id": "go-libs:ginmw:WithRuntimeMetrics",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "WithRuntimeMetrics",
+      "file": "ginmw/red_metrics.go",
+      "line": 42,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/red_metrics.go#L42"
+    },
+    {
       "id": "go-libs:ginmw:WithServiceName",
       "repo": "go-libs",
       "package": "ginmw",
       "name": "WithServiceName",
       "file": "ginmw/red_metrics.go",
-      "line": 30,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/red_metrics.go#L30"
+      "line": 32,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/red_metrics.go#L32"
     },
     {
       "id": "go-libs:ginmw:WithSlowThreshold",
@@ -5528,6 +5942,15 @@
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/httpmw.go#L87"
     },
     {
+      "id": "go-libs:httpmw:FeatureGateConfig",
+      "repo": "go-libs",
+      "package": "httpmw",
+      "name": "FeatureGateConfig",
+      "file": "httpmw/featureflag.go",
+      "line": 15,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/featureflag.go#L15"
+    },
+    {
       "id": "go-libs:httpmw:GlobalRateLimit",
       "repo": "go-libs",
       "package": "httpmw",
@@ -5535,6 +5958,24 @@
       "file": "httpmw/httpmw.go",
       "line": 121,
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/httpmw.go#L121"
+    },
+    {
+      "id": "go-libs:httpmw:ImpersonationGuard",
+      "repo": "go-libs",
+      "package": "httpmw",
+      "name": "ImpersonationGuard",
+      "file": "httpmw/impersonation.go",
+      "line": 51,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/impersonation.go#L51"
+    },
+    {
+      "id": "go-libs:httpmw:ImpersonationGuardConfig",
+      "repo": "go-libs",
+      "package": "httpmw",
+      "name": "ImpersonationGuardConfig",
+      "file": "httpmw/impersonation.go",
+      "line": 16,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/impersonation.go#L16"
     },
     {
       "id": "go-libs:httpmw:LimitBody",
@@ -5688,6 +6129,15 @@
       "file": "httpmw/httpmw.go",
       "line": 150,
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/httpmw.go#L150"
+    },
+    {
+      "id": "go-libs:httpmw:RequireFeature",
+      "repo": "go-libs",
+      "package": "httpmw",
+      "name": "RequireFeature",
+      "file": "httpmw/featureflag.go",
+      "line": 46,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/featureflag.go#L46"
     },
     {
       "id": "go-libs:httpmw:RequirePermission",
@@ -6444,6 +6894,222 @@
       "file": "idempotency/middleware.go",
       "line": 53,
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L53"
+    },
+    {
+      "id": "go-libs:impersonation:Decision",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "Decision",
+      "file": "impersonation/impersonation.go",
+      "line": 77,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L77"
+    },
+    {
+      "id": "go-libs:impersonation:DefaultPolicy",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "DefaultPolicy",
+      "file": "impersonation/impersonation.go",
+      "line": 104,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L104"
+    },
+    {
+      "id": "go-libs:impersonation:EffectiveMode",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "EffectiveMode",
+      "file": "impersonation/impersonation.go",
+      "line": 162,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L162"
+    },
+    {
+      "id": "go-libs:impersonation:ErrInvalidMode",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "ErrInvalidMode",
+      "file": "impersonation/impersonation.go",
+      "line": 48,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L48"
+    },
+    {
+      "id": "go-libs:impersonation:ErrMutationBlocked",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "ErrMutationBlocked",
+      "file": "impersonation/impersonation.go",
+      "line": 39,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L39"
+    },
+    {
+      "id": "go-libs:impersonation:ErrPathBlocked",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "ErrPathBlocked",
+      "file": "impersonation/impersonation.go",
+      "line": 42,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L42"
+    },
+    {
+      "id": "go-libs:impersonation:ErrPathTraversal",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "ErrPathTraversal",
+      "file": "impersonation/impersonation.go",
+      "line": 51,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L51"
+    },
+    {
+      "id": "go-libs:impersonation:ErrSessionExpired",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "ErrSessionExpired",
+      "file": "impersonation/impersonation.go",
+      "line": 45,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L45"
+    },
+    {
+      "id": "go-libs:impersonation:ErrorCodeBlocked",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "ErrorCodeBlocked",
+      "file": "impersonation/impersonation.go",
+      "line": 31,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L31"
+    },
+    {
+      "id": "go-libs:impersonation:ErrorCodeExpired",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "ErrorCodeExpired",
+      "file": "impersonation/impersonation.go",
+      "line": 33,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L33"
+    },
+    {
+      "id": "go-libs:impersonation:EvaluateRequest",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "EvaluateRequest",
+      "file": "impersonation/impersonation.go",
+      "line": 209,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L209"
+    },
+    {
+      "id": "go-libs:impersonation:HeaderActive",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "HeaderActive",
+      "file": "impersonation/impersonation.go",
+      "line": 27,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L27"
+    },
+    {
+      "id": "go-libs:impersonation:HeaderMode",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "HeaderMode",
+      "file": "impersonation/impersonation.go",
+      "line": 29,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L29"
+    },
+    {
+      "id": "go-libs:impersonation:Mode",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "Mode",
+      "file": "impersonation/impersonation.go",
+      "line": 17,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L17"
+    },
+    {
+      "id": "go-libs:impersonation:ModeFull",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "ModeFull",
+      "file": "impersonation/impersonation.go",
+      "line": 24,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L24"
+    },
+    {
+      "id": "go-libs:impersonation:ModeHeader",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "ModeHeader",
+      "file": "impersonation/impersonation.go",
+      "line": 139,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L139"
+    },
+    {
+      "id": "go-libs:impersonation:ModeReadOnly",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "ModeReadOnly",
+      "file": "impersonation/impersonation.go",
+      "line": 21,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L21"
+    },
+    {
+      "id": "go-libs:impersonation:NormalizePath",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "NormalizePath",
+      "file": "impersonation/impersonation.go",
+      "line": 180,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L180"
+    },
+    {
+      "id": "go-libs:impersonation:Policy",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "Policy",
+      "file": "impersonation/impersonation.go",
+      "line": 70,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L70"
+    },
+    {
+      "id": "go-libs:impersonation:RequestRawPath",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "RequestRawPath",
+      "file": "impersonation/impersonation.go",
+      "line": 149,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L149"
+    },
+    {
+      "id": "go-libs:impersonation:ResolvePolicy",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "ResolvePolicy",
+      "file": "impersonation/impersonation.go",
+      "line": 120,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L120"
+    },
+    {
+      "id": "go-libs:impersonation:Session",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "Session",
+      "file": "impersonation/impersonation.go",
+      "line": 57,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L57"
+    },
+    {
+      "id": "go-libs:impersonation:SessionFromContext",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "SessionFromContext",
+      "file": "impersonation/impersonation.go",
+      "line": 93,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L93"
+    },
+    {
+      "id": "go-libs:impersonation:WithSession",
+      "repo": "go-libs",
+      "package": "impersonation",
+      "name": "WithSession",
+      "file": "impersonation/impersonation.go",
+      "line": 85,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/impersonation/impersonation.go#L85"
     },
     {
       "id": "go-libs:jwks:*Resolver.GetECPublicKey",
@@ -10568,6 +11234,15 @@
       "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/money.go#L66"
     },
     {
+      "id": "go-fintech-india:.:ActiveTaxAct",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "ActiveTaxAct",
+      "file": "taxref.go",
+      "line": 209,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/taxref.go#L209"
+    },
+    {
       "id": "go-fintech-india:.:Add",
       "repo": "go-fintech-india",
       "package": ".",
@@ -10757,6 +11432,15 @@
       "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/aging.go#L112"
     },
     {
+      "id": "go-fintech-india:.:CalculateCashRunway",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "CalculateCashRunway",
+      "file": "runway.go",
+      "line": 137,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/runway.go#L137"
+    },
+    {
       "id": "go-fintech-india:.:CalculateEPF",
       "repo": "go-fintech-india",
       "package": ".",
@@ -10892,6 +11576,51 @@
       "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/aadhaar.go#L50"
     },
     {
+      "id": "go-fintech-india:.:CashDonation80GLimit",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "CashDonation80GLimit",
+      "file": "donation80g.go",
+      "line": 21,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/donation80g.go#L21"
+    },
+    {
+      "id": "go-fintech-india:.:CashRunwayInput",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "CashRunwayInput",
+      "file": "runway.go",
+      "line": 23,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/runway.go#L23"
+    },
+    {
+      "id": "go-fintech-india:.:CashRunwayReport",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "CashRunwayReport",
+      "file": "runway.go",
+      "line": 35,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/runway.go#L35"
+    },
+    {
+      "id": "go-fintech-india:.:CashflowScenarioInput",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "CashflowScenarioInput",
+      "file": "runway.go",
+      "line": 53,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/runway.go#L53"
+    },
+    {
+      "id": "go-fintech-india:.:CashflowYearProjection",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "CashflowYearProjection",
+      "file": "runway.go",
+      "line": 66,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/runway.go#L66"
+    },
+    {
       "id": "go-fintech-india:.:CategorizeAging",
       "repo": "go-fintech-india",
       "package": ".",
@@ -10926,6 +11655,33 @@
       "file": "fy.go",
       "line": 84,
       "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/fy.go#L84"
+    },
+    {
+      "id": "go-fintech-india:.:Donation80GInput",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "Donation80GInput",
+      "file": "donation80g.go",
+      "line": 49,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/donation80g.go#L49"
+    },
+    {
+      "id": "go-fintech-india:.:Donation80GResult",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "Donation80GResult",
+      "file": "donation80g.go",
+      "line": 60,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/donation80g.go#L60"
+    },
+    {
+      "id": "go-fintech-india:.:DonationPaymentMode",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "DonationPaymentMode",
+      "file": "donation80g.go",
+      "line": 24,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/donation80g.go#L24"
     },
     {
       "id": "go-fintech-india:.:EPFBreakdown",
@@ -10998,6 +11754,24 @@
       "file": "pan.go",
       "line": 127,
       "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/pan.go#L127"
+    },
+    {
+      "id": "go-fintech-india:.:ErrUnknownTaxRefKey",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "ErrUnknownTaxRefKey",
+      "file": "taxref.go",
+      "line": 89,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/taxref.go#L89"
+    },
+    {
+      "id": "go-fintech-india:.:EvaluateDonation80G",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "EvaluateDonation80G",
+      "file": "donation80g.go",
+      "line": 139,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/donation80g.go#L139"
     },
     {
       "id": "go-fintech-india:.:ExtractPAN",
@@ -11162,6 +11936,24 @@
       "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/words.go#L87"
     },
     {
+      "id": "go-fintech-india:.:IncomeTaxAct2025EffectiveDate",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "IncomeTaxAct2025EffectiveDate",
+      "file": "taxref.go",
+      "line": 34,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/taxref.go#L34"
+    },
+    {
+      "id": "go-fintech-india:.:IsCashDonationOver80GCap",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "IsCashDonationOver80GCap",
+      "file": "donation80g.go",
+      "line": 120,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/donation80g.go#L120"
+    },
+    {
       "id": "go-fintech-india:.:IsKnownPSPHandle",
       "repo": "go-fintech-india",
       "package": ".",
@@ -11286,6 +12078,15 @@
       "file": "fy.go",
       "line": 18,
       "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/fy.go#L18"
+    },
+    {
+      "id": "go-fintech-india:.:ListTaxReferences",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "ListTaxReferences",
+      "file": "taxref.go",
+      "line": 253,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/taxref.go#L253"
     },
     {
       "id": "go-fintech-india:.:MICRBankCode",
@@ -11576,6 +12377,15 @@
       "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/aging.go#L140"
     },
     {
+      "id": "go-fintech-india:.:ProjectCashflow",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "ProjectCashflow",
+      "file": "runway.go",
+      "line": 194,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/runway.go#L194"
+    },
+    {
       "id": "go-fintech-india:.:Quarter",
       "repo": "go-fintech-india",
       "package": ".",
@@ -11673,6 +12483,24 @@
       "file": "ifsc_resolver.go",
       "line": 247,
       "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/ifsc_resolver.go#L247"
+    },
+    {
+      "id": "go-fintech-india:.:ResolveTaxReference",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "ResolveTaxReference",
+      "file": "taxref.go",
+      "line": 221,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/taxref.go#L221"
+    },
+    {
+      "id": "go-fintech-india:.:RunwayMonths",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "RunwayMonths",
+      "file": "runway.go",
+      "line": 47,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/runway.go#L47"
     },
     {
       "id": "go-fintech-india:.:Rupees",
@@ -11907,6 +12735,33 @@
       "file": "tally_xml.go",
       "line": 15,
       "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tally_xml.go#L15"
+    },
+    {
+      "id": "go-fintech-india:.:TaxActVersion",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "TaxActVersion",
+      "file": "taxref.go",
+      "line": 11,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/taxref.go#L11"
+    },
+    {
+      "id": "go-fintech-india:.:TaxRefKey",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "TaxRefKey",
+      "file": "taxref.go",
+      "line": 38,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/taxref.go#L38"
+    },
+    {
+      "id": "go-fintech-india:.:TaxReference",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "TaxReference",
+      "file": "taxref.go",
+      "line": 75,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/taxref.go#L75"
     },
     {
       "id": "go-fintech-india:.:TaxRegime",
@@ -12251,6 +13106,15 @@
       "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L51"
     },
     {
+      "id": "go-app-kit:audit:ChainVerification",
+      "repo": "go-app-kit",
+      "package": "audit",
+      "name": "ChainVerification",
+      "file": "audit/verify.go",
+      "line": 21,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L21"
+    },
+    {
       "id": "go-app-kit:audit:Comment",
       "repo": "go-app-kit",
       "package": "audit",
@@ -12314,6 +13178,24 @@
       "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L187"
     },
     {
+      "id": "go-app-kit:audit:ErrEmptyHash",
+      "repo": "go-app-kit",
+      "package": "audit",
+      "name": "ErrEmptyHash",
+      "file": "audit/verify.go",
+      "line": 12,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L12"
+    },
+    {
+      "id": "go-app-kit:audit:ErrHashMismatch",
+      "repo": "go-app-kit",
+      "package": "audit",
+      "name": "ErrHashMismatch",
+      "file": "audit/verify.go",
+      "line": 16,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L16"
+    },
+    {
       "id": "go-app-kit:audit:ErrInvalidTableName",
       "repo": "go-app-kit",
       "package": "audit",
@@ -12330,6 +13212,15 @@
       "file": "audit/audit.go",
       "line": 22,
       "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L22"
+    },
+    {
+      "id": "go-app-kit:audit:ErrPrevHashMismatch",
+      "repo": "go-app-kit",
+      "package": "audit",
+      "name": "ErrPrevHashMismatch",
+      "file": "audit/verify.go",
+      "line": 14,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L14"
     },
     {
       "id": "go-app-kit:audit:Event",
@@ -12420,6 +13311,24 @@
       "file": "audit/audit.go",
       "line": 165,
       "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L165"
+    },
+    {
+      "id": "go-app-kit:audit:ResolveEventHashes",
+      "repo": "go-app-kit",
+      "package": "audit",
+      "name": "ResolveEventHashes",
+      "file": "audit/verify.go",
+      "line": 35,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L35"
+    },
+    {
+      "id": "go-app-kit:audit:VerifyChain",
+      "repo": "go-app-kit",
+      "package": "audit",
+      "name": "VerifyChain",
+      "file": "audit/verify.go",
+      "line": 54,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L54"
     },
     {
       "id": "go-app-kit:audit:WithComment",
@@ -12681,6 +13590,357 @@
       "file": "consent/consent.go",
       "line": 63,
       "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/consent/consent.go#L63"
+    },
+    {
+      "id": "go-app-kit:dataport:*Engine[T].Commit",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "*Engine[T].Commit",
+      "file": "dataport/dataport.go",
+      "line": 374,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L374"
+    },
+    {
+      "id": "go-app-kit:dataport:*Engine[T].DryRun",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "*Engine[T].DryRun",
+      "file": "dataport/dataport.go",
+      "line": 305,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L305"
+    },
+    {
+      "id": "go-app-kit:dataport:*Engine[T].Rollback",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "*Engine[T].Rollback",
+      "file": "dataport/dataport.go",
+      "line": 423,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L423"
+    },
+    {
+      "id": "go-app-kit:dataport:*MemoryJobStore.Get",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "*MemoryJobStore.Get",
+      "file": "dataport/dataport.go",
+      "line": 191,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L191"
+    },
+    {
+      "id": "go-app-kit:dataport:*MemoryJobStore.List",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "*MemoryJobStore.List",
+      "file": "dataport/dataport.go",
+      "line": 211,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L211"
+    },
+    {
+      "id": "go-app-kit:dataport:*MemoryJobStore.Save",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "*MemoryJobStore.Save",
+      "file": "dataport/dataport.go",
+      "line": 167,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L167"
+    },
+    {
+      "id": "go-app-kit:dataport:ActionCommit",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "ActionCommit",
+      "file": "dataport/dataport.go",
+      "line": 32,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L32"
+    },
+    {
+      "id": "go-app-kit:dataport:ActionRollback",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "ActionRollback",
+      "file": "dataport/dataport.go",
+      "line": 33,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L33"
+    },
+    {
+      "id": "go-app-kit:dataport:CommitFunc",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "CommitFunc",
+      "file": "dataport/dataport.go",
+      "line": 139,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L139"
+    },
+    {
+      "id": "go-app-kit:dataport:CommitOptions",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "CommitOptions",
+      "file": "dataport/dataport.go",
+      "line": 126,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L126"
+    },
+    {
+      "id": "go-app-kit:dataport:DryRunOptions",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "DryRunOptions",
+      "file": "dataport/dataport.go",
+      "line": 110,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L110"
+    },
+    {
+      "id": "go-app-kit:dataport:DryRunResult",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "DryRunResult",
+      "file": "dataport/dataport.go",
+      "line": 119,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L119"
+    },
+    {
+      "id": "go-app-kit:dataport:Engine",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "Engine",
+      "file": "dataport/dataport.go",
+      "line": 265,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L265"
+    },
+    {
+      "id": "go-app-kit:dataport:EngineOption",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "EngineOption",
+      "file": "dataport/dataport.go",
+      "line": 237,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L237"
+    },
+    {
+      "id": "go-app-kit:dataport:ErrHasRowExceptions",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "ErrHasRowExceptions",
+      "file": "dataport/dataport.go",
+      "line": 44,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L44"
+    },
+    {
+      "id": "go-app-kit:dataport:ErrInvalidDataset",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "ErrInvalidDataset",
+      "file": "dataport/dataport.go",
+      "line": 46,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L46"
+    },
+    {
+      "id": "go-app-kit:dataport:ErrInvalidJobID",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "ErrInvalidJobID",
+      "file": "dataport/dataport.go",
+      "line": 48,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L48"
+    },
+    {
+      "id": "go-app-kit:dataport:ErrInvalidTransition",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "ErrInvalidTransition",
+      "file": "dataport/dataport.go",
+      "line": 40,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L40"
+    },
+    {
+      "id": "go-app-kit:dataport:ErrJobNotFound",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "ErrJobNotFound",
+      "file": "dataport/dataport.go",
+      "line": 38,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L38"
+    },
+    {
+      "id": "go-app-kit:dataport:ErrNilCommitter",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "ErrNilCommitter",
+      "file": "dataport/dataport.go",
+      "line": 54,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L54"
+    },
+    {
+      "id": "go-app-kit:dataport:ErrNilRollbacker",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "ErrNilRollbacker",
+      "file": "dataport/dataport.go",
+      "line": 56,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L56"
+    },
+    {
+      "id": "go-app-kit:dataport:ErrNilStore",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "ErrNilStore",
+      "file": "dataport/dataport.go",
+      "line": 50,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L50"
+    },
+    {
+      "id": "go-app-kit:dataport:ErrNilValidator",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "ErrNilValidator",
+      "file": "dataport/dataport.go",
+      "line": 52,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L52"
+    },
+    {
+      "id": "go-app-kit:dataport:ErrNoValidRows",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "ErrNoValidRows",
+      "file": "dataport/dataport.go",
+      "line": 42,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L42"
+    },
+    {
+      "id": "go-app-kit:dataport:Job",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "Job",
+      "file": "dataport/dataport.go",
+      "line": 92,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L92"
+    },
+    {
+      "id": "go-app-kit:dataport:JobStore",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "JobStore",
+      "file": "dataport/dataport.go",
+      "line": 146,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L146"
+    },
+    {
+      "id": "go-app-kit:dataport:MemoryJobStore",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "MemoryJobStore",
+      "file": "dataport/dataport.go",
+      "line": 154,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L154"
+    },
+    {
+      "id": "go-app-kit:dataport:NewEngine",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "NewEngine",
+      "file": "dataport/dataport.go",
+      "line": 277,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L277"
+    },
+    {
+      "id": "go-app-kit:dataport:NewLifecycleMachine",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "NewLifecycleMachine",
+      "file": "dataport/dataport.go",
+      "line": 67,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L67"
+    },
+    {
+      "id": "go-app-kit:dataport:NewMemoryJobStore",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "NewMemoryJobStore",
+      "file": "dataport/dataport.go",
+      "line": 160,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L160"
+    },
+    {
+      "id": "go-app-kit:dataport:RollbackFunc",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "RollbackFunc",
+      "file": "dataport/dataport.go",
+      "line": 143,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L143"
+    },
+    {
+      "id": "go-app-kit:dataport:RowException",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "RowException",
+      "file": "dataport/dataport.go",
+      "line": 84,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L84"
+    },
+    {
+      "id": "go-app-kit:dataport:RowValidator",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "RowValidator",
+      "file": "dataport/dataport.go",
+      "line": 135,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L135"
+    },
+    {
+      "id": "go-app-kit:dataport:Status",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "Status",
+      "file": "dataport/dataport.go",
+      "line": 21,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L21"
+    },
+    {
+      "id": "go-app-kit:dataport:StatusCommitted",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "StatusCommitted",
+      "file": "dataport/dataport.go",
+      "line": 26,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L26"
+    },
+    {
+      "id": "go-app-kit:dataport:StatusDryRun",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "StatusDryRun",
+      "file": "dataport/dataport.go",
+      "line": 25,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L25"
+    },
+    {
+      "id": "go-app-kit:dataport:StatusRolledBack",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "StatusRolledBack",
+      "file": "dataport/dataport.go",
+      "line": 27,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L27"
+    },
+    {
+      "id": "go-app-kit:dataport:WithClock",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "WithClock",
+      "file": "dataport/dataport.go",
+      "line": 240,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L240"
+    },
+    {
+      "id": "go-app-kit:dataport:WithIDGenerator",
+      "repo": "go-app-kit",
+      "package": "dataport",
+      "name": "WithIDGenerator",
+      "file": "dataport/dataport.go",
+      "line": 249,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/dataport/dataport.go#L249"
     },
     {
       "id": "go-app-kit:examples/invoice_service:*InvoiceService.ExportInvoicesCSV",
@@ -20207,6 +21467,60 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/auth:FeatureDisabledGuard",
+      "repo": "react-libs",
+      "package": "@abeta.dev/auth",
+      "name": "FeatureDisabledGuard",
+      "file": "packages/auth/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/auth:FeatureFlagContext",
+      "repo": "react-libs",
+      "package": "@abeta.dev/auth",
+      "name": "FeatureFlagContext",
+      "file": "packages/auth/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/auth:FeatureFlagContextValue",
+      "repo": "react-libs",
+      "package": "@abeta.dev/auth",
+      "name": "FeatureFlagContextValue",
+      "file": "packages/auth/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/auth:FeatureFlagDecision",
+      "repo": "react-libs",
+      "package": "@abeta.dev/auth",
+      "name": "FeatureFlagDecision",
+      "file": "packages/auth/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/auth:FeatureFlagMap",
+      "repo": "react-libs",
+      "package": "@abeta.dev/auth",
+      "name": "FeatureFlagMap",
+      "file": "packages/auth/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/auth:FeatureFlagProvider",
+      "repo": "react-libs",
+      "package": "@abeta.dev/auth",
+      "name": "FeatureFlagProvider",
+      "file": "packages/auth/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/auth:ForgotPasswordForm",
       "repo": "react-libs",
       "package": "@abeta.dev/auth",
@@ -20229,6 +21543,33 @@
       "repo": "react-libs",
       "package": "@abeta.dev/auth",
       "name": "GoogleIcon",
+      "file": "packages/auth/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/auth:ImpersonationBanner",
+      "repo": "react-libs",
+      "package": "@abeta.dev/auth",
+      "name": "ImpersonationBanner",
+      "file": "packages/auth/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/auth:ImpersonationClaim",
+      "repo": "react-libs",
+      "package": "@abeta.dev/auth",
+      "name": "ImpersonationClaim",
+      "file": "packages/auth/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/auth:ImpersonationMode",
+      "repo": "react-libs",
+      "package": "@abeta.dev/auth",
+      "name": "ImpersonationMode",
       "file": "packages/auth/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
@@ -20504,6 +21845,24 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/auth:isFeatureEnabled",
+      "repo": "react-libs",
+      "package": "@abeta.dev/auth",
+      "name": "isFeatureEnabled",
+      "file": "packages/auth/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/auth:isImpersonationExpired",
+      "repo": "react-libs",
+      "package": "@abeta.dev/auth",
+      "name": "isImpersonationExpired",
+      "file": "packages/auth/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/auth:isTokenExpired",
       "repo": "react-libs",
       "package": "@abeta.dev/auth",
@@ -20517,6 +21876,24 @@
       "repo": "react-libs",
       "package": "@abeta.dev/auth",
       "name": "isValidRedirectUrl",
+      "file": "packages/auth/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/auth:normalizeFeatureFlagMap",
+      "repo": "react-libs",
+      "package": "@abeta.dev/auth",
+      "name": "normalizeFeatureFlagMap",
+      "file": "packages/auth/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/auth:parseImpersonationClaim",
+      "repo": "react-libs",
+      "package": "@abeta.dev/auth",
+      "name": "parseImpersonationClaim",
       "file": "packages/auth/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
@@ -20558,6 +21935,24 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/auth:useFeatureFlag",
+      "repo": "react-libs",
+      "package": "@abeta.dev/auth",
+      "name": "useFeatureFlag",
+      "file": "packages/auth/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/auth:useFeatureFlags",
+      "repo": "react-libs",
+      "package": "@abeta.dev/auth",
+      "name": "useFeatureFlags",
+      "file": "packages/auth/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/auth:useOAuth",
       "repo": "react-libs",
       "package": "@abeta.dev/auth",
@@ -20583,6 +21978,15 @@
       "file": "packages/auth/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:CASH_80G_LIMIT_PAISE",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "CASH_80G_LIMIT_PAISE",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
     },
     {
       "id": "react-libs:@abeta.dev/india:INDIAN_LANGUAGES",
@@ -20634,6 +22038,24 @@
       "repo": "react-libs",
       "package": "@abeta.dev/india",
       "name": "IndianLanguageOption",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:IndianLocale",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "IndianLocale",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:IstDateInput",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "IstDateInput",
       "file": "packages/india/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
@@ -20783,10 +22205,37 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/india:formatISTDate",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "formatISTDate",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:formatInrCompact",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "formatInrCompact",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/india:formatLakhs",
       "repo": "react-libs",
       "package": "@abeta.dev/india",
       "name": "formatLakhs",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:formatPaiseInr",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "formatPaiseInr",
       "file": "packages/india/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
@@ -20846,6 +22295,15 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/india:isCashDonationOver80GCap",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "isCashDonationOver80GCap",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/india:isMetroCity",
       "repo": "react-libs",
       "package": "@abeta.dev/india",
@@ -20864,10 +22322,46 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/india:paiseToRupees",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "paiseToRupees",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/india:parseUpiPayUri",
       "repo": "react-libs",
       "package": "@abeta.dev/india",
       "name": "parseUpiPayUri",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:resolveIncomeTaxActLabel",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "resolveIncomeTaxActLabel",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:rupeesToPaise",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "rupeesToPaise",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:todayIST",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "todayIST",
       "file": "packages/india/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
