@@ -1,0 +1,11 @@
+title = "Abeta-dev/abeta-aidlc gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Benign Go exported symbol names adjacent to *Key identifiers in generated RAG symbol chunks"
+paths = ['''^graph/rag-chunks\.jsonl$''']
+regexes = [
+  '''"ErrUnknownTaxRefKey",\s*"EvaluateDonation80G"''',
+]
