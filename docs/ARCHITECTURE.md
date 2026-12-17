@@ -1,4 +1,4 @@
-# System Architecture — `Abeta-dev/abeta-aidlc` (`v0.2.1`)
+# System Architecture — `Abeta-dev/abeta-aidlc` (`v0.3.0`)
 
 > **Step 2 of the Mandatory 6-Step Grounding Order** (`AGENTS.md` → **`docs/ARCHITECTURE.md`** → `docs/FLOWS.md` → `skills/abeta-ecosystem/SKILL.md` → `graph/ecosystem-context-graph.json` → targeted source verification).
 
@@ -21,7 +21,7 @@ flowchart TB
         KMP["kmp (v0.12.0) + kmp-spm"]
     end
 
-    subgraph HUB["Abeta-dev/abeta-aidlc Control Plane (v0.2.1)"]
+    subgraph HUB["Abeta-dev/abeta-aidlc Control Plane (v0.3.0)"]
         REG["registry/repos.json\n+ contracts/*.json"]
         SYNC["scripts/sync_ecosystem_graph.py\n(local or remote HTTPS)"]
         GRAPH["graph/\necosystem-context-graph.json\nrag-chunks.jsonl\necosystem-knowledge-report.md"]

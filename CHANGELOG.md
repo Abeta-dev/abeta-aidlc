@@ -4,6 +4,22 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-17
+
+### Added
+- **Pre-Merge Cross-Repo Wire-Parity Reusable Workflow (`.github/workflows/reusable-wire-parity.yml`)**:
+  - Added repeatable `--override-repo <repo_id>=<local_dir>` support with path-containment validation in `harness/wire_parity_check.py`.
+  - Enables `go-app-kit`, `sdui-bff`, `react-libs`, and `kmp` PRs to validate unmerged wire-contract changes live against frozen `push-wire-v1` & `sdui-wire-v1` contracts and sibling repos pre-merge.
+  - Added self-contained pass + drift-detection unit test (`test_wire_parity_override_repo_pass_and_detect_drift`).
+- **Pull-Based Nightly Auto-Sync PR (`.github/workflows/nightly-sync.yml`)**:
+  - Added `auto-sync-pr` job (job-scoped `contents: write` + `pull-requests: write`, `persist-credentials: false` + `gh auth setup-git`) that refreshes `graph/`, `llms*.txt`, and `evals/reports/` and opens/updates a PR on `chore/nightly-ecosystem-sync` whenever upstream symbols drift — requiring zero cross-repo PATs.
+
+### Fixed
+- Fixed filename-stem regex anchoring in `.github/workflows/reusable-hygiene-gate.yml` so `scripts/check_docs_guardrails.sh` and `scripts/check_brand_hygiene.sh` are properly excluded when called from sibling Abeta repos, and extended `SKILL.md` frontmatter validation to cover both `skills/*/SKILL.md` and `.skills/*/SKILL.md` (`react-libs`).
+
+### Changed
+- Synchronized `v0.3.0` across all manifests, docs, IDE instruction headers, scripts, portal HTML, `SECURITY.md` (`0.3.x` Active / Current), `llms.txt` ↔ `docs/llms.txt`, and `llms-full.txt`.
+
 ## [0.2.1] - 2026-12-17
 
 ### Added

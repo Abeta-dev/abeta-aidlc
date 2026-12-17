@@ -1,0 +1,46 @@
+name: Reusable Cross-Repo Wire-Parity Gate
+
+on:
+  workflow_call:
+    inputs:
+      repo_id:
+        description: "Abeta-dev repository id being validated (go-app-kit, sdui-bff, react-libs, or kmp)"
+        type: string
+        required: true
+      aidlc_ref:
+        description: "Pinned Abeta-dev/abeta-aidlc tag or commit SHA to fetch contracts and harness from"
+        type: string
+        default: "v0.3.0"
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  wire-parity-gate:
+    name: Abeta AI-DLC Cross-Repo Wire-Parity Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout caller PR HEAD
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: caller-repo
+          persist-credentials: false
+      - name: Checkout Abeta-dev/abeta-aidlc contracts & harness
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Abeta-dev/abeta-aidlc
+          ref: ${{ inputs.aidlc_ref }}
+          path: aidlc
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify push-wire-v1 & sdui-wire-v1 parity against caller PR checkout
+        env:
+          REPO_ID: ${{ inputs.repo_id }}
+        run: |
+          python3 ./aidlc/harness/wire_parity_check.py --mode remote --override-repo "${REPO_ID}=./caller-repo"

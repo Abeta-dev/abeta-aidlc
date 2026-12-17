@@ -16,6 +16,8 @@ jobs:
     name: Live Release, Registry, Graph Freshness & Wire-Parity Audit
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      graph_drifted: ${{ steps.graph_check.outputs.drifted }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -34,10 +36,63 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 ./harness/check_ecosystem_drift.py
       - name: Check federated Context Graph & llms.txt freshness against live upstream main
-        run: python3 ./scripts/sync_ecosystem_graph.py --mode remote --check
+        id: graph_check
+        run: |
+          if python3 ./scripts/sync_ecosystem_graph.py --mode remote --check; then
+            echo "drifted=false" >> "${GITHUB_OUTPUT}"
+          else
+            echo "drifted=true" >> "${GITHUB_OUTPUT}"
+            echo "::warning::Upstream federated Context Graph drift detected; auto-sync-pr job will refresh artifacts."
+          fi
       - name: Check cross-repo wire parity against live upstream main branches
         run: python3 ./harness/wire_parity_check.py --mode remote
       - name: Re-run AI-DLC evaluation suite & Skills/IDE/MCP unit tests
         run: |
           python3 ./evals/run_evals.py
           python3 -m unittest discover -s tests -v
+
+  auto-sync-pr:
+    name: Auto-Open Federated Graph Sync PR on Upstream Drift
+    needs: [ecosystem-drift-and-evals]
+    if: needs.ecosystem-drift-and-evals.outputs.graph_drifted == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Refresh federated Context Graph, RAG corpus, llms.txt & eval scorecard
+        run: |
+          python3 ./scripts/sync_ecosystem_graph.py --mode remote
+          python3 ./evals/run_evals.py --write-report
+          python3 -m unittest discover -s tests -v
+          ./harness/check_hygiene.sh
+      - name: Commit refreshed artifacts & open or update sync PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet; then
+            echo "No artifact changes to commit."
+            exit 0
+          fi
+          gh auth setup-git
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B chore/nightly-ecosystem-sync
+          git add graph/ llms.txt docs/llms.txt llms-full.txt evals/reports/
+          git commit -m "chore(sync): refresh federated Context Graph, RAG corpus & eval scorecard"
+          git push --force-with-lease origin chore/nightly-ecosystem-sync
+          if ! gh pr view chore/nightly-ecosystem-sync >/dev/null 2>&1; then
+            gh pr create \
+              --base main \
+              --head chore/nightly-ecosystem-sync \
+              --title "chore(sync): refresh federated Context Graph & RAG corpus from upstream main" \
+              --body "Automated nightly sync detected upstream symbol/doc updates across active Abeta-dev repositories and refreshed \`graph/\`, \`llms*.txt\`, and \`evals/reports/\` (all evals, hygiene & unit tests passed)." || \
+              echo "::notice::Branch chore/nightly-ecosystem-sync pushed; enable 'Allow GitHub Actions to create and approve pull requests' in repository settings to auto-open PRs."
+          fi

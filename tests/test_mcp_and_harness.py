@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -100,6 +101,43 @@ class TestAbetaAidlcMCP(unittest.TestCase):
         self.assertEqual(len(status["hub_skills"]), 6)
         self.assertEqual(len(status["supported_ides"]), 8)
         self.assertGreater(status["stats"]["total_symbols"], 2500)
+
+    def test_wire_parity_override_repo_pass_and_detect_drift(self) -> None:
+        script = str(ROOT / "harness" / "wire_parity_check.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            push_file = tmp_path / "internal" / "domain" / "push.go"
+            push_file.parent.mkdir(parents=True, exist_ok=True)
+            push_file.write_text(
+                'package domain\n'
+                'const (\n'
+                '  T1 = "web_vapid"; T2 = "fcm_web"; T3 = "fcm_android"; T4 = "fcm_ios"; T5 = "apns_ios"\n'
+                '  P1 = "web_desktop"; P2 = "web_android"; P3 = "web_ios_pwa"; P4 = "android"; P5 = "ios"; P6 = "desktop"\n'
+                ')\n',
+                encoding="utf-8",
+            )
+            (tmp_path / "AGENTS.md").write_text("23 snippet types, 18 action types\n", encoding="utf-8")
+
+            ok = subprocess.run(
+                [sys.executable, script, "--mode", "remote", "--override-repo", f"sdui-bff={tmp}"],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(ok.returncode, 0, ok.stderr)
+            self.assertIn("overrides: sdui-bff", ok.stdout)
+
+            # Corrupt push.go by removing apns_ios and confirm harness blocks PR pre-merge
+            push_file.write_text(
+                push_file.read_text(encoding="utf-8").replace("apns_ios", "removed_transport"),
+                encoding="utf-8",
+            )
+            bad = subprocess.run(
+                [sys.executable, script, "--mode", "remote", "--override-repo", f"sdui-bff={tmp}"],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(bad.returncode, 1)
+            self.assertIn("missing transport 'apns_ios'", bad.stderr)
 
 
 if __name__ == "__main__":
