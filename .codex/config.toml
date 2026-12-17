@@ -1,4 +1,4 @@
-# OpenAI Codex CLI project configuration for Abeta-dev/abeta-aidlc (v0.3.0)
+# OpenAI Codex CLI project configuration for Abeta-dev/abeta-aidlc (v0.4.0)
 # Connects Codex directly to the zero-dependency federated Abeta-dev MCP server.
 
 approval_policy = "on-request"

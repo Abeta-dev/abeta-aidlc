@@ -1,7 +1,7 @@
-# CLAUDE.md — `Abeta-dev/abeta-aidlc` (`v0.3.0`)
+# CLAUDE.md — `Abeta-dev/abeta-aidlc` (`v0.4.0`)
 
 Read [`AGENTS.md`](AGENTS.md) and [`docs/IDE_AND_AI_SETUP.md`](docs/IDE_AND_AI_SETUP.md) first, and follow the mandatory 6-step grounding order:
-`AGENTS.md` → `docs/ARCHITECTURE.md` → `docs/FLOWS.md` → `skills/*/SKILL.md` (6 portable AI-DLC skills) → `graph/ecosystem-context-graph.json` + `llms.txt` / `abeta-aidlc` MCP (`.mcp.json`) → targeted source reads only for verification.
+`AGENTS.md` → `docs/ARCHITECTURE.md` → `docs/FLOWS.md` → `skills/*/SKILL.md` (11 portable AI-DLC skills) → `graph/ecosystem-context-graph.json` + `llms.txt` / `abeta-aidlc` MCP (`.mcp.json`) → targeted source reads only for verification.
 
 Claude Code slash commands included in `.claude/commands/`:
 - `/aidlc-check` — Run all hygiene, wire-parity, eval & MCP verification gates.

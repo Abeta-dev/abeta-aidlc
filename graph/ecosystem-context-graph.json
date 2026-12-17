@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "hub_repo": "Abeta-dev/abeta-aidlc",
-  "hub_version": "v0.3.0",
+  "hub_version": "v0.4.0",
   "grounding_order": [
     "AGENTS.md",
     "Architecture Docs (docs/ARCHITECTURE.md or docs/architecture.md)",
@@ -16,7 +16,12 @@
     "abeta-aidlc-wire-parity",
     "abeta-aidlc-evals-harness",
     "abeta-aidlc-release-protocol",
-    "abeta-aidlc-push-fullstack"
+    "abeta-aidlc-push-fullstack",
+    "abeta-ruthless-pr-review",
+    "abeta-review-addon-go",
+    "abeta-review-addon-kotlin-kmp",
+    "abeta-review-addon-react-ts",
+    "abeta-review-addon-observability"
   ],
   "supported_ides": [
     "OpenAI Codex CLI",
@@ -31,13 +36,13 @@
   "stats": {
     "repositories": 8,
     "total_symbols": 4394,
-    "total_skills": 46,
-    "hub_skills": 6,
+    "total_skills": 51,
+    "hub_skills": 11,
     "supported_ides": 8,
     "wire_contracts": 2,
     "cross_repo_bridges": 6,
-    "rag_chunks": 156,
-    "graph_nodes": 56,
+    "rag_chunks": 161,
+    "graph_nodes": 61,
     "graph_edges": 64
   },
   "repositories": [
@@ -673,6 +678,36 @@
       "kind": "hub_skill",
       "repo": "abeta-aidlc",
       "label": "abeta-aidlc-push-fullstack"
+    },
+    {
+      "id": "skill:abeta-ruthless-pr-review",
+      "kind": "hub_skill",
+      "repo": "abeta-aidlc",
+      "label": "abeta-ruthless-pr-review"
+    },
+    {
+      "id": "skill:abeta-review-addon-go",
+      "kind": "hub_skill",
+      "repo": "abeta-aidlc",
+      "label": "abeta-review-addon-go"
+    },
+    {
+      "id": "skill:abeta-review-addon-kotlin-kmp",
+      "kind": "hub_skill",
+      "repo": "abeta-aidlc",
+      "label": "abeta-review-addon-kotlin-kmp"
+    },
+    {
+      "id": "skill:abeta-review-addon-react-ts",
+      "kind": "hub_skill",
+      "repo": "abeta-aidlc",
+      "label": "abeta-review-addon-react-ts"
+    },
+    {
+      "id": "skill:abeta-review-addon-observability",
+      "kind": "hub_skill",
+      "repo": "abeta-aidlc",
+      "label": "abeta-review-addon-observability"
     }
   ],
   "edges": [

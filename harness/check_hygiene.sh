@@ -52,7 +52,7 @@ HITS=""
 while IFS= read -r f; do
   [ -f "${f}" ] || continue
   case "${f}" in
-    harness/check_hygiene.sh|.github/workflows/reusable-hygiene-gate.yml|scripts/sync_ecosystem_graph.py|evals/datasets/guardrail_evals.json|evals/run_evals.py|tests/*|graphify-out/*|.git/*)
+    harness/check_hygiene.sh|harness/ruthless_pr_audit.py|.github/workflows/reusable-hygiene-gate.yml|scripts/sync_ecosystem_graph.py|evals/datasets/guardrail_evals.json|evals/run_evals.py|tests/*|graphify-out/*|.git/*)
       continue
       ;;
   esac
@@ -74,7 +74,7 @@ SHITS=""
 while IFS= read -r f; do
   [ -f "${f}" ] || continue
   case "${f}" in
-    harness/check_hygiene.sh|evals/datasets/guardrail_evals.json|tests/*|graphify-out/*|.git/*)
+    harness/check_hygiene.sh|harness/ruthless_pr_audit.py|evals/datasets/guardrail_evals.json|tests/*|graphify-out/*|.git/*)
       continue
       ;;
   esac
