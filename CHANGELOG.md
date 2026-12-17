@@ -4,6 +4,11 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.1] - 2026-12-17
+
+### Fixed
+- Split `.github/workflows/reusable-ruthless-pr-review.yml` into a strictly read-only (`permissions: contents: read`) automatic PR static audit gate and a dedicated `.github/workflows/reusable-ruthless-ai-review.yml` (`models: read`, `pull-requests: write`, `issues: write`) so read-only callers like `aidlc-gates.yml` satisfy GitHub Actions least-privilege permission inheritance and OpenSSF Scorecard checks.
+
 ## [0.4.0] - 2026-12-17
 
 ### Added
