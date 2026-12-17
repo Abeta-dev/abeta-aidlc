@@ -1,4 +1,4 @@
-# GitHub Copilot Instructions — `Abeta-dev/abeta-aidlc` (`v0.2.1`)
+# GitHub Copilot Instructions — `Abeta-dev/abeta-aidlc` (`v0.3.0`)
 
 Follow `AGENTS.md` and the mandatory 6-step grounding order.
 - Never hardcode machine-specific user/home filesystem paths.

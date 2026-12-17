@@ -31,7 +31,7 @@ jobs:
         run: |
           set -euo pipefail
           REGEX='(/Users/[A-Za-z0-9._-]+/|/home/[A-Za-z0-9._-]+/|C:[\\/]Users[\\/]|~/Documents|~/Downloads)'
-          HITS="$(git ls-files | grep -Ev '(check_hygiene|check_docs_guardrails|check_version|guardrail_evals|\.(png|jpg|jpeg|gif|ico|woff2|pdf|zip))$' | xargs -r grep -nE "${REGEX}" || true)"
+          HITS="$(git ls-files | grep -Ev '(check_hygiene|check_docs_guardrails|check_brand_hygiene|check_version|guardrail_evals|\.(png|jpg|jpeg|gif|ico|woff2|pdf|zip)$)' | xargs -r grep -nE "${REGEX}" || true)"
           if [ -n "${HITS}" ]; then
             echo "Hardcoded local machine path(s) detected:" >&2
             printf '%s\n' "${HITS}" >&2
@@ -60,7 +60,8 @@ jobs:
           root = Path(".")
           errors = []
 
-          for skill_md in sorted(root.glob("skills/*/SKILL.md")):
+          skill_paths = sorted(set(list(root.glob("skills/*/SKILL.md")) + list(root.glob(".skills/*/SKILL.md"))))
+          for skill_md in skill_paths:
               text = skill_md.read_text(encoding="utf-8")
               m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
               if not m:
@@ -96,5 +97,5 @@ jobs:
               for e in errors:
                   print(f"FAIL: {e}", file=sys.stderr)
               raise SystemExit(1)
-          print("PASS: All present SKILL.md frontmatter and AI IDE/MCP configs are valid.")
+          print(f"PASS: Validated {len(skill_paths)} SKILL.md file(s) and all present AI IDE/MCP configs.")
           PY

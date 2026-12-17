@@ -132,6 +132,7 @@ class TestSkillsAndMultiIDEConfigs(unittest.TestCase):
             "nightly-sync.yml",
             "release.yml",
             "reusable-hygiene-gate.yml",
+            "reusable-wire-parity.yml",
             "codeql.yml",
             "scorecard.yml",
         }
