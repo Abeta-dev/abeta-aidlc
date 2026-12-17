@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class TestSkillsAndMultiIDEConfigs(unittest.TestCase):
-    def test_all_six_hub_skills_have_valid_frontmatter(self) -> None:
+    def test_all_hub_skills_have_valid_frontmatter(self) -> None:
         expected = {
             "abeta-ecosystem",
             "abeta-aidlc-grounding",
@@ -24,6 +24,11 @@ class TestSkillsAndMultiIDEConfigs(unittest.TestCase):
             "abeta-aidlc-evals-harness",
             "abeta-aidlc-release-protocol",
             "abeta-aidlc-push-fullstack",
+            "abeta-ruthless-pr-review",
+            "abeta-review-addon-go",
+            "abeta-review-addon-kotlin-kmp",
+            "abeta-review-addon-react-ts",
+            "abeta-review-addon-observability",
         }
         found = {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")}
         self.assertEqual(found, expected)
@@ -76,8 +81,11 @@ class TestSkillsAndMultiIDEConfigs(unittest.TestCase):
             ".github/instructions/aidlc-guardrails.instructions.md",
             ".github/agents/aidlc-architect.agent.md",
             ".github/agents/aidlc-evaluator.agent.md",
+            ".github/agents/ruthless-pr-reviewer.agent.md",
             ".junie/guidelines.md",
             "docs/IDE_AND_AI_SETUP.md",
+            "docs/LINTER_STANDARDS.md",
+            "harness/ruthless_pr_audit.py",
             "scripts/install_skills.sh",
         ]
         for rel in required_files:
@@ -105,7 +113,7 @@ class TestSkillsAndMultiIDEConfigs(unittest.TestCase):
                 ".cursor/skills",
             ]:
                 installed = sorted(p.parent.name for p in (Path(tmp) / rel_dir).glob("*/SKILL.md"))
-                self.assertEqual(len(installed), 6, f"Expected 6 skills in {rel_dir}, got {installed}")
+                self.assertEqual(len(installed), 11, f"Expected 11 skills in {rel_dir}, got {installed}")
 
             res_link = subprocess.run(
                 ["bash", script, "codex", "--symlink"],
@@ -133,6 +141,7 @@ class TestSkillsAndMultiIDEConfigs(unittest.TestCase):
             "release.yml",
             "reusable-hygiene-gate.yml",
             "reusable-wire-parity.yml",
+            "reusable-ruthless-pr-review.yml",
             "codeql.yml",
             "scorecard.yml",
         }

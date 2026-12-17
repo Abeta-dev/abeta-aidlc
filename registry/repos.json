@@ -2,14 +2,19 @@
   "schema_version": "1.0.0",
   "ecosystem": "Abeta-dev",
   "hub_repo": "Abeta-dev/abeta-aidlc",
-  "hub_version": "v0.3.0",
+  "hub_version": "v0.4.0",
   "hub_skills": [
     "abeta-ecosystem",
     "abeta-aidlc-grounding",
     "abeta-aidlc-wire-parity",
     "abeta-aidlc-evals-harness",
     "abeta-aidlc-release-protocol",
-    "abeta-aidlc-push-fullstack"
+    "abeta-aidlc-push-fullstack",
+    "abeta-ruthless-pr-review",
+    "abeta-review-addon-go",
+    "abeta-review-addon-kotlin-kmp",
+    "abeta-review-addon-react-ts",
+    "abeta-review-addon-observability"
   ],
   "supported_ides": [
     "OpenAI Codex CLI",

@@ -1,4 +1,4 @@
-# Abeta-dev AI-DLC Ecosystem Control Plane (Abeta-dev/abeta-aidlc@v0.3.0)
+# Abeta-dev AI-DLC Ecosystem Control Plane (Abeta-dev/abeta-aidlc@v0.4.0)
 
 > Single federated entrypoint for AI coding agents (Codex, Claude Code, Antigravity & Gemini CLI, Cursor, Windsurf, GitHub Copilot, JetBrains Junie, OpenCode) spanning all 8 active Abeta-dev repositories (Go 1.26, Indian FinTech, Push/Outbox/PDF, SDUI BFF, Layout Engine, React 19, Kotlin Multiplatform/Compose, and LGTM Observability).
 
@@ -22,7 +22,7 @@
 
 ## Federated Artifacts, Harness & Evals
 - Context Graph JSON (`4394` symbols): `graph/ecosystem-context-graph.json`
-- RAG Corpus JSONL (`156` chunks): `graph/rag-chunks.jsonl`
+- RAG Corpus JSONL (`161` chunks): `graph/rag-chunks.jsonl`
 - Knowledge Report: `graph/ecosystem-knowledge-report.md`
 - Canonical Wire Contracts: `contracts/push-wire-v1.json`, `contracts/sdui-wire-v1.json`
 - Cross-Repo Wire-Parity Harness: `python3 ./harness/wire_parity_check.py`

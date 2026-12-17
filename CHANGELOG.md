@@ -4,6 +4,23 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-17
+
+### Added
+- **Deterministic Ruthless PR Review Static Harness (`harness/ruthless_pr_audit.py` + `tests/test_ruthless_pr_audit.py`)**:
+  - Zero-dependency static auditor enforcing SOLID, Clean Code, DRY (cross-file normalized clone detection), cohesion (`max-file-loc`, `max-function-loc`), minimal footprint, performance (`go-hoist-replacer`, `go-hoist-regexp`, `go-no-stw-readmemstats`, `go-prefer-slices-sortfunc`, `go-uuid-omitzero`, `ts-o1-own-property-lookup`, `react-no-omnibus-import`, `kmp-no-runblocking`, `kmp-rethrow-cancellation`, `promql-clamp-min-divisor`, `promql-serverless-pool-scope`), and local-path/secret hygiene.
+- **5 New Portable PR Review & Stack Addon Skills (`11` Hub Skills Total)**:
+  - `skills/abeta-ruthless-pr-review/SKILL.md`: Zero-leniency self-PR & external-PR review + auto-remediation closure harness.
+  - `skills/abeta-review-addon-go/SKILL.md`: Go 1.26 zero-alloc, leaf-DAG, concurrency & `.golangci.yml` addon.
+  - `skills/abeta-review-addon-kotlin-kmp/SKILL.md`: KMP/Compose 4-layer, BCV ABI, coroutine & Detekt addon.
+  - `skills/abeta-review-addon-react-ts/SKILL.md`: React 19/TS RSC, SSR, single-source DRY, bundle-budget & ESLint SonarJS addon.
+  - `skills/abeta-review-addon-observability/SKILL.md`: PromQL clamp/scope/cardinality, Promtool boundary & OTel addon.
+- **Zero-Secret Public-Repo Reusable Workflow & Custom Agent (`.github/workflows/reusable-ruthless-pr-review.yml`, `.github/agents/ruthless-pr-reviewer.agent.md`, `docs/LINTER_STANDARDS.md`)**:
+  - Runs deterministic static ruthless audit on every PR and supports fork-safe zero-secret advisory AI reviews on public GitHub repositories via **GitHub Models (`models: read` + `GITHUB_TOKEN`)** using trusted `main` policies and stack addon skills.
+
+### Changed
+- Updated `harness/check_hygiene.sh`, `tests/test_ide_configs_and_skills.py`, `registry/repos.json`, `SECURITY.md` (`0.4.x` Active / Current), `AGENTS.md`, `README.md`, `CLAUDE.md`, `GEMINI.md`, `docs/*`, `llms.txt` ↔ `docs/llms.txt`, and federated graph/eval artifacts to `v0.4.0`.
+
 ## [0.3.0] - 2026-12-17
 
 ### Added
