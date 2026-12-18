@@ -15,6 +15,12 @@ Always evolve cross-platform features **Contract-First (Phase 0) → Backend (Ph
   - Verified across `go-app-kit/notifications/push_types.go`, `sdui-bff/internal/domain/push.go`, `react-libs/packages/push/src/types.ts`, and `kmp/kmp/push/src/commonMain/kotlin/dev/abeta/kmp/push/PushContracts.kt`.
 - **SDUI v1 (`contracts/sdui-wire-v1.json`)**:
   - 23 `SnippetTypes`, 18 `ActionTypes`, 37 Compose UI atoms, 12 publishable KMP modules, string-only `TrackingContract.properties` (`Map<String, String>`), deterministic `snippets.EnsureComponentIDs`.
+- **India Tax & KYC v1 (`contracts/india-tax-kyc-v1.json`)**:
+  - 10 canonical TDS sections (`194C_IND`, `194C_OTH`, `194J_TECH`, `194J_PROF`, `194H`, `194I_PLANT`, `194I_LAND`, `194Q`, `194O`, `194R`), CGST Rule 35 GST-first inclusive rounding (`10000@28% -> 7812/2188`, `10010@12% -> 8937/1073`), GSTIN pos-13 `[1-9A-Z]`, ITD PAN 4th-char `[ABCFGHLJPT]`, UPI strict decimal + alphanumeric handle `[a-zA-Z0-9]`, and fixed IST (`UTC+05:30`) cutoffs.
+- **Impersonation v1 (`contracts/impersonation-wire-v1.json`)**:
+  - RFC 8693 actor claim wire parity (`session_id`, `tenant_id`, RFC 3339 + epoch ms/sec `expires_at`, fail-closed `read_only` default, headers `X-Impersonation-Active` / `X-Impersonation-Mode`, error codes `IMPERSONATION_EXPIRED` / `IMPERSONATION_BLOCKED`).
+- **HTTP Envelope v1 (`contracts/http-envelope-v1.json`)**:
+  - Standard headers (`X-Request-ID`, `X-Tenant-ID`, `X-App-Version`, `X-Client-App-Version`, `X-Page-Version`, `RateLimit-*`, `Retry-After`) and opaque HTTP 500 error policy (`X-Content-Type-Options: nosniff`, never leaking raw `err.Error()`).
 
 ## 2. Evolution Checklist
 1. Propose and freeze the JSON schema update in `contracts/<contract>.json` first.

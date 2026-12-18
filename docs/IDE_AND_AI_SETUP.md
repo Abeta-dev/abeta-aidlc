@@ -1,6 +1,6 @@
-# Multi-IDE & Multi-Agent AI-DLC Setup Guide (`v0.4.1`)
+# Multi-IDE & Multi-Agent AI-DLC Setup Guide (`v0.4.2`)
 
-`Abeta-dev/abeta-aidlc` works out-of-the-box with **8 major AI coding IDEs and CLIs**, sharing the exact same **6 portable Agent Skills**, **mandatory 6-step grounding order**, **federated Context Graph**, and **zero-dependency stdio MCP server (`python3 ./mcp/server.py`)**.
+`Abeta-dev/abeta-aidlc` works out-of-the-box with **8 major AI coding IDEs and CLIs**, sharing the exact same **11 portable Agent Skills**, **mandatory 6-step grounding order**, **federated Context Graph**, and **zero-dependency stdio MCP server (`python3 ./mcp/server.py`)**.
 
 ---
 
@@ -37,7 +37,7 @@
 
 1. **`abeta-ecosystem`** — Master full-stack router across all 8 active `Abeta-dev` repositories.
 2. **`abeta-aidlc-grounding`** — Mandatory 6-step grounding order & anti-hallucination verification workflow.
-3. **`abeta-aidlc-wire-parity`** — Contract-first cross-language evolution (`push-wire-v1` & `sdui-wire-v1`) across Go, TypeScript & Kotlin.
+3. **`abeta-aidlc-wire-parity`** — Contract-first cross-language evolution (`push-wire-v1`, `sdui-wire-v1`, `india-tax-kyc-v1`, `impersonation-wire-v1`, `http-envelope-v1`) across Go, TypeScript & Kotlin.
 4. **`abeta-aidlc-evals-harness`** — Authoring and running deterministic Routing, RAG Recall@5/MRR, and Adversarial Guardrail evals + drift checks.
 5. **`abeta-aidlc-release-protocol`** — End-to-end PR review, `/impeccable`, docs/CodeGraph/`llms*.txt`, SemVer tag, multi-registry verification & `graphify-out/` protocol.
 6. **`abeta-aidlc-push-fullstack`** — End-to-end Multi-Platform Push Notifications (W3C VAPID, FCM HTTP v1, Direct APNs `.p8`) & SSE Notification Inbox integration across `go-app-kit`, `sdui-bff`, `@abeta.dev/push`, and `kmp :push`.

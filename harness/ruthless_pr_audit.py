@@ -57,8 +57,19 @@ GO_SORT_SLICE_RX = re.compile(r"\bsort\.Slice\s*\(")
 GO_REPLACER_RX = re.compile(r"\bstrings\.NewReplacer\s*\(")
 GO_REGEXP_COMPILE_RX = re.compile(r"\bregexp\.MustCompile\s*\(")
 GO_READ_MEMSTATS_RX = re.compile(r"\bruntime\.ReadMemStats\s*\(")
+GO_PARSEFLOAT_RX = re.compile(r"\bstrconv\.ParseFloat\s*\(\s*([^,]+),")
+GO_PARSEFLOAT_LHS_RX = re.compile(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*,\s*[A-Za-z_][A-Za-z0-9_]*\s*:?=\s*strconv\.ParseFloat\b")
+GO_AMOUNT_RATE_HINT_RX = re.compile(
+    r"(?i)(?:amount|rate|rps|price|tax|percent|ratio|limit|threshold|quantity|salary|balance|budget|discount|interest|gross|margin|premium|score|weight|total|\b(?:amt|fee|pct|qty|net|cost|val|value|parsed|raw|q)\b)"
+)
+GO_CLEAR_DIALTLS_CTX_RX = re.compile(r"\b([A-Za-z_][A-Za-z0-9_]*)\.DialTLSContext\s*=\s*nil\b")
 TS_OMNIBUS_IMPORT_RX = re.compile(r"""from\s+['"]@abeta\.dev/react-libs(?:/[^'"]*)?['"]""")
 TS_OBJECT_ENTRIES_EQ_RX = re.compile(r"for\s*\(\s*const\s*\[\s*(\w+)\s*,[^\]]*\]\s+of\s+Object\.entries\(")
+TS_EVENTSOURCE_RX = re.compile(r"\bnew\s+EventSource\s*\(")
+TS_AUTH_HEADER_HELPER_RX = re.compile(
+    r"""(?:['"]Authorization['"]|\bAuthorization\s*:|\b(?:get|build|create|make|with)AuthHeaders?\b|\bauthHeaders?\b)"""
+)
+TS_SSE_FETCH_ALT_RX = re.compile(r"\b(?:fetchEventSource|EventSourcePolyfill)\b")
 KT_RUN_BLOCKING_RX = re.compile(r"\brunBlocking\s*[({]")
 KT_CATCH_ALL_RX = re.compile(r"\bcatch\s*\(\s*\w+\s*:\s*(?:Exception|Throwable)\s*\)")
 PROM_DIV_NO_CLAMP_RX = re.compile(r"pgxpool_acquired_conns\s*/\s*pgxpool_max_conns\b")
@@ -171,12 +182,83 @@ def audit_file_cohesion(rel: str, lines: list[str], stack: str) -> list[Finding]
     return findings
 
 
+def _check_go_parsefloat_guard(
+    rel: str, idx: int, code: str, lines: list[str], fn_name: str, fn_end: int
+) -> Finding | None:
+    pf_match = GO_PARSEFLOAT_RX.search(code)
+    if not pf_match:
+        return None
+    arg_expr = pf_match.group(1).strip()
+    if arg_expr.startswith(('"', "'")):
+        return None
+    if not (GO_AMOUNT_RATE_HINT_RX.search(code) or GO_AMOUNT_RATE_HINT_RX.search(fn_name)):
+        return None
+    window = "\n".join(re.sub(r"//.*$", "", l) for l in lines[idx - 1 : min(fn_end, idx + 8)])
+    has_nan = "math.IsNaN" in window
+    has_inf = "math.IsInf" in window
+    has_two_sided_bound = False
+    lhs_m = GO_PARSEFLOAT_LHS_RX.search(code)
+    if lhs_m:
+        var_rx = re.escape(lhs_m.group(1))
+        has_lower = bool(re.search(rf"\b{var_rx}\s*(?:<=?)\s*[-0-9.]", window))
+        has_upper = bool(re.search(rf"\b{var_rx}\s*(?:>=?)\s*[-0-9.]", window))
+        has_two_sided_bound = has_lower and has_upper
+    if has_nan and (has_inf or has_two_sided_bound):
+        return None
+    return Finding(
+        severity="HIGH",
+        category="CORRECTNESS",
+        rule="go-parsefloat-nan-inf-guard",
+        path=rel,
+        line=idx,
+        message=(
+            "`strconv.ParseFloat` on numeric/amount/rate input accepts `NaN` and `±Inf` "
+            "with `err == nil` without explicit `math.IsNaN`/`math.IsInf` guards."
+        ),
+        remediation=(
+            "Guard parsed floats with `if err != nil || math.IsNaN(v) || math.IsInf(v, 0)` "
+            "(or parse decimal amounts via exact integer paise)."
+        ),
+    )
+
+
+def _check_go_clear_dialtls(
+    rel: str, idx: int, code: str, lines: list[str], fn_start: int, fn_end: int
+) -> Finding | None:
+    dial_m = GO_CLEAR_DIALTLS_CTX_RX.search(code)
+    if not dial_m:
+        return None
+    var_name = dial_m.group(1)
+    fn_body = "\n".join(re.sub(r"//.*$", "", l) for l in lines[fn_start - 1 : fn_end])
+    if re.search(rf"\b{re.escape(var_name)}\.DialTLS\s*=\s*nil\b", fn_body):
+        return None
+    return Finding(
+        severity="HIGH",
+        category="SECURITY",
+        rule="go-clear-dialtls-with-dialtlscontext",
+        path=rel,
+        line=idx,
+        message=(
+            f"`{var_name}.DialTLSContext = nil` clears the context TLS dialer without "
+            f"also clearing legacy `{var_name}.DialTLS = nil`."
+        ),
+        remediation=(
+            f"Set `{var_name}.DialTLS = nil` alongside `{var_name}.DialTLSContext = nil` "
+            "so a cloned transport's legacy DialTLS hook cannot bypass safe DialContext / SSRF checks."
+        ),
+    )
+
+
 def audit_go_patterns(rel: str, lines: list[str]) -> list[Finding]:
     findings: list[Finding] = []
     func_ranges = find_block_functions(lines, GO_FUNC_RX)
     in_func_lines: set[int] = set()
-    for _, start, end in func_ranges:
-        in_func_lines.update(range(start, end + 1))
+    line_to_func: dict[int, tuple[str, int, int]] = {}
+    for fn_info in func_ranges:
+        _, start, end = fn_info
+        for ln in range(start, end + 1):
+            in_func_lines.add(ln)
+            line_to_func[ln] = fn_info
 
     for idx, line in enumerate(lines, start=1):
         code = re.sub(r"//.*$", "", line)
@@ -228,6 +310,14 @@ def audit_go_patterns(rel: str, lines: list[str]) -> list[Finding]:
                     remediation="Use lock-free `runtime/metrics` (`/memory/classes/heap/objects:bytes`) instead.",
                 )
             )
+        if idx in in_func_lines:
+            fn_name, fn_start, fn_end = line_to_func[idx]
+            pf_finding = _check_go_parsefloat_guard(rel, idx, code, lines, fn_name, fn_end)
+            if pf_finding is not None:
+                findings.append(pf_finding)
+            dial_finding = _check_go_clear_dialtls(rel, idx, code, lines, fn_start, fn_end)
+            if dial_finding is not None:
+                findings.append(dial_finding)
         if GO_SORT_SLICE_RX.search(code):
             findings.append(
                 Finding(
@@ -261,7 +351,8 @@ def audit_react_ts_patterns(rel: str, lines: list[str]) -> list[Finding]:
                 )
 
     for idx, line in enumerate(lines, start=1):
-        m = TS_OBJECT_ENTRIES_EQ_RX.search(line)
+        code = re.sub(r"//.*$", "", line)
+        m = TS_OBJECT_ENTRIES_EQ_RX.search(code)
         if m:
             key_var = m.group(1)
             window = "\n".join(lines[idx : min(len(lines), idx + 4)])
@@ -275,6 +366,29 @@ def audit_react_ts_patterns(rel: str, lines: list[str]) -> list[Finding]:
                         line=idx,
                         message="O(N) `Object.entries` linear scan used for single-key equality lookup.",
                         remediation="Use O(1) prototype-safe `Object.getOwnPropertyDescriptor(obj, key)`.",
+                    )
+                )
+        if TS_EVENTSOURCE_RX.search(code) and not TS_SSE_FETCH_ALT_RX.search(code):
+            nearby = "\n".join(
+                re.sub(r"//.*$", "", l)
+                for l in lines[max(0, idx - 26) : min(len(lines), idx + 25)]
+            )
+            if TS_AUTH_HEADER_HELPER_RX.search(nearby) and not TS_SSE_FETCH_ALT_RX.search(nearby):
+                findings.append(
+                    Finding(
+                        severity="HIGH",
+                        category="SECURITY",
+                        rule="ts-eventsource-auth-header",
+                        path=rel,
+                        line=idx,
+                        message=(
+                            "Browser `EventSource` cannot send custom `Authorization` headers; "
+                            "pairing `new EventSource(...)` with Authorization header helpers silently drops bearer auth."
+                        ),
+                        remediation=(
+                            "Authenticate SSE with HttpOnly session cookies (`{ withCredentials: true }`) "
+                            "or stream via `fetch()` + `ReadableStream` when `Authorization` headers are required."
+                        ),
                     )
                 )
     return findings

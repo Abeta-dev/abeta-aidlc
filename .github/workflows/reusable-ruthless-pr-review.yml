@@ -8,9 +8,9 @@ on:
         type: string
         required: true
       base_ref:
-        description: "Base git ref for changed-file diff auditing"
+        description: "Base git ref for changed-file diff auditing (defaults to origin/${github.base_ref} on PRs, or origin/main)"
         type: string
-        default: origin/main
+        default: ""
       fail_on:
         description: "Minimum deterministic finding severity that fails the gate (none, blocking, high, medium, low)"
         type: string
@@ -43,25 +43,47 @@ jobs:
           path: .aidlc-harness
           persist-credentials: false
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
       - name: Run deterministic ruthless PR audit
         env:
-          BASE_REF: ${{ inputs.base_ref }}
+          INPUT_BASE_REF: ${{ inputs.base_ref }}
+          PR_BASE_REF: ${{ github.base_ref }}
           FAIL_ON: ${{ inputs.fail_on }}
           STACK: ${{ inputs.stack }}
         run: |
           set -euo pipefail
-          git fetch --no-tags --depth=50 origin main || true
+          if [ -n "${INPUT_BASE_REF}" ] && [ "${INPUT_BASE_REF}" != "origin/main" ]; then
+            EFFECTIVE_BASE_REF="${INPUT_BASE_REF}"
+          elif [ -n "${PR_BASE_REF}" ]; then
+            EFFECTIVE_BASE_REF="origin/${PR_BASE_REF}"
+          elif [ -n "${INPUT_BASE_REF}" ]; then
+            EFFECTIVE_BASE_REF="${INPUT_BASE_REF}"
+          else
+            EFFECTIVE_BASE_REF="origin/main"
+          fi
+
+          REMOTE_BRANCH="${EFFECTIVE_BASE_REF#origin/}"
+          if [[ "${REMOTE_BRANCH}" =~ ^[A-Za-z0-9._/-]+$ ]] && [[ "${REMOTE_BRANCH}" != -* ]]; then
+            git fetch --no-tags origin -- "refs/heads/${REMOTE_BRANCH}:refs/remotes/origin/${REMOTE_BRANCH}" || \
+              git fetch --no-tags origin -- "${REMOTE_BRANCH}" || true
+          fi
+
+          if ! git rev-parse --verify --quiet "${EFFECTIVE_BASE_REF}^{commit}" >/dev/null 2>&1; then
+            if git rev-parse --verify --quiet "origin/${REMOTE_BRANCH}^{commit}" >/dev/null 2>&1; then
+              EFFECTIVE_BASE_REF="origin/${REMOTE_BRANCH}"
+            fi
+          fi
+
           python3 .aidlc-harness/harness/ruthless_pr_audit.py \
             --root . \
-            --base-ref "${BASE_REF}" \
+            --base-ref "${EFFECTIVE_BASE_REF}" \
             --fail-on "${FAIL_ON}" \
             --format markdown | tee /tmp/ruthless-audit.md
           if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
             {
-              echo "<!-- stack:${STACK} -->"
+              echo "<!-- stack:${STACK} base_ref:${EFFECTIVE_BASE_REF} -->"
               cat /tmp/ruthless-audit.md
             } >> "${GITHUB_STEP_SUMMARY}"
           fi

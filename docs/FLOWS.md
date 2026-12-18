@@ -1,4 +1,4 @@
-# End-to-End AI-DLC Flows — `Abeta-dev/abeta-aidlc` (`v0.4.1`)
+# End-to-End AI-DLC Flows — `Abeta-dev/abeta-aidlc` (`v0.4.2`)
 
 ## 1. Agent Grounding & Code-Generation Flow
 1. Agent receives a cross-stack engineering request (e.g., *"Add real-time push alerts for GST invoice approvals across Go, React, and KMP"*).
@@ -11,6 +11,6 @@
 1. Upstream repository merges a release PR and pushes an annotated tag (`vX.Y.Z`).
 2. `abeta-aidlc` updates `registry/repos.json` (or runs nightly via `.github/workflows/nightly-sync.yml`).
 3. `scripts/sync_ecosystem_graph.py` refreshes `graph/ecosystem-context-graph.json`, `graph/rag-chunks.jsonl`, `graph/ecosystem-knowledge-report.md`, and `llms*.txt`.
-4. `harness/wire_parity_check.py` verifies `push-wire-v1` and `sdui-wire-v1` across Go, TypeScript, and Kotlin sources.
+4. `harness/wire_parity_check.py` verifies `push-wire-v1`, `sdui-wire-v1`, `india-tax-kyc-v1`, `impersonation-wire-v1`, and `http-envelope-v1` across Go, TypeScript, and Kotlin sources.
 5. `evals/run_evals.py` grades Routing, RAG Recall@5 / MRR, and Adversarial Guardrails.
 6. `pages.yml` deploys the updated portal, graph artifacts, and `llms.txt` to GitHub Pages.

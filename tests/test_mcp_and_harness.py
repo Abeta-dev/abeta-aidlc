@@ -66,6 +66,22 @@ class TestAbetaAidlcMCP(unittest.TestCase):
         self.assertEqual(push_c["max_payload_bytes"], 4096)
         self.assertIn("apns_ios", push_c["transports"])
 
+        india_c = self.mcp.call_tool("abeta_check_wire_contract", {"contract_id": "india-tax-kyc-v1"})
+        self.assertEqual(len(india_c["tds_sections"]), 10)
+        self.assertIn("194R", india_c["tds_sections"])
+        self.assertEqual(india_c["validators"]["gstin"]["position_13_charset"], "[1-9A-Z]")
+        self.assertEqual(india_c["validators"]["pan"]["position_4_entity_charset"], "[ABCFGHLJPT]")
+
+        imp_c = self.mcp.call_tool("abeta_check_wire_contract", {"contract_id": "impersonation-wire-v1"})
+        self.assertEqual(imp_c["headers"]["active"], "X-Impersonation-Active")
+        self.assertEqual(imp_c["headers"]["mode"], "X-Impersonation-Mode")
+        self.assertIn("IMPERSONATION_EXPIRED", imp_c["error_codes"])
+        self.assertIn("IMPERSONATION_BLOCKED", imp_c["error_codes"])
+
+        env_c = self.mcp.call_tool("abeta_check_wire_contract", {"contract_id": "http-envelope-v1"})
+        self.assertEqual(env_c["headers"]["request_id"], "X-Request-ID")
+        self.assertTrue(env_c["error_envelope"]["opaque_500_policy"]["forbid_raw_error_leak"])
+
         rag_res = self.mcp.call_tool("abeta_search_rag", {"query": "NewAPNSSender", "limit": 3})
         self.assertGreaterEqual(len(rag_res["results"]), 1)
         self.assertEqual(rag_res["results"][0]["repo"], "go-app-kit")
@@ -117,6 +133,9 @@ class TestAbetaAidlcMCP(unittest.TestCase):
                 encoding="utf-8",
             )
             (tmp_path / "AGENTS.md").write_text("23 snippet types, 18 action types\n", encoding="utf-8")
+            router_file = tmp_path / "internal" / "handler" / "router.go"
+            router_file.parent.mkdir(parents=True, exist_ok=True)
+            router_file.write_text('package handler\nconst TenantHeader = "X-Tenant-ID"\n', encoding="utf-8")
 
             ok = subprocess.run(
                 [sys.executable, script, "--mode", "remote", "--override-repo", f"sdui-bff={tmp}"],
@@ -138,6 +157,23 @@ class TestAbetaAidlcMCP(unittest.TestCase):
             )
             self.assertEqual(bad.returncode, 1)
             self.assertIn("missing transport 'apns_ios'", bad.stderr)
+
+    def test_wire_parity_detects_tds_and_impersonation_drift(self) -> None:
+        script = str(ROOT / "harness" / "wire_parity_check.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            # Corrupt go-fintech-india override missing TDS 194R
+            (tmp_path / "tds.go").write_text('package fintechin\nconst A = "194C_IND"\n', encoding="utf-8")
+            (tmp_path / "upi.go").write_text("package fintechin\n// [a-zA-Z0-9]\n", encoding="utf-8")
+            (tmp_path / "gst_tax.go").write_text("package fintechin\n", encoding="utf-8")
+
+            bad = subprocess.run(
+                [sys.executable, script, "--mode", "remote", "--override-repo", f"go-fintech-india={tmp}"],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(bad.returncode, 1)
+            self.assertIn("missing TDS section '194R'", bad.stderr)
 
 
 if __name__ == "__main__":

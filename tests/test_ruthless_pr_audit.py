@@ -148,6 +148,115 @@ func Clean(s string) string {
         self.assertEqual(findings, [])
         self.assertIn("PASS", render_markdown(findings, 1))
 
+    def test_detects_go_parsefloat_nan_inf_and_dialtls_gaps(self) -> None:
+        findings = self._write_and_audit(
+            {
+                "pkg/risk.go": """package pkg
+import (
+	"math"
+	"net/http"
+	"strconv"
+)
+
+func ParseUPIAmount(rawAmount string) (float64, bool) {
+	amtVal, err := strconv.ParseFloat(rawAmount, 64)
+	if err != nil || amtVal <= 0 {
+		return 0, false
+	}
+	return amtVal, true
+}
+
+func ParseRateOnlyNaN(rawRate string) (float64, bool) {
+	rate, err := strconv.ParseFloat(rawRate, 64)
+	if err != nil || math.IsNaN(rate) || rate <= 0 {
+		return 0, false
+	}
+	return rate, true
+}
+
+func UnsafeClone(base *http.Transport) *http.Transport {
+	tr := base.Clone()
+	tr.DialTLSContext = nil
+	return tr
+}
+"""
+            }
+        )
+        rules = [f.rule for f in findings]
+        self.assertEqual(rules.count("go-parsefloat-nan-inf-guard"), 2)
+        self.assertEqual(rules.count("go-clear-dialtls-with-dialtlscontext"), 1)
+
+    def test_clean_go_parsefloat_and_dialtls_produce_zero_findings(self) -> None:
+        findings = self._write_and_audit(
+            {
+                "pkg/safe.go": """package pkg
+import (
+	"math"
+	"net/http"
+	"strconv"
+)
+
+func ParseSafeAmount(rawAmount string) (float64, bool) {
+	amtVal, err := strconv.ParseFloat(rawAmount, 64)
+	if err != nil || math.IsNaN(amtVal) || math.IsInf(amtVal, 0) || amtVal <= 0 {
+		return 0, false
+	}
+	return amtVal, true
+}
+
+func ParseQuality(qParam string) (float64, bool) {
+	val, err := strconv.ParseFloat(qParam, 64)
+	if err != nil || math.IsNaN(val) || val < 0 || val > 1 {
+		return 0, false
+	}
+	return val, true
+}
+
+func SafeClone(base *http.Transport) *http.Transport {
+	tr := base.Clone()
+	tr.DialTLSContext = nil
+	tr.DialTLS = nil
+	return tr
+}
+"""
+            }
+        )
+        self.assertEqual(findings, [])
+
+    def test_detects_ts_eventsource_paired_with_auth_headers(self) -> None:
+        bad_findings = self._write_and_audit(
+            {
+                "packages/push/src/bad-sse.ts": """export function openStream(url: string, token: string): EventSource {
+  const headers = getAuthHeaders(token);
+  void headers;
+  return new EventSource(url, { withCredentials: true });
+}
+""",
+                "packages/push/src/bad-inline-sse.ts": """export function openDirect(url: string, token: string): EventSource {
+  return new EventSource(url, {
+    headers: { Authorization: `Bearer ${token}` },
+  } as unknown as EventSourceInit);
+}
+""",
+            }
+        )
+        rules = [f.rule for f in bad_findings]
+        self.assertEqual(rules.count("ts-eventsource-auth-header"), 2)
+
+        clean_findings = self._write_and_audit(
+            {
+                "packages/push/src/clean-cookie-sse.ts": """export function openCookieStream(url: string): EventSource {
+  return new EventSource(url, { withCredentials: true });
+}
+""",
+                "packages/push/src/clean-fetch-sse.ts": """export function openFetchStream(url: string, token: string) {
+  return fetchEventSource(url, { headers: { Authorization: `Bearer ${token}` } });
+}
+""",
+            }
+        )
+        self.assertEqual(clean_findings, [])
+
 
 if __name__ == "__main__":
     unittest.main()

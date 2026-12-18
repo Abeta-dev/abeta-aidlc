@@ -155,6 +155,50 @@ class TestSkillsAndMultiIDEConfigs(unittest.TestCase):
             self.assertIn("FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true", text, f"{name} missing Node 24 env")
             self.assertIn("persist-credentials: false", text, f"{name} missing persist-credentials: false")
             self.assertIn("timeout-minutes:", text, f"{name} missing timeout-minutes")
+            for match in re.finditer(r"^\s*-?\s*uses:\s*([^\s#]+)", text, re.M):
+                ref = match.group(1)
+                self.assertRegex(
+                    ref,
+                    r"@[0-9a-f]{40}$",
+                    f"{name}: GitHub Action '{ref}' must be pinned to a 40-char commit SHA",
+                )
+
+        pr_review_wf = (wf_dir / "reusable-ruthless-pr-review.yml").read_text(encoding="utf-8")
+        self.assertNotIn("git fetch --no-tags --depth=50 origin main", pr_review_wf)
+        self.assertIn("github.base_ref", pr_review_wf)
+        self.assertIn("inputs.base_ref", pr_review_wf)
+
+    def test_dependabot_and_security_policy(self) -> None:
+        dep = (ROOT / ".github" / "dependabot.yml").read_text(encoding="utf-8")
+        self.assertIn('package-ecosystem: "github-actions"', dep)
+        self.assertIn('interval: "weekly"', dep)
+
+        sec = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
+        self.assertIn("| `0.4.x` | Yes | **Active / Current**", sec)
+        self.assertIn("| `0.3.x` | Yes | Maintenance |", sec)
+
+    def test_ecosystem_skills_versions_match_registry(self) -> None:
+        reg = json.loads((ROOT / "registry" / "repos.json").read_text(encoding="utf-8"))
+        eco = (ROOT / "skills" / "abeta-ecosystem" / "SKILL.md").read_text(encoding="utf-8")
+        push = (ROOT / "skills" / "abeta-aidlc-push-fullstack" / "SKILL.md").read_text(encoding="utf-8")
+        react_addon = (ROOT / "skills" / "abeta-review-addon-react-ts" / "SKILL.md").read_text(encoding="utf-8")
+
+        for repo in reg["repositories"]:
+            rid = repo["id"]
+            ver = repo["version"]
+            self.assertIn(f"{rid} {ver}", eco, f"abeta-ecosystem frontmatter missing {rid} {ver}")
+            self.assertRegex(
+                eco,
+                rf"\|[^\n]*{re.escape(rid)}[^\n]*\|\s*`{re.escape(ver)}`\s*\|",
+                f"abeta-ecosystem table missing {rid} at {ver}",
+            )
+
+        by_id = {r["id"]: r["version"] for r in reg["repositories"]}
+        self.assertIn(f"go-app-kit@{by_id['go-app-kit']}", push)
+        self.assertIn(f"sdui-bff@{by_id['sdui-bff']}", push)
+        self.assertIn(f"@abeta.dev/push@{by_id['react-libs'].lstrip('v')}", push)
+        self.assertIn(f"kmp :push@{by_id['kmp'].lstrip('v')}", push)
+        self.assertIn("@abeta.dev/core", react_addon)
 
 
 if __name__ == "__main__":

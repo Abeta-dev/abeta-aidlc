@@ -1,12 +1,12 @@
 # Abeta-dev AI-DLC Control Plane — Agent Instructions (`AGENTS.md`)
 
-`Abeta-dev/abeta-aidlc` (`v0.4.1`) is the **central federated AI-DLC (AI-Driven Development Life Cycle) Control Plane** unifying all **8 active `Abeta-dev` open-source repositories** with a deterministic Context Graph, Knowledge Graph report, RAG corpus (`graph/rag-chunks.jsonl`), cross-repo wire-parity harness, reusable CI guardrails, deterministic AI-DLC evaluation suite, **11 portable AI-DLC skills**, **native configs for 8 AI IDEs/CLIs** (Codex, Claude Code, Gemini/Antigravity, Cursor, Windsurf, Copilot/VS Code, Junie, OpenCode), and a zero-dependency stdio MCP server (`mcp/server.py`).
+`Abeta-dev/abeta-aidlc` (`v0.4.2`) is the **central federated AI-DLC (AI-Driven Development Life Cycle) Control Plane** unifying all **8 active `Abeta-dev` open-source repositories** with a deterministic Context Graph, Knowledge Graph report, RAG corpus (`graph/rag-chunks.jsonl`), cross-repo wire-parity harness, reusable CI guardrails, deterministic AI-DLC evaluation suite, **11 portable AI-DLC skills**, **native configs for 8 AI IDEs/CLIs** (Codex, Claude Code, Gemini/Antigravity, Cursor, Windsurf, Copilot/VS Code, Junie, OpenCode), and a zero-dependency stdio MCP server (`mcp/server.py`).
 
 - **Portable AI-DLC Skills (11)**: [`abeta-ecosystem`](skills/abeta-ecosystem/SKILL.md) · [`abeta-aidlc-grounding`](skills/abeta-aidlc-grounding/SKILL.md) · [`abeta-aidlc-wire-parity`](skills/abeta-aidlc-wire-parity/SKILL.md) · [`abeta-aidlc-evals-harness`](skills/abeta-aidlc-evals-harness/SKILL.md) · [`abeta-aidlc-release-protocol`](skills/abeta-aidlc-release-protocol/SKILL.md) · [`abeta-aidlc-push-fullstack`](skills/abeta-aidlc-push-fullstack/SKILL.md) · [`abeta-ruthless-pr-review`](skills/abeta-ruthless-pr-review/SKILL.md) · [`abeta-review-addon-go`](skills/abeta-review-addon-go/SKILL.md) · [`abeta-review-addon-kotlin-kmp`](skills/abeta-review-addon-kotlin-kmp/SKILL.md) · [`abeta-review-addon-react-ts`](skills/abeta-review-addon-react-ts/SKILL.md) · [`abeta-review-addon-observability`](skills/abeta-review-addon-observability/SKILL.md)
 - **Multi-IDE Setup**: [`docs/IDE_AND_AI_SETUP.md`](docs/IDE_AND_AI_SETUP.md) (`.codex/config.toml`, `.mcp.json`, `.claude/`, `.gemini/settings.json`, `.agent/`, `.cursor/`, `.windsurfrules`, `.vscode/mcp.json`, `.github/agents/`, `.junie/`, `opencode.json`)
 - **Federated Context Graph**: [`graph/ecosystem-context-graph.json`](graph/ecosystem-context-graph.json)
 - **Knowledge Report**: [`graph/ecosystem-knowledge-report.md`](graph/ecosystem-knowledge-report.md)
-- **Canonical Wire Contracts**: [`contracts/push-wire-v1.json`](contracts/push-wire-v1.json) · [`contracts/sdui-wire-v1.json`](contracts/sdui-wire-v1.json)
+- **Canonical Wire Contracts (5)**: [`contracts/push-wire-v1.json`](contracts/push-wire-v1.json) · [`contracts/sdui-wire-v1.json`](contracts/sdui-wire-v1.json) · [`contracts/india-tax-kyc-v1.json`](contracts/india-tax-kyc-v1.json) · [`contracts/impersonation-wire-v1.json`](contracts/impersonation-wire-v1.json) · [`contracts/http-envelope-v1.json`](contracts/http-envelope-v1.json)
 
 ---
 
@@ -27,7 +27,7 @@ Every AI coding agent (Antigravity, Claude Code, Codex, Cursor, Windsurf, Copilo
 
 1. **Single Source of Truth**: Never hand-copy library source code or per-repo prose into `abeta-aidlc`. Each active repo owns its own `llms.txt`, CodeGraph, OpenAPI, and skills; `scripts/sync_ecosystem_graph.py` ingests them deterministically.
 2. **100% Local-Path-Agnostic**: Zero machine-specific user/home filesystem paths may ever enter any tracked file, generated graph, or RAG chunk (enforced by `harness/check_hygiene.sh`).
-3. **Cross-Repo Wire Parity**: `contracts/push-wire-v1.json` (`web_vapid`, `fcm_web`, `fcm_android`, `fcm_ios`, `apns_ios`, 6 platforms, 4,096 B ceiling) and `contracts/sdui-wire-v1.json` (23 snippets, 18 actions, 37 Compose atoms, 12 KMP modules) MUST pass `python3 ./harness/wire_parity_check.py`.
+3. **Cross-Repo Wire Parity**: `contracts/push-wire-v1.json`, `contracts/sdui-wire-v1.json`, `contracts/india-tax-kyc-v1.json`, `contracts/impersonation-wire-v1.json`, and `contracts/http-envelope-v1.json` MUST pass `python3 ./harness/wire_parity_check.py`.
 4. **AI-DLC Eval Floor**: Every PR MUST pass `python3 ./evals/run_evals.py` (`Routing >= 90%`, `RAG Recall@5 >= 95%`, `MRR >= 0.85`, `Guardrails = 100%`).
 
 ---
@@ -36,13 +36,13 @@ Every AI coding agent (Antigravity, Claude Code, Codex, Cursor, Windsurf, Copilo
 
 | Repository | Canonical Release | Stack / Coordinates | Primary Scope |
 | :--- | :---: | :--- | :--- |
-| **`Abeta-dev/go-libs`** | `v0.11.0` | Go 1.26 (`github.com/abeta-dev/go-libs`) | 53 zero-business-logic foundational Go packages (`urlguard`, `fieldcrypto`, `sse.Hub`, `workerpool`, `ginmw`, `httpmw`, `piimask`, `sqlite`, `db`, `rbac`, `jwks`) |
-| **`Abeta-dev/go-fintech-india`** | `v0.9.0` | Go 1.26 (`github.com/abeta-dev/go-fintech-india`) | Zero-dep Indian FinTech & statutory engine (`Money`, GST, TDS 194C–194R & Form 24Q, EPF/ESIC/Gratuity, Tally XML, GSTIN/PAN/Aadhaar/IFSC/UPI, webhooks) |
-| **`Abeta-dev/go-app-kit`** | `v0.12.0` | Go 1.26 (`github.com/abeta-dev/go-app-kit`) | 9 enterprise Go workflow engines (`outbox`, `pdf`, `notifications` incl. Web Push VAPID + FCM HTTP v1 + Direct APNs `.p8` + `PushDispatcher`, `audit`, `export`, `storage`, `scheduler`, `expirywatch`, `consent`) |
-| **`Abeta-dev/cloud-native-observability`** | `v0.6.0` | OTel + LGTM + Terraform | OTel Collector PII redaction, Single-Node VPS profile, 9 Grafana dashboards, Loki TSDB v13, Tempo, Promtool SRE burn-rate alerts, ArgoCD & Terraform |
+| **`Abeta-dev/go-libs`** | `v0.12.0` | Go 1.26 (`github.com/abeta-dev/go-libs`) | 55 zero-business-logic foundational Go packages (`urlguard`, `fieldcrypto`, `impersonation`, `featureflag`, `sse.Hub`, `workerpool`, `ginmw`, `httpmw`, `piimask`, `sqlite`, `db`, `rbac`, `jwks`) |
+| **`Abeta-dev/go-fintech-india`** | `v0.10.0` | Go 1.26 (`github.com/abeta-dev/go-fintech-india`) | Zero-dep Indian FinTech & statutory engine (26 files, 373 symbols: `Money`, GST, TDS 194C–194R & Form 24Q, `taxref`, 80G/133, runway, EPF/ESIC/Gratuity, Tally XML, GSTIN/PAN/Aadhaar/IFSC/UPI, webhooks) |
+| **`Abeta-dev/go-app-kit`** | `v0.13.0` | Go 1.26 (`github.com/abeta-dev/go-app-kit`) | 10 enterprise Go workflow engines (`outbox`, `pdf`, `notifications` incl. Web Push VAPID + FCM HTTP v1 + Direct APNs `.p8` + `PushDispatcher`, `audit`, `export`, `storage`, `scheduler`, `expirywatch`, `consent`, `dataport`) |
+| **`Abeta-dev/cloud-native-observability`** | `v0.7.0` | OTel + LGTM + Terraform | OTel Collector PII redaction, Single-Node VPS profile, 9 Grafana dashboards, Loki TSDB v13, Tempo, Promtool SRE burn-rate & serverless DB pool alerts, ArgoCD & Terraform |
 | **`Abeta-dev/sdui-bff`** | `v0.7.0` | Go 1.26 (`github.com/abeta-dev/sdui-bff`) | Clean Architecture SDUI Domain BFF (7 verticals) + Postgres `pgx`/`fieldcrypto`/`consent`/`outbox` push store + Web Push/FCM/APNs + Notification Inbox & SSE |
 | **`Abeta-dev/layout-engine`** | `v0.5.2` | Go 1.26 (`github.com/abeta-dev/layout-engine`) | Dynamic SDUI Layout Engine, rule/slotting/schedule resolver & CMS hydration |
-| **`Abeta-dev/react-libs`** | `v0.26.0` | React 19 + TS (`@abeta.dev/*`, 8 npm pkgs) | `@abeta.dev/ui`, `india`, `talent`, `auth`, `analytics`, **`push`** (W3C VAPID + optional FCM + SW + SSE Bell Inbox), `mcp`, `react-libs` |
+| **`Abeta-dev/react-libs`** | `v0.27.0` | React 19 + TS (`@abeta.dev/*`, 8 npm pkgs) | `@abeta.dev/ui`, `india`, `talent`, `auth` (`FeatureFlagProvider`, `ImpersonationBanner`), `analytics`, **`push`** (W3C VAPID + optional FCM + SW + SSE Bell Inbox), `mcp`, `react-libs` |
 | **`Abeta-dev/kmp`** | `v0.12.0` | KMP + Compose (`io.github.abeta-dev:*`, 14 Maven arts) | 12 publishable KMP modules (incl. **`:push`**) + BOM + Catalog, 37 WCAG AA Compose atoms, 21-story Wasm Storybook, Apple XCFrameworks & `Abeta-dev/kmp-spm@0.12.0` |
 
 ---

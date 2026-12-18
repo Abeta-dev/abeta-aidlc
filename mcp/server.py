@@ -5,7 +5,7 @@ Abeta-dev Federated Ecosystem MCP Server (JSON-RPC 2.0 over stdio, zero external
 Exposes 5 deterministic grounding tools across all 8 active Abeta-dev repositories:
   1. abeta_route_task           - Matches a task to target repos, packages, skills & 6-step grounding order
   2. abeta_lookup_symbol        - Resolves exact repo, package, file:line & GitHub URL across all 8 repos
-  3. abeta_check_wire_contract  - Returns frozen canonical cross-repo wire contracts (push-wire-v1 / sdui-wire-v1)
+  3. abeta_check_wire_contract  - Returns frozen canonical cross-repo wire contracts (push-wire-v1, sdui-wire-v1, india-tax-kyc-v1, impersonation-wire-v1, http-envelope-v1)
   4. abeta_search_rag           - Searches federated graph/rag-chunks.jsonl with BM25 lexical+symbol scoring
   5. abeta_ecosystem_status     - Returns canonical versions, graph stats & latest AI-DLC eval scorecard
 """
@@ -26,6 +26,7 @@ class AbetaAidlcMCP:
     def __init__(self, root: Path = ROOT) -> None:
         self.root = root
         self.registry = json.loads((root / "registry" / "repos.json").read_text(encoding="utf-8"))
+        self.contract_ids = sorted(p.stem for p in (root / "contracts").glob("*.json"))
         self.graph = json.loads((root / "graph" / "ecosystem-context-graph.json").read_text(encoding="utf-8"))
         self.rag_chunks = [
             json.loads(line)
@@ -63,10 +64,10 @@ class AbetaAidlcMCP:
             },
             {
                 "name": "abeta_check_wire_contract",
-                "description": "Fetch a frozen canonical cross-repo wire contract (push-wire-v1 or sdui-wire-v1).",
+                "description": "Fetch a frozen canonical cross-repo wire contract (push-wire-v1, sdui-wire-v1, india-tax-kyc-v1, impersonation-wire-v1, or http-envelope-v1).",
                 "inputSchema": {
                     "type": "object",
-                    "properties": {"contract_id": {"type": "string", "enum": ["push-wire-v1", "sdui-wire-v1"]}},
+                    "properties": {"contract_id": {"type": "string", "enum": self.contract_ids}},
                     "required": ["contract_id"],
                 },
             },
@@ -122,7 +123,7 @@ class AbetaAidlcMCP:
             return {"query": args.get("query"), "count": len(results), "symbols": results}
         if name == "abeta_check_wire_contract":
             cid = str(args.get("contract_id", "")).strip()
-            if cid not in ("push-wire-v1", "sdui-wire-v1"):
+            if cid not in self.contract_ids:
                 raise ValueError(f"Unknown contract_id: {cid}")
             return json.loads((self.root / "contracts" / f"{cid}.json").read_text(encoding="utf-8"))
         if name == "abeta_search_rag":

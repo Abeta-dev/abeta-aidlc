@@ -1,6 +1,6 @@
-# Abeta-dev AI-DLC Control Plane (`abeta-aidlc` · `v0.4.1`)
+# Abeta-dev AI-DLC Control Plane (`abeta-aidlc` · `v0.4.2`)
 
-**Federated Context Graph, Knowledge Graph, Cross-Repo Wire-Parity Harness, Reusable Guardrails, Deterministic AI-DLC Evals, 6 Portable Cross-Repo Skills, Multi-IDE Support (8 AI IDEs/CLIs), and Zero-Dependency MCP Server** unifying all **8 active `Abeta-dev` open-source repositories**.
+**Federated Context Graph, Knowledge Graph, Cross-Repo Wire-Parity Harness (5 frozen contracts), Reusable Guardrails, Deterministic AI-DLC Evals, 11 Portable Cross-Repo Skills, Multi-IDE Support (8 AI IDEs/CLIs), and Zero-Dependency MCP Server** unifying all **8 active `Abeta-dev` open-source repositories**.
 
 - **Interactive Portal & Graph Explorer**: [`abeta-dev.github.io/abeta-aidlc`](https://abeta-dev.github.io/abeta-aidlc/)
 - **Multi-IDE & Multi-Agent Setup Guide**: [`docs/IDE_AND_AI_SETUP.md`](docs/IDE_AND_AI_SETUP.md) (Codex, Claude Code, Gemini/Antigravity, Cursor, Windsurf, Copilot/VS Code, Junie, OpenCode)
@@ -25,13 +25,13 @@ When an engineering ecosystem spans **Go 1.26 backend libraries**, **Indian FinT
 
 | Repository | Canonical Release | Stack / Registry | Scope |
 | :--- | :---: | :--- | :--- |
-| [`Abeta-dev/go-libs`](https://github.com/Abeta-dev/go-libs) | **`v0.11.0`** | Go 1.26 (`proxy.golang.org`) | 53 zero-business-logic foundational Go packages (`100.0%` coverage) |
-| [`Abeta-dev/go-fintech-india`](https://github.com/Abeta-dev/go-fintech-india) | **`v0.9.0`** | Go 1.26 (`proxy.golang.org`) | 23 Indian statutory & FinTech domain files (`318` symbols, `100.0%` coverage) |
-| [`Abeta-dev/go-app-kit`](https://github.com/Abeta-dev/go-app-kit) | **`v0.12.0`** | Go 1.26 (`proxy.golang.org`) | 9 enterprise Go workflow engines incl. W3C Web Push, FCM HTTP v1 & Direct APNs `.p8` (`100.0%` coverage) |
-| [`Abeta-dev/cloud-native-observability`](https://github.com/Abeta-dev/cloud-native-observability) | **`v0.6.0`** | OTel + LGTM + Terraform | OTel PII redaction, Single-Node VPS LGTM, 9 Grafana dashboards, SRE burn-rate SLO alerts |
+| [`Abeta-dev/go-libs`](https://github.com/Abeta-dev/go-libs) | **`v0.12.0`** | Go 1.26 (`proxy.golang.org`) | 55 zero-business-logic foundational Go packages (`100.0%` coverage) |
+| [`Abeta-dev/go-fintech-india`](https://github.com/Abeta-dev/go-fintech-india) | **`v0.10.0`** | Go 1.26 (`proxy.golang.org`) | 26 Indian statutory & FinTech domain files (`373` symbols, `100.0%` coverage) |
+| [`Abeta-dev/go-app-kit`](https://github.com/Abeta-dev/go-app-kit) | **`v0.13.0`** | Go 1.26 (`proxy.golang.org`) | 10 enterprise Go workflow engines incl. W3C Web Push, FCM HTTP v1, Direct APNs `.p8` & dataport (`100.0%` coverage) |
+| [`Abeta-dev/cloud-native-observability`](https://github.com/Abeta-dev/cloud-native-observability) | **`v0.7.0`** | OTel + LGTM + Terraform | OTel PII redaction, Single-Node VPS LGTM, 9 Grafana dashboards, SRE burn-rate & serverless DB pool SLO alerts |
 | [`Abeta-dev/sdui-bff`](https://github.com/Abeta-dev/sdui-bff) | **`v0.7.0`** | Go 1.26 (`proxy.golang.org`) | Clean Architecture SDUI Domain BFF (7 verticals) + Postgres `pgx`/`fieldcrypto`/`consent`/`outbox` Push & SSE Inbox |
 | [`Abeta-dev/layout-engine`](https://github.com/Abeta-dev/layout-engine) | **`v0.5.2`** | Go 1.26 (`proxy.golang.org`) | Dynamic SDUI CMS, targeting rules, slotting & schedule hydration |
-| [`Abeta-dev/react-libs`](https://github.com/Abeta-dev/react-libs) | **`v0.26.0`** | React 19 + TS (`npm`, 8 pkgs) | `@abeta.dev/{ui,india,talent,auth,analytics,push,mcp,react-libs}` with Sigstore provenance |
+| [`Abeta-dev/react-libs`](https://github.com/Abeta-dev/react-libs) | **`v0.27.0`** | React 19 + TS (`npm`, 8 pkgs) | `@abeta.dev/{ui,india,talent,auth,analytics,push,mcp,react-libs}` with Sigstore provenance |
 | [`Abeta-dev/kmp`](https://github.com/Abeta-dev/kmp) | **`v0.12.0`** | KMP + Compose (`Maven Central`, 14 arts + `kmp-spm@0.12.0`) | 12 publishable KMP modules (incl. `:push`), 37 WCAG AA Compose atoms, 21-story Wasm Storybook, Apple XCFrameworks |
 
 ---
@@ -42,7 +42,7 @@ When an engineering ecosystem spans **Go 1.26 backend libraries**, **Indian FinT
 # 1. Sync federated Context Graph, Knowledge Report, RAG JSONL & unified llms*.txt
 python3 ./scripts/sync_ecosystem_graph.py --mode auto
 
-# 2. Verify cross-repo wire parity (push-wire-v1 + sdui-wire-v1)
+# 2. Verify cross-repo wire parity (all 5 frozen contracts)
 python3 ./harness/wire_parity_check.py --mode auto
 
 # 3. Verify live GitHub Releases & public registry parity (Go Proxy / npm / Maven Central / SwiftPM)
@@ -71,7 +71,10 @@ abeta-aidlc/
 ├── registry/repos.json                 # Single declarative manifest of all 8 active Abeta-dev repos & bridges
 ├── contracts/
 │   ├── push-wire-v1.json               # Frozen Push & Inbox wire contract across Go, TS & KMP
-│   └── sdui-wire-v1.json               # Frozen SDUI v1 wire contract across KMP, sdui-bff & layout-engine
+│   ├── sdui-wire-v1.json               # Frozen SDUI v1 wire contract across KMP, sdui-bff & layout-engine
+│   ├── india-tax-kyc-v1.json           # Frozen India Tax (TDS/CGST Rule 35) & KYC (GSTIN/PAN/UPI/IST) contract
+│   ├── impersonation-wire-v1.json      # Frozen RFC 8693 Impersonation wire contract across go-libs & react-libs
+│   └── http-envelope-v1.json           # Frozen HTTP headers & opaque 500 error envelope contract
 ├── graph/
 │   ├── ecosystem-context-graph.json    # Federated multi-repo Context Graph (nodes, edges & file:line symbols)
 │   ├── ecosystem-knowledge-report.md   # Architectural hub & cross-repo bridge summary

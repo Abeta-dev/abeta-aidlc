@@ -25,7 +25,8 @@ Pair this addon with `skills/abeta-ruthless-pr-review/SKILL.md` for every Go PR 
    - Bound every in-memory cache with explicit max capacity and deterministic eviction; verify `-race` clean.
 4. **Go 1.24–1.26 Correctness, Statutory Precision & Security**
    - Use `json:"...,omitzero"` (never `omitempty`) for zeroable struct/array fields (`uuid.UUID`, `time.Time`).
-   - Guard calendar/date serialization against RFC 3339 `[0000, 9999]` overflow and keep all money/tax arithmetic in overflow-safe `int64` paise.
+   - Guard calendar/date serialization against RFC 3339 `[0000, 9999]` overflow, keep all money/tax arithmetic in overflow-safe `int64` paise, and guard every `strconv.ParseFloat` on numeric/amount/rate inputs with explicit `math.IsNaN` and `math.IsInf` checks.
+   - When cloning an `http.Transport` and clearing `DialTLSContext = nil` to enforce safe `DialContext` / SSRF checks, ALWAYS also clear legacy `DialTLS = nil`.
    - Reject multi-level percent-encoded traversal (`%25` after decode), control characters, and null bytes fail-closed.
 5. **Mandatory Linter & Coverage Pointers**
    - Enforce `.golangci.yml` with `gocognit`, `gocyclo`, `goconst`, `dupl`, `gocritic` (`diagnostic`, `style`, `performance`), `prealloc`, `perfsprint`, `nilerr`, `errorlint`, `gosec`, `bodyclose`, `noctx`, `revive`, `staticcheck`.

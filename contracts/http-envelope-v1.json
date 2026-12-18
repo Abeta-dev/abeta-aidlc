@@ -1,0 +1,67 @@
+{
+  "contract_id": "http-envelope-v1",
+  "version": "1.0.0",
+  "headers": {
+    "request_id": "X-Request-ID",
+    "tenant_id": "X-Tenant-ID",
+    "app_version": "X-App-Version",
+    "client_app_version": "X-Client-App-Version",
+    "page_version": "X-Page-Version",
+    "rate_limit_prefix": "RateLimit-",
+    "rate_limit_headers": [
+      "RateLimit-Limit",
+      "RateLimit-Remaining",
+      "RateLimit-Reset"
+    ],
+    "retry_after": "Retry-After"
+  },
+  "error_envelope": {
+    "content_type": "application/json; charset=utf-8",
+    "nosniff_header": "X-Content-Type-Options: nosniff",
+    "fields": [
+      "error",
+      "code"
+    ],
+    "opaque_500_policy": {
+      "http_status": 500,
+      "default_code": "INTERNAL_ERROR",
+      "default_message": "internal server error",
+      "forbid_raw_error_leak": true,
+      "rule": "Unclassified HTTP 500 errors MUST return an opaque client-safe message and generic code; raw err.Error(), SQL/driver internals, file paths, and stack traces MUST never be exposed to HTTP clients."
+    }
+  },
+  "implementations": {
+    "go-libs": "etag/etag.go",
+    "sdui-bff": "internal/handler/router.go",
+    "kmp": "kmp/network/src/commonMain/kotlin/dev/abeta/kmp/network/client/HttpClientFactory.kt",
+    "react-libs": "packages/push/src/transport.ts"
+  },
+  "implementation_files": {
+    "go-libs": [
+      "requestid/requestid.go",
+      "ginmw/tenant.go",
+      "etag/etag.go",
+      "ginmw/ratelimit.go",
+      "httputil/response.go",
+      "apperror/apperror.go"
+    ],
+    "sdui-bff": [
+      "internal/handler/router.go",
+      "internal/handler/push_handler.go"
+    ],
+    "kmp": [
+      "kmp/network/src/commonMain/kotlin/dev/abeta/kmp/network/client/HttpClientFactory.kt",
+      "bff/pkg/sdui/server/cors.go",
+      "bff/pkg/sdui/server/etag.go"
+    ],
+    "react-libs": [
+      "packages/push/src/transport.ts"
+    ]
+  },
+  "security_invariants": [
+    "X-Request-ID MUST be validated against [A-Za-z0-9._:/-] (1-128 bytes) or regenerated as a fresh UUID to prevent log/header injection.",
+    "X-Client-App-Version mismatch against server X-App-Version MUST bust ETag 304 caching and serve 200 OK with updated X-App-Version and X-Page-Version.",
+    "HTTP 429 responses MUST emit RateLimit-Remaining (and standard RateLimit-* headers) plus Retry-After.",
+    "All JSON error envelopes MUST set X-Content-Type-Options: nosniff and enforce opaque 500 error responses without leaking raw internal error strings."
+  ]
+}

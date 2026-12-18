@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       repo_id:
-        description: "Abeta-dev repository id being validated (go-app-kit, sdui-bff, react-libs, or kmp)"
+        description: "Abeta-dev repository id being validated (go-libs, go-fintech-india, go-app-kit, sdui-bff, react-libs, or kmp)"
         type: string
         required: true
 
@@ -32,10 +32,10 @@ jobs:
           ref: main
           path: aidlc
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
-      - name: Verify push-wire-v1 & sdui-wire-v1 parity against caller PR checkout
+      - name: Verify cross-repo wire-contract parity against caller PR checkout
         env:
           REPO_ID: ${{ inputs.repo_id }}
         run: |
