@@ -39,6 +39,7 @@
   "implementation_files": {
     "go-libs": [
       "requestid/requestid.go",
+      "httpmw/tenant.go",
       "ginmw/tenant.go",
       "etag/etag.go",
       "ginmw/ratelimit.go",
