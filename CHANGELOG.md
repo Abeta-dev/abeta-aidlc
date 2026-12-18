@@ -4,6 +4,30 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.2] - 2026-12-18
+
+### Added
+- **3 New Frozen Cross-Repo Wire Contracts (`contracts/`)**:
+  - `contracts/india-tax-kyc-v1.json`: Canonical TDS section enums (`194C_IND` through `194R`), CGST Rule 35 GST-first inclusive rounding formula & exact integer-paise golden vectors (`10000@28% -> 7812/2188`, `10010@12% -> 8937/1073`), GSTIN position-13 `[1-9A-Z]`, ITD PAN 4th-char `[ABCFGHLJPT]`, UPI strict decimal + alphanumeric handle `[a-zA-Z0-9]`, and fixed IST (`UTC+05:30`) cutoff rules.
+  - `contracts/impersonation-wire-v1.json`: RFC 8693 actor claim wire contract (`session_id`, `tenant_id`, RFC 3339 + epoch ms/sec `expires_at`, fail-closed `read_only` mode, headers `X-Impersonation-Active` / `X-Impersonation-Mode`, error codes `IMPERSONATION_EXPIRED` / `IMPERSONATION_BLOCKED`).
+  - `contracts/http-envelope-v1.json`: Standard headers (`X-Request-ID`, `X-Tenant-ID`, `X-App-Version`, `X-Client-App-Version`, `X-Page-Version`, `RateLimit-*`, `Retry-After`) and opaque HTTP 500 error policy (`X-Content-Type-Options: nosniff`, forbidding raw `err.Error()` exposure).
+- **Deepened Cross-Repo Wire-Parity Harness (`harness/wire_parity_check.py`) & MCP Support (`mcp/server.py`)**:
+  - Added structural, mathematical (CGST Rule 35 golden vectors), and cross-repo parity checks for `india-tax-kyc-v1`, `impersonation-wire-v1`, and `http-envelope-v1`, with `--strict-wave2` mode for upcoming upstream Wave-2 assertions while keeping default CI green against current `main`.
+  - Updated `mcp/server.py` (`abeta_check_wire_contract`) to dynamically serve all 5 frozen wire contracts.
+- **New Deterministic Ruthless PR Audit Checks (`harness/ruthless_pr_audit.py`)**:
+  - Added zero-false-positive static rules `go-parsefloat-nan-inf-guard` (missing `math.IsNaN`/`math.IsInf` guards on numeric/amount/rate `strconv.ParseFloat` calls), `go-clear-dialtls-with-dialtlscontext` (clearing `DialTLSContext = nil` without clearing legacy `DialTLS = nil`), and `ts-eventsource-auth-header` (native browser `EventSource` paired with `Authorization` header helpers), with full unit test coverage in `tests/test_ruthless_pr_audit.py`.
+- **Supply-Chain Automation & Skill-Version Guardrail**:
+  - Added `.github/dependabot.yml` for weekly `github-actions` updates.
+  - Added automated guardrail in `harness/check_hygiene.sh` and `tests/test_ide_configs_and_skills.py` verifying `skills/abeta-ecosystem/SKILL.md` and `skills/abeta-aidlc-push-fullstack/SKILL.md` versions stay locked to `registry/repos.json`, plus workflow SHA-pinning verification across `.github/workflows/*.yml`.
+
+### Fixed
+- **Stacked-PR Diff Scoping (`.github/workflows/reusable-ruthless-pr-review.yml`)**: Replaced hardcoded `git fetch ... origin main` with dynamic base-ref resolution honoring explicit `inputs.base_ref` and PR `${{ github.base_ref }}` so stacked PRs fetch and diff their exact base branch safely.
+- **GitHub Actions Supply-Chain Pinning**: Pinned all 11 remaining tag references (`actions/setup-python`, `actions/configure-pages`, `actions/upload-pages-artifact`, `actions/deploy-pages`) across `.github/workflows/*.yml` to verified 40-char commit SHAs.
+- **Security Policy Continuity (`SECURITY.md`)**: Closed the `0.3.x` version gap (`0.4.x` Active / Current, `0.3.x` Maintenance, `0.2.x` & `0.1.x` End of Life).
+
+### Changed
+- Updated `skills/abeta-review-addon-react-ts/SKILL.md` to cover `@abeta.dev/core` and `EventSource` auth-header constraints; synced `skills/abeta-ecosystem/SKILL.md`, `skills/abeta-aidlc-push-fullstack/SKILL.md`, `skills/abeta-aidlc-wire-parity/SKILL.md`, `AGENTS.md`, `README.md`, `docs/*`, `docs/site/index.html`, IDE configs, `llms*.txt`, and federated graph/eval artifacts to `v0.4.2`.
+
 ## [0.4.1] - 2026-12-17
 
 ### Fixed

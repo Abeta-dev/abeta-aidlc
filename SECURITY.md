@@ -4,8 +4,9 @@
 
 | Version Series | Security Updates | Status |
 | :--- | :---: | :--- |
-| `0.4.x` | Yes | **Active / Current** (currently `v0.4.1`) |
-| `0.2.x` | Yes | Maintenance |
+| `0.4.x` | Yes | **Active / Current** (currently `v0.4.2`) |
+| `0.3.x` | Yes | Maintenance |
+| `0.2.x` | No | End of Life |
 | `0.1.x` | No | End of Life |
 
 ## Reporting a Vulnerability

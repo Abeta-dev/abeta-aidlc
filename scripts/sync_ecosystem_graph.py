@@ -50,7 +50,7 @@ def fetch_text(repo: dict[str, Any], rel_path: str, mode: str) -> str | None:
         if mode == "local":
             return None
     raw_url = f"https://raw.githubusercontent.com/{repo['repo']}/main/{rel_path}"
-    req = urllib.request.Request(raw_url, headers={"User-Agent": "abeta-aidlc-sync/0.4.1"})
+    req = urllib.request.Request(raw_url, headers={"User-Agent": "abeta-aidlc-sync/0.4.2"})
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
             return resp.read().decode("utf-8", errors="ignore")
@@ -187,7 +187,7 @@ def extract_go_ast_fallback(repo: dict[str, Any], mode: str) -> list[dict[str, A
             return []
 
     tar_url = f"https://codeload.github.com/{repo_slug}/tar.gz/refs/heads/main"
-    req = urllib.request.Request(tar_url, headers={"User-Agent": "abeta-aidlc-sync/0.4.1"})
+    req = urllib.request.Request(tar_url, headers={"User-Agent": "abeta-aidlc-sync/0.4.2"})
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             raw_bytes = resp.read()
@@ -370,6 +370,16 @@ def build_federated_artifacts(mode: str) -> tuple[dict[str, Any], list[dict[str,
         nodes.append({"id": f"contract:{cid}", "kind": "wire_contract", "label": cid, "version": c["version"]})
         for impl_repo in c.get("implementations", {}):
             edges.append({"source": f"repo:{impl_repo}", "target": f"contract:{cid}", "relation": "implements_contract"})
+        contract_syms: list[str] = []
+        for list_key in ("transports", "platforms", "tds_sections", "modes", "error_codes"):
+            contract_syms.extend(str(v) for v in c.get(list_key, []))
+        raw_headers = c.get("headers")
+        if isinstance(raw_headers, dict):
+            for hv in raw_headers.values():
+                if isinstance(hv, str):
+                    contract_syms.append(hv)
+                elif isinstance(hv, list):
+                    contract_syms.extend(str(x) for x in hv)
         rag_chunks.append(
             {
                 "id": f"contract:{cid}",
@@ -380,7 +390,7 @@ def build_federated_artifacts(mode: str) -> tuple[dict[str, Any], list[dict[str,
                 "url": f"https://github.com/{reg['hub_repo']}/blob/main/contracts/{cid}.json",
                 "domains": ["contract", "wire-parity", cid],
                 "skills": ["abeta-ecosystem"],
-                "symbols": list(c.get("transports", [])) + list(c.get("platforms", [])),
+                "symbols": contract_syms,
                 "text": json.dumps(c, sort_keys=True),
             }
         )
@@ -505,11 +515,11 @@ def build_federated_artifacts(mode: str) -> tuple[dict[str, Any], list[dict[str,
         f"- Context Graph JSON (`{graph_doc['stats']['total_symbols']}` symbols): `graph/ecosystem-context-graph.json`",
         f"- RAG Corpus JSONL (`{graph_doc['stats']['rag_chunks']}` chunks): `graph/rag-chunks.jsonl`",
         "- Knowledge Report: `graph/ecosystem-knowledge-report.md`",
-        "- Canonical Wire Contracts: `contracts/push-wire-v1.json`, `contracts/sdui-wire-v1.json`",
+        "- Canonical Wire Contracts: " + ", ".join(f"`contracts/{c['contract_id']}.json`" for c in contracts),
         "- Cross-Repo Wire-Parity Harness: `python3 ./harness/wire_parity_check.py`",
         "- AI-DLC Evaluation Suite: `python3 ./evals/run_evals.py`",
         "- Federated Stdio MCP Server: `python3 ./mcp/server.py`",
-        "- Master Orchestrator & AI-DLC Skills (6): `skills/abeta-ecosystem/SKILL.md`, `skills/abeta-aidlc-grounding/SKILL.md`, `skills/abeta-aidlc-wire-parity/SKILL.md`, `skills/abeta-aidlc-evals-harness/SKILL.md`, `skills/abeta-aidlc-release-protocol/SKILL.md`, `skills/abeta-aidlc-push-fullstack/SKILL.md`",
+        f"- Master Orchestrator & AI-DLC Skills ({len(hub_skills)}): " + ", ".join(f"`skills/{sk}/SKILL.md`" for sk in hub_skills),
         "- Multi-IDE & Multi-Agent Configs (8): Codex (`.codex/config.toml`), Claude Code (`.mcp.json`, `.claude/`), Gemini/Antigravity (`.gemini/settings.json`, `.agent/`), Cursor (`.cursor/`), Windsurf (`.windsurfrules`), VS Code/Copilot (`.vscode/mcp.json`, `.github/agents/`), JetBrains Junie (`.junie/guidelines.md`), OpenCode (`opencode.json`)",
         "- Setup Guide & Installer: `docs/IDE_AND_AI_SETUP.md` · `./scripts/install_skills.sh`",
     ]

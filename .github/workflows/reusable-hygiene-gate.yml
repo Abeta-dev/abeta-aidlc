@@ -30,7 +30,7 @@ jobs:
       - name: Verify zero hardcoded local machine paths in tracked files
         run: |
           set -euo pipefail
-          REGEX='(/Users/[A-Za-z0-9._-]+/|/home/[A-Za-z0-9._-]+/|C:[\\/]Users[\\/]|~/Documents|~/Downloads)'
+          REGEX='([/]Users[/][A-Za-z0-9._-]+[/]|[/]home[/][A-Za-z0-9._-]+[/]|C:[\\/]Users[\\/]|~[/]Documents|~[/]Downloads)'
           HITS="$(git ls-files | grep -Ev '(check_hygiene|check_docs_guardrails|check_brand_hygiene|check_version|guardrail_evals|\.(png|jpg|jpeg|gif|ico|woff2|pdf|zip)$)' | xargs -r grep -nE "${REGEX}" || true)"
           if [ -n "${HITS}" ]; then
             echo "Hardcoded local machine path(s) detected:" >&2
@@ -47,7 +47,7 @@ jobs:
           fi
       - name: Set up Python 3.12 for Skills & IDE config validation
         if: inputs.check_skills_and_ide_configs == true
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
       - name: Validate SKILL.md frontmatter & Codex/Claude/Gemini/Cursor/VS Code/OpenCode configs

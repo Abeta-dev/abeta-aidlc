@@ -1,0 +1,108 @@
+{
+  "contract_id": "india-tax-kyc-v1",
+  "version": "1.0.0",
+  "tds_sections": [
+    "194C_IND",
+    "194C_OTH",
+    "194J_TECH",
+    "194J_PROF",
+    "194H",
+    "194I_PLANT",
+    "194I_LAND",
+    "194Q",
+    "194O",
+    "194R"
+  ],
+  "cgst_rule_35_inclusive": {
+    "rule": "CGST Rule 35 GST-first inclusive rounding in exact integer paise",
+    "formula": "gst_paise = round_half_up(gross_paise * rate_bps / (10000 + rate_bps)); taxable_paise = gross_paise - gst_paise",
+    "conservation_invariant": "taxable_paise + gst_paise == gross_paise",
+    "golden_vectors": [
+      {
+        "gross_paise": 10000,
+        "rate_bps": 2800,
+        "rate_percent": 28,
+        "taxable_paise": 7812,
+        "gst_paise": 2188
+      },
+      {
+        "gross_paise": 10010,
+        "rate_bps": 1200,
+        "rate_percent": 12,
+        "taxable_paise": 8937,
+        "gst_paise": 1073
+      }
+    ]
+  },
+  "validators": {
+    "gstin": {
+      "length": 15,
+      "position_13_charset": "[1-9A-Z]",
+      "regex": "^\\d{2}[A-Z]{5}\\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$",
+      "checksum": "Mod-36 weighted checksum at position 15 with valid Indian State/UT code at positions 1-2"
+    },
+    "pan": {
+      "length": 10,
+      "position_4_entity_charset": "[ABCFGHLJPT]",
+      "regex": "^[A-Z]{3}[ABCFGHLJPT][A-Z][0-9]{4}[A-Z]$",
+      "entity_codes": {
+        "A": "AOP",
+        "B": "BOI",
+        "C": "Company",
+        "F": "Firm/LLP",
+        "G": "Government Agency",
+        "H": "HUF",
+        "J": "Artificial Juridical Person",
+        "L": "Local Authority",
+        "P": "Individual",
+        "T": "Trust"
+      }
+    },
+    "upi": {
+      "vpa_regex": "^[a-zA-Z0-9._-]{1,64}@[a-zA-Z0-9]{2,64}$",
+      "handle_charset": "[a-zA-Z0-9]",
+      "amount_strict_decimal_regex": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,2})?$",
+      "invariants": [
+        "Username MUST NOT start with '.', end with '.', or contain consecutive dots '..'.",
+        "PSP handle MUST allow alphanumeric characters [a-zA-Z0-9] (2-64 chars).",
+        "UPI amount MUST be a strict finite decimal with at most 2 fractional digits (reject NaN, Inf, scientific notation, and signs)."
+      ]
+    }
+  },
+  "ist_cutoff_rule": {
+    "timezone": "Asia/Kolkata",
+    "utc_offset": "+05:30",
+    "offset_seconds": 19800,
+    "offset_ms": 19800000,
+    "observes_dst": false,
+    "financial_year_start_mmdd": "04-01",
+    "financial_year_end_mmdd": "03-31",
+    "ita_2025_effective_ist_date": "2026-04-01"
+  },
+  "implementations": {
+    "go-fintech-india": "tds.go",
+    "react-libs": "packages/india/src/validators.ts"
+  },
+  "implementation_files": {
+    "go-fintech-india": [
+      "tds.go",
+      "gst_tax.go",
+      "gstin.go",
+      "pan.go",
+      "upi.go",
+      "fy.go"
+    ],
+    "react-libs": [
+      "packages/india/src/validators.ts",
+      "packages/india/src/tax.ts",
+      "packages/india/src/upi.ts",
+      "packages/india/src/datetime-money.ts"
+    ]
+  },
+  "invariants": [
+    "All monetary GST and TDS computations MUST use integer paise arithmetic with overflow protection and zero float64 drift.",
+    "GST-inclusive reverse calculation MUST follow CGST Rule 35 GST-first round-half-up (10000@28% -> 7812/2188; 10010@12% -> 8937/1073).",
+    "GSTIN position 13 MUST match [1-9A-Z] (rejecting '0'), and PAN position 4 MUST match ITD entity codes [ABCFGHLJPT].",
+    "All Indian Financial Year and statutory effective-date cutoffs MUST evaluate in fixed IST (UTC+05:30, +19800s, no DST)."
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "hub_repo": "Abeta-dev/abeta-aidlc",
-  "hub_version": "v0.4.1",
+  "hub_version": "v0.4.2",
   "grounding_order": [
     "AGENTS.md",
     "Architecture Docs (docs/ARCHITECTURE.md or docs/architecture.md)",
@@ -39,11 +39,11 @@
     "total_skills": 51,
     "hub_skills": 11,
     "supported_ides": 8,
-    "wire_contracts": 2,
+    "wire_contracts": 5,
     "cross_repo_bridges": 6,
-    "rag_chunks": 164,
-    "graph_nodes": 61,
-    "graph_edges": 64
+    "rag_chunks": 167,
+    "graph_nodes": 64,
+    "graph_edges": 72
   },
   "repositories": [
     {
@@ -632,6 +632,24 @@
       "label": "abeta-kmp-usage"
     },
     {
+      "id": "contract:http-envelope-v1",
+      "kind": "wire_contract",
+      "label": "http-envelope-v1",
+      "version": "1.0.0"
+    },
+    {
+      "id": "contract:impersonation-wire-v1",
+      "kind": "wire_contract",
+      "label": "impersonation-wire-v1",
+      "version": "1.0.0"
+    },
+    {
+      "id": "contract:india-tax-kyc-v1",
+      "kind": "wire_contract",
+      "label": "india-tax-kyc-v1",
+      "version": "1.0.0"
+    },
+    {
       "id": "contract:push-wire-v1",
       "kind": "wire_contract",
       "label": "push-wire-v1",
@@ -965,6 +983,46 @@
       "source": "repo:kmp",
       "target": "skill:abeta-kmp-usage",
       "relation": "provides_skill"
+    },
+    {
+      "source": "repo:go-libs",
+      "target": "contract:http-envelope-v1",
+      "relation": "implements_contract"
+    },
+    {
+      "source": "repo:sdui-bff",
+      "target": "contract:http-envelope-v1",
+      "relation": "implements_contract"
+    },
+    {
+      "source": "repo:kmp",
+      "target": "contract:http-envelope-v1",
+      "relation": "implements_contract"
+    },
+    {
+      "source": "repo:react-libs",
+      "target": "contract:http-envelope-v1",
+      "relation": "implements_contract"
+    },
+    {
+      "source": "repo:go-libs",
+      "target": "contract:impersonation-wire-v1",
+      "relation": "implements_contract"
+    },
+    {
+      "source": "repo:react-libs",
+      "target": "contract:impersonation-wire-v1",
+      "relation": "implements_contract"
+    },
+    {
+      "source": "repo:go-fintech-india",
+      "target": "contract:india-tax-kyc-v1",
+      "relation": "implements_contract"
+    },
+    {
+      "source": "repo:react-libs",
+      "target": "contract:india-tax-kyc-v1",
+      "relation": "implements_contract"
     },
     {
       "source": "repo:go-app-kit",

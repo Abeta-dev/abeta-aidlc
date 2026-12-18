@@ -1,4 +1,4 @@
-# Abeta-dev AI-DLC Ecosystem Control Plane (Abeta-dev/abeta-aidlc@v0.4.1)
+# Abeta-dev AI-DLC Ecosystem Control Plane (Abeta-dev/abeta-aidlc@v0.4.2)
 
 > Single federated entrypoint for AI coding agents (Codex, Claude Code, Antigravity & Gemini CLI, Cursor, Windsurf, GitHub Copilot, JetBrains Junie, OpenCode) spanning all 8 active Abeta-dev repositories (Go 1.26, Indian FinTech, Push/Outbox/PDF, SDUI BFF, Layout Engine, React 19, Kotlin Multiplatform/Compose, and LGTM Observability).
 
@@ -22,13 +22,13 @@
 
 ## Federated Artifacts, Harness & Evals
 - Context Graph JSON (`4560` symbols): `graph/ecosystem-context-graph.json`
-- RAG Corpus JSONL (`164` chunks): `graph/rag-chunks.jsonl`
+- RAG Corpus JSONL (`167` chunks): `graph/rag-chunks.jsonl`
 - Knowledge Report: `graph/ecosystem-knowledge-report.md`
-- Canonical Wire Contracts: `contracts/push-wire-v1.json`, `contracts/sdui-wire-v1.json`
+- Canonical Wire Contracts: `contracts/http-envelope-v1.json`, `contracts/impersonation-wire-v1.json`, `contracts/india-tax-kyc-v1.json`, `contracts/push-wire-v1.json`, `contracts/sdui-wire-v1.json`
 - Cross-Repo Wire-Parity Harness: `python3 ./harness/wire_parity_check.py`
 - AI-DLC Evaluation Suite: `python3 ./evals/run_evals.py`
 - Federated Stdio MCP Server: `python3 ./mcp/server.py`
-- Master Orchestrator & AI-DLC Skills (6): `skills/abeta-ecosystem/SKILL.md`, `skills/abeta-aidlc-grounding/SKILL.md`, `skills/abeta-aidlc-wire-parity/SKILL.md`, `skills/abeta-aidlc-evals-harness/SKILL.md`, `skills/abeta-aidlc-release-protocol/SKILL.md`, `skills/abeta-aidlc-push-fullstack/SKILL.md`
+- Master Orchestrator & AI-DLC Skills (11): `skills/abeta-ecosystem/SKILL.md`, `skills/abeta-aidlc-grounding/SKILL.md`, `skills/abeta-aidlc-wire-parity/SKILL.md`, `skills/abeta-aidlc-evals-harness/SKILL.md`, `skills/abeta-aidlc-release-protocol/SKILL.md`, `skills/abeta-aidlc-push-fullstack/SKILL.md`, `skills/abeta-ruthless-pr-review/SKILL.md`, `skills/abeta-review-addon-go/SKILL.md`, `skills/abeta-review-addon-kotlin-kmp/SKILL.md`, `skills/abeta-review-addon-react-ts/SKILL.md`, `skills/abeta-review-addon-observability/SKILL.md`
 - Multi-IDE & Multi-Agent Configs (8): Codex (`.codex/config.toml`), Claude Code (`.mcp.json`, `.claude/`), Gemini/Antigravity (`.gemini/settings.json`, `.agent/`), Cursor (`.cursor/`), Windsurf (`.windsurfrules`), VS Code/Copilot (`.vscode/mcp.json`, `.github/agents/`), JetBrains Junie (`.junie/guidelines.md`), OpenCode (`opencode.json`)
 - Setup Guide & Installer: `docs/IDE_AND_AI_SETUP.md` · `./scripts/install_skills.sh`
 
@@ -41,6 +41,246 @@
 - `sdui-bff` -> `cloud-native-observability` (`otlp-lgtm-v1` / `telemetry_contract`): Go services export OTLP traces/metrics/logs to cloud-native-observability LGTM stack with RE2 edge PII redaction.
 
 ## Canonical Wire Contracts Summary
+### `http-envelope-v1` (v1.0.0)
+```json
+{
+  "contract_id": "http-envelope-v1",
+  "version": "1.0.0",
+  "headers": {
+    "request_id": "X-Request-ID",
+    "tenant_id": "X-Tenant-ID",
+    "app_version": "X-App-Version",
+    "client_app_version": "X-Client-App-Version",
+    "page_version": "X-Page-Version",
+    "rate_limit_prefix": "RateLimit-",
+    "rate_limit_headers": [
+      "RateLimit-Limit",
+      "RateLimit-Remaining",
+      "RateLimit-Reset"
+    ],
+    "retry_after": "Retry-After"
+  },
+  "error_envelope": {
+    "content_type": "application/json; charset=utf-8",
+    "nosniff_header": "X-Content-Type-Options: nosniff",
+    "fields": [
+      "error",
+      "code"
+    ],
+    "opaque_500_policy": {
+      "http_status": 500,
+      "default_code": "INTERNAL_ERROR",
+      "default_message": "internal server error",
+      "forbid_raw_error_leak": true,
+      "rule": "Unclassified HTTP 500 errors MUST return an opaque client-safe message and generic code; raw err.Error(), SQL/driver internals, file paths, and stack traces MUST never be exposed to HTTP clients."
+    }
+  },
+  "implementations": {
+    "go-libs": "etag/etag.go",
+    "sdui-bff": "internal/handler/router.go",
+    "kmp": "kmp/network/src/commonMain/kotlin/dev/abeta/kmp/network/client/HttpClientFactory.kt",
+    "react-libs": "packages/push/src/transport.ts"
+  },
+  "implementation_files": {
+    "go-libs": [
+      "requestid/requestid.go",
+      "ginmw/tenant.go",
+      "etag/etag.go",
+      "ginmw/ratelimit.go",
+      "httputil/response.go",
+      "apperror/apperror.go"
+    ],
+    "sdui-bff": [
+      "internal/handler/router.go",
+      "internal/handler/push_handler.go"
+    ],
+    "kmp": [
+      "kmp/network/src/commonMain/kotlin/dev/abeta/kmp/network/client/HttpClientFactory.kt",
+      "bff/pkg/sdui/server/cors.go",
+      "bff/pkg/sdui/server/etag.go"
+    ],
+    "react-libs": [
+      "packages/push/src/transport.ts"
+    ]
+  },
+  "security_invariants": [
+    "X-Request-ID MUST be validated against [A-Za-z0-9._:/-] (1-128 bytes) or regenerated as a fresh UUID to prevent log/header injection.",
+    "X-Client-App-Version mismatch against server X-App-Version MUST bust ETag 304 caching and serve 200 OK with updated X-App-Version and X-Page-Version.",
+    "HTTP 429 responses MUST emit RateLimit-Remaining (and standard RateLimit-* headers) plus Retry-After.",
+    "All JSON error envelopes MUST set X-Content-Type-Options: nosniff and enforce opaque 500 error responses without leaking raw internal error strings."
+  ]
+}
+```
+### `impersonation-wire-v1` (v1.0.0)
+```json
+{
+  "contract_id": "impersonation-wire-v1",
+  "version": "1.0.0",
+  "standard": "RFC 8693 (OAuth 2.0 Token Exchange act actor claim)",
+  "modes": [
+    "read_only",
+    "full"
+  ],
+  "default_mode": "read_only",
+  "session_fields": [
+    "session_id",
+    "actor_id",
+    "actor_email",
+    "subject_id",
+    "tenant_id",
+    "mode",
+    "reason",
+    "expires_at"
+  ],
+  "expires_at_formats": {
+    "rfc3339": "RFC 3339 / ISO-8601 timestamp string (e.g. Go time.Time JSON output: 2026-12-18T12:00:00Z)",
+    "epoch_seconds": "Finite positive Unix epoch seconds (< 1_000_000_000_000; standard JWT exp claim)",
+    "epoch_milliseconds": "Finite positive Unix epoch milliseconds (>= 1_000_000_000_000; JS Date.now() / epoch ms)",
+    "precedence_rule": "When both act.expires_at and outer JWT exp exist, effective expiry MUST be min(act.expires_at, jwt.exp)."
+  },
+  "headers": {
+    "active": "X-Impersonation-Active",
+    "mode": "X-Impersonation-Mode"
+  },
+  "error_codes": [
+    "IMPERSONATION_EXPIRED",
+    "IMPERSONATION_BLOCKED"
+  ],
+  "implementations": {
+    "go-libs": "impersonation/impersonation.go",
+    "react-libs": "packages/auth/src/core/impersonation.ts"
+  },
+  "implementation_files": {
+    "go-libs": [
+      "impersonation/impersonation.go",
+      "ginmw/impersonation.go",
+      "httpmw/impersonation.go"
+    ],
+    "react-libs": [
+      "packages/auth/src/core/impersonation.ts",
+      "packages/auth/src/components/impersonation-banner.tsx"
+    ]
+  },
+  "security_invariants": [
+    "Impersonation mode MUST fail-closed to 'read_only' unless explicitly 'full' and enabled by Policy.AllowFullMode.",
+    "Clients MUST parse expires_at across RFC 3339 strings, Unix epoch seconds, and Unix epoch milliseconds, and preserve session_id and tenant_id.",
+    "Every impersonated HTTP response MUST stamp X-Impersonation-Active and X-Impersonation-Mode headers.",
+    "Expired sessions MUST fail-closed with error code IMPERSONATION_EXPIRED; blocked methods/paths MUST fail-closed with IMPERSONATION_BLOCKED.",
+    "Path policy checks MUST reject multi-level percent encoding (%25), path traversal (..), backslashes, null bytes, and control characters."
+  ]
+}
+```
+### `india-tax-kyc-v1` (v1.0.0)
+```json
+{
+  "contract_id": "india-tax-kyc-v1",
+  "version": "1.0.0",
+  "tds_sections": [
+    "194C_IND",
+    "194C_OTH",
+    "194J_TECH",
+    "194J_PROF",
+    "194H",
+    "194I_PLANT",
+    "194I_LAND",
+    "194Q",
+    "194O",
+    "194R"
+  ],
+  "cgst_rule_35_inclusive": {
+    "rule": "CGST Rule 35 GST-first inclusive rounding in exact integer paise",
+    "formula": "gst_paise = round_half_up(gross_paise * rate_bps / (10000 + rate_bps)); taxable_paise = gross_paise - gst_paise",
+    "conservation_invariant": "taxable_paise + gst_paise == gross_paise",
+    "golden_vectors": [
+      {
+        "gross_paise": 10000,
+        "rate_bps": 2800,
+        "rate_percent": 28,
+        "taxable_paise": 7812,
+        "gst_paise": 2188
+      },
+      {
+        "gross_paise": 10010,
+        "rate_bps": 1200,
+        "rate_percent": 12,
+        "taxable_paise": 8937,
+        "gst_paise": 1073
+      }
+    ]
+  },
+  "validators": {
+    "gstin": {
+      "length": 15,
+      "position_13_charset": "[1-9A-Z]",
+      "regex": "^\\d{2}[A-Z]{5}\\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$",
+      "checksum": "Mod-36 weighted checksum at position 15 with valid Indian State/UT code at positions 1-2"
+    },
+    "pan": {
+      "length": 10,
+      "position_4_entity_charset": "[ABCFGHLJPT]",
+      "regex": "^[A-Z]{3}[ABCFGHLJPT][A-Z][0-9]{4}[A-Z]$",
+      "entity_codes": {
+        "A": "AOP",
+        "B": "BOI",
+        "C": "Company",
+        "F": "Firm/LLP",
+        "G": "Government Agency",
+        "H": "HUF",
+        "J": "Artificial Juridical Person",
+        "L": "Local Authority",
+        "P": "Individual",
+        "T": "Trust"
+      }
+    },
+    "upi": {
+      "vpa_regex": "^[a-zA-Z0-9._-]{1,64}@[a-zA-Z0-9]{2,64}$",
+      "handle_charset": "[a-zA-Z0-9]",
+      "amount_strict_decimal_regex": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,2})?$",
+      "invariants": [
+        "Username MUST NOT start with '.', end with '.', or contain consecutive dots '..'.",
+        "PSP handle MUST allow alphanumeric characters [a-zA-Z0-9] (2-64 chars).",
+        "UPI amount MUST be a strict finite decimal with at most 2 fractional digits (reject NaN, Inf, scientific notation, and signs)."
+      ]
+    }
+  },
+  "ist_cutoff_rule": {
+    "timezone": "Asia/Kolkata",
+    "utc_offset": "+05:30",
+    "offset_seconds": 19800,
+    "offset_ms": 19800000,
+    "observes_dst": false,
+    "financial_year_start_mmdd": "04-01",
+    "financial_year_end_mmdd": "03-31",
+    "ita_2025_effective_ist_date": "2026-04-01"
+  },
+  "implementations": {
+    "go-fintech-india": "tds.go",
+    "react-libs": "packages/india/src/validators.ts"
+  },
+  "implementation_files": {
+    "go-fintech-india": [
+      "tds.go",
+      "gst_tax.go",
+      "gstin.go",
+      "pan.go",
+      "upi.go",
+      "fy.go"
+    ],
+    "react-libs": [
+      "packages/india/src/validators.ts",
+      "packages/india/src/tax.ts",
+      "packages/india/src/upi.ts",
+      "packages/india/src/datetime-money.ts"
+    ]
+  },
+  "invariants": [
+    "All monetary GST and TDS computations MUST use integer paise arithmetic with overflow protection and zero float64 drift.",
+    "GST-inclusive reverse calculation MUST follow CGST Rule 35 GST-first round-half-up (10000@28% -> 7812/2188; 10010@12% -> 8937/1073).",
+    "GSTIN position 13 MUST match [1-9A-Z] (rejecting '0'), and PAN position 4 MUST match ITD entity codes [ABCFGHLJPT].",
+    "All Indian Financial Year and statutory effective-date cutoffs MUST evaluate in fixed IST (UTC+05:30, +19800s, no DST)."
+  ]
+}
+```
 ### `push-wire-v1` (v1.0.0)
 ```json
 {

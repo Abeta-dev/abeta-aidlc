@@ -1,0 +1,56 @@
+{
+  "contract_id": "impersonation-wire-v1",
+  "version": "1.0.0",
+  "standard": "RFC 8693 (OAuth 2.0 Token Exchange act actor claim)",
+  "modes": [
+    "read_only",
+    "full"
+  ],
+  "default_mode": "read_only",
+  "session_fields": [
+    "session_id",
+    "actor_id",
+    "actor_email",
+    "subject_id",
+    "tenant_id",
+    "mode",
+    "reason",
+    "expires_at"
+  ],
+  "expires_at_formats": {
+    "rfc3339": "RFC 3339 / ISO-8601 timestamp string (e.g. Go time.Time JSON output: 2026-12-18T12:00:00Z)",
+    "epoch_seconds": "Finite positive Unix epoch seconds (< 1_000_000_000_000; standard JWT exp claim)",
+    "epoch_milliseconds": "Finite positive Unix epoch milliseconds (>= 1_000_000_000_000; JS Date.now() / epoch ms)",
+    "precedence_rule": "When both act.expires_at and outer JWT exp exist, effective expiry MUST be min(act.expires_at, jwt.exp)."
+  },
+  "headers": {
+    "active": "X-Impersonation-Active",
+    "mode": "X-Impersonation-Mode"
+  },
+  "error_codes": [
+    "IMPERSONATION_EXPIRED",
+    "IMPERSONATION_BLOCKED"
+  ],
+  "implementations": {
+    "go-libs": "impersonation/impersonation.go",
+    "react-libs": "packages/auth/src/core/impersonation.ts"
+  },
+  "implementation_files": {
+    "go-libs": [
+      "impersonation/impersonation.go",
+      "ginmw/impersonation.go",
+      "httpmw/impersonation.go"
+    ],
+    "react-libs": [
+      "packages/auth/src/core/impersonation.ts",
+      "packages/auth/src/components/impersonation-banner.tsx"
+    ]
+  },
+  "security_invariants": [
+    "Impersonation mode MUST fail-closed to 'read_only' unless explicitly 'full' and enabled by Policy.AllowFullMode.",
+    "Clients MUST parse expires_at across RFC 3339 strings, Unix epoch seconds, and Unix epoch milliseconds, and preserve session_id and tenant_id.",
+    "Every impersonated HTTP response MUST stamp X-Impersonation-Active and X-Impersonation-Mode headers.",
+    "Expired sessions MUST fail-closed with error code IMPERSONATION_EXPIRED; blocked methods/paths MUST fail-closed with IMPERSONATION_BLOCKED.",
+    "Path policy checks MUST reject multi-level percent encoding (%25), path traversal (..), backslashes, null bytes, and control characters."
+  ]
+}
