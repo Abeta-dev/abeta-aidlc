@@ -1,4 +1,4 @@
-# System Architecture — `Abeta-dev/abeta-aidlc` (`v0.4.2`)
+# System Architecture — `Abeta-dev/abeta-aidlc` (`v0.4.3`)
 
 > **Step 2 of the Mandatory 6-Step Grounding Order** (`AGENTS.md` → **`docs/ARCHITECTURE.md`** → `docs/FLOWS.md` → `skills/abeta-ecosystem/SKILL.md` → `graph/ecosystem-context-graph.json` → targeted source verification).
 
@@ -11,17 +11,17 @@
 ```mermaid
 flowchart TB
     subgraph UPSTREAM["8 Single-Source-of-Truth Abeta-dev Repositories"]
-        GL["go-libs (v0.12.0)"]
-        GF["go-fintech-india (v0.10.0)"]
-        GA["go-app-kit (v0.13.0)"]
+        GL["go-libs (v0.15.0)"]
+        GF["go-fintech-india (v0.11.0)"]
+        GA["go-app-kit (v0.15.1)"]
         CNO["cloud-native-observability (v0.7.0)"]
         BFF["sdui-bff (v0.7.0)"]
         LE["layout-engine (v0.5.2)"]
-        RL["react-libs (v0.27.0)"]
+        RL["react-libs (v0.30.0)"]
         KMP["kmp (v0.12.0) + kmp-spm"]
     end
 
-    subgraph HUB["Abeta-dev/abeta-aidlc Control Plane (v0.4.2)"]
+    subgraph HUB["Abeta-dev/abeta-aidlc Control Plane (v0.4.3)"]
         REG["registry/repos.json\n+ contracts/*.json"]
         SYNC["scripts/sync_ecosystem_graph.py\n(local or remote HTTPS)"]
         GRAPH["graph/\necosystem-context-graph.json\nrag-chunks.jsonl\necosystem-knowledge-report.md"]

@@ -1,5 +1,5 @@
 {
-  "hub_version": "v0.4.2",
+  "hub_version": "v0.4.3",
   "status": "PASS",
   "suites": {
     "routing": {
@@ -71,9 +71,9 @@
             "go-libs"
           ],
           "retrieved_top4": [
-            "go-libs",
-            "react-libs",
             "go-app-kit",
+            "react-libs",
+            "go-libs",
             "go-fintech-india"
           ]
         },
@@ -129,7 +129,7 @@
             "layout-engine",
             "sdui-bff",
             "kmp",
-            "react-libs"
+            "go-fintech-india"
           ]
         },
         {
@@ -167,8 +167,8 @@
           "retrieved_top4": [
             "react-libs",
             "go-app-kit",
-            "sdui-bff",
-            "cloud-native-observability"
+            "go-libs",
+            "sdui-bff"
           ]
         }
       ]
@@ -177,7 +177,7 @@
       "total": 20,
       "passed": 20,
       "recall_at_5": 1.0,
-      "mrr": 0.95,
+      "mrr": 0.975,
       "threshold_recall_at_5": 0.95,
       "threshold_mrr": 0.85,
       "details": [
@@ -257,12 +257,12 @@
           "id": "rag-007",
           "query": "ValidateGSTIN",
           "passed": true,
-          "rank": 2,
+          "rank": 1,
           "symbol_verified": true,
           "expected_repo": "go-fintech-india",
           "top_repos": [
-            "react-libs",
             "go-fintech-india",
+            "react-libs",
             "react-libs"
           ]
         },
@@ -299,6 +299,7 @@
           "top_repos": [
             "go-libs",
             "sdui-bff",
+            "go-libs",
             "go-app-kit",
             "go-app-kit"
           ]
@@ -422,7 +423,7 @@
             "cloud-native-observability",
             "abeta-aidlc",
             "abeta-aidlc",
-            "go-libs"
+            "react-libs"
           ]
         }
       ]

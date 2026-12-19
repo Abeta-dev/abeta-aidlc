@@ -4,6 +4,20 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.3] - 2026-12-18
+
+### Changed
+- **Post-Release Federated Context Graph & Ecosystem Registry Sync (`5,445` symbols, `197` RAG chunks, `55` total skills)**:
+  - Updated `registry/repos.json`, `graph/ecosystem-context-graph.json`, `graph/rag-chunks.jsonl`, `graph/ecosystem-knowledge-report.md`, `llms.txt`, `docs/llms.txt`, and `llms-full.txt` against live published `main` branches and public registries (`proxy.golang.org` & `registry.npmjs.org`):
+    - `Abeta-dev/go-libs`: `v0.12.0` → **`v0.15.0`** (`64` packages, `1,549` indexed symbols).
+    - `Abeta-dev/go-fintech-india`: `v0.10.0` → **`v0.11.0`** (`385` exported symbols across `26` domain files, CGST Rule 35 & Section 170 rounding).
+    - `Abeta-dev/go-app-kit`: `v0.13.0` → **`v0.15.1`** (`12` core engines + `2` `pgstore` adapters incl. `avscan` & `linkpreview`, `13` domain skills, `685` indexed symbols).
+    - `Abeta-dev/react-libs`: `v0.27.0` → **`v0.30.0`** (`9` npm packages incl. `@abeta.dev/core`, `9` domain skills, `1,151` indexed symbols).
+  - Synchronized `v0.4.3` and updated ecosystem versions/metrics across `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `SECURITY.md`, `docs/*`, `docs/site/index.html`, `skills/abeta-ecosystem/SKILL.md`, `skills/abeta-aidlc-push-fullstack/SKILL.md`, all 8 IDE/agent config headers, `scripts/install_skills.sh`, `scripts/sync_ecosystem_graph.py`, `harness/check_ecosystem_drift.py`, `harness/wire_parity_check.py`, and `evals/reports/*`.
+
+### Fixed
+- **Wave-2 UPI Handle Parity Check (`harness/wire_parity_check.py`)**: Updated `check_india_tax_kyc_parity` to recognize split `UPI_PSP_HANDLE_REGEX = /^[a-zA-Z0-9]` in `react-libs` (`packages/india/src/upi.ts`) alongside `@[a-zA-Z0-9]`, achieving 100% Wave-2 wire parity with zero advisories (`--strict-wave2` clean).
+
 ## [0.4.2] - 2026-12-18
 
 ### Added

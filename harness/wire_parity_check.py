@@ -75,7 +75,7 @@ def fetch_repo_file(
         if mode == "local":
             raise FileNotFoundError(f"Missing local file: {candidate}")
     raw_url = f"https://raw.githubusercontent.com/{repo_entry['repo']}/main/{rel_path}"
-    req = urllib.request.Request(raw_url, headers={"User-Agent": "abeta-aidlc-harness/0.4.2"})
+    req = urllib.request.Request(raw_url, headers={"User-Agent": "abeta-aidlc-harness/0.4.3"})
     with urllib.request.urlopen(req, timeout=20) as resp:
         return resp.read().decode("utf-8", errors="ignore")
 
@@ -255,10 +255,13 @@ def check_india_tax_kyc_parity(
 
     try:
         upi_ts = fetch_repo_file(repos_by_id["react-libs"], "packages/india/src/upi.ts", mode, overrides)
-        if "@[a-zA-Z0-9]" not in upi_ts:
+        has_alnum_handle = "@[a-zA-Z0-9]" in upi_ts or bool(
+            re.search(r"UPI_PSP_HANDLE_REGEX\s*=\s*/\^\[a-zA-Z0-9\]", upi_ts)
+        )
+        if not has_alnum_handle:
             advisories.append(
                 "[india-tax-kyc-v1] pending Wave-2 upstream: react-libs (packages/india/src/upi.ts) "
-                "does not yet allow alphanumeric UPI handles @[a-zA-Z0-9]"
+                "does not yet allow alphanumeric UPI handles [a-zA-Z0-9]"
             )
     except Exception as exc:
         failures.append(f"[india-tax-kyc-v1] Unable to load react-libs:packages/india/src/upi.ts: {exc}")
@@ -341,7 +344,7 @@ def check_http_envelope_parity(
     # 1. go-libs canonical headers
     go_checks = [
         ("requestid/requestid.go", [headers["request_id"]], False),
-        ("ginmw/tenant.go", [headers["tenant_id"]], True),
+        ("httpmw/tenant.go", [headers["tenant_id"]], True),
         ("etag/etag.go", [headers["app_version"], headers["page_version"], headers["client_app_version"]], False),
         ("ginmw/ratelimit.go", ["RateLimit-Remaining", headers["retry_after"]], False),
     ]
