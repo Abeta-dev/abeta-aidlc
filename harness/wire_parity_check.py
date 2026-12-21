@@ -15,8 +15,9 @@ Supports --override-repo <repo_id>=<local_dir> (repeatable) so reusable CI workf
 running on an unmerged PR inside any upstream repo validate that PR's working tree
 directly against frozen contracts and live main branches of sibling repos.
 
-Supports --strict-wave2 to promote upcoming Wave-2 cross-repo parity checks from
-advisory notices into hard failures once target upstream releases land on main.
+Supports --strict-parity (legacy alias: --strict-wave2) to promote extended
+cross-repo parity checks from advisory notices into hard failures once target
+upstream releases land on main.
 """
 
 from __future__ import annotations
@@ -319,7 +320,7 @@ def check_india_tax_kyc_parity(
             failures.append("[india-tax-kyc-v1] react-libs (validators.ts) missing GSTIN pos-13 [1-9A-Z]")
         if "[ABCFGHLJPT]" not in val_ts:
             advisories.append(
-                "[india-tax-kyc-v1] pending Wave-2 upstream: react-libs (packages/india/src/validators.ts) "
+                "[india-tax-kyc-v1] pending extended parity upstream: react-libs (packages/india/src/validators.ts) "
                 "does not yet restrict PAN 4th char to ITD [ABCFGHLJPT]"
             )
     except Exception as exc:
@@ -334,12 +335,12 @@ def check_india_tax_kyc_parity(
     except Exception as exc:
         failures.append(f"[india-tax-kyc-v1] Unable to load react-libs:packages/india/src/datetime-money.ts: {exc}")
 
-    # 6. Wave-2 upcoming upstream checks (advisory until merged on upstream main, hard under --strict-wave2)
+    # 6. Extended cross-repo parity checks (advisory until merged on upstream main, hard under --strict-parity)
     try:
         gst_go = fetch_repo_file(repos_by_id["go-fintech-india"], "gst_tax.go", mode, overrides)
         if "CalculateTaxableFromInclusive" not in gst_go:
             advisories.append(
-                "[india-tax-kyc-v1] pending Wave-2 upstream: go-fintech-india (gst_tax.go) "
+                "[india-tax-kyc-v1] pending extended parity upstream: go-fintech-india (gst_tax.go) "
                 "does not yet export CalculateTaxableFromInclusive (CGST Rule 35)"
             )
     except Exception as exc:
@@ -352,7 +353,7 @@ def check_india_tax_kyc_parity(
         )
         if not has_alnum_handle:
             advisories.append(
-                "[india-tax-kyc-v1] pending Wave-2 upstream: react-libs (packages/india/src/upi.ts) "
+                "[india-tax-kyc-v1] pending extended parity upstream: react-libs (packages/india/src/upi.ts) "
                 "does not yet allow alphanumeric UPI handles [a-zA-Z0-9]"
             )
     except Exception as exc:
@@ -403,18 +404,18 @@ def check_impersonation_wire_parity(
             if sym not in ts_imp:
                 failures.append(f"[impersonation-wire-v1] react-libs (impersonation.ts) missing symbol '{sym}'")
 
-        # Wave-2 upcoming parity: RFC 3339 string parsing inside toEpochMs + session_id/tenant_id forwarding
+        # Extended cross-repo parity checks: RFC 3339 string parsing inside toEpochMs + session_id/tenant_id forwarding
         to_epoch_m = re.search(r"function\s+toEpochMs\b[\s\S]{0,600}", ts_imp)
         to_epoch_body = to_epoch_m.group(0) if to_epoch_m else ts_imp
         if "Date.parse" not in to_epoch_body and "new Date(" not in to_epoch_body:
             advisories.append(
-                "[impersonation-wire-v1] pending Wave-2 upstream: react-libs (impersonation.ts) "
+                "[impersonation-wire-v1] pending extended parity upstream: react-libs (impersonation.ts) "
                 "toEpochMs does not yet parse RFC 3339 string expires_at values"
             )
         for field in ("session_id", "tenant_id"):
             if field not in ts_imp:
                 advisories.append(
-                    f"[impersonation-wire-v1] pending Wave-2 upstream: react-libs (impersonation.ts) "
+                    f"[impersonation-wire-v1] pending extended parity upstream: react-libs (impersonation.ts) "
                     f"does not yet propagate '{field}'"
                 )
     except Exception as exc:
@@ -453,12 +454,12 @@ def check_http_envelope_parity(
         except Exception as exc:
             failures.append(f"[http-envelope-v1] Unable to load go-libs:{rel_path}: {exc}")
 
-    # Wave-2 opaque 500 check on go-libs/httputil/response.go
+    # Extended cross-repo parity checks: opaque HTTP 500 error policy on go-libs/httputil/response.go
     try:
         resp_go = fetch_repo_file(repos_by_id["go-libs"], "httputil/response.go", mode, overrides)
         if re.search(r"StatusInternalServerError,\s*ErrResponse\{\s*Error:\s*err\.Error\(\)", resp_go):
             advisories.append(
-                "[http-envelope-v1] pending Wave-2 upstream: go-libs (httputil/response.go) "
+                "[http-envelope-v1] pending extended parity upstream: go-libs (httputil/response.go) "
                 "ErrorFromDomain still exposes raw err.Error() on unclassified HTTP 500 responses"
             )
     except Exception as exc:
@@ -522,9 +523,11 @@ def main() -> int:
         help="Read files for REPO_ID from local DIR (e.g. a PR checkout) instead of GitHub main.",
     )
     parser.add_argument(
+        "--strict-parity",
         "--strict-wave2",
+        dest="strict_parity",
         action="store_true",
-        help="Treat upcoming Wave-2 cross-repo parity advisories as hard failures.",
+        help="Treat extended cross-repo parity advisories as hard failures (--strict-wave2 kept as backwards-compatible alias).",
     )
     args = parser.parse_args()
 
@@ -547,7 +550,7 @@ def main() -> int:
         failures.extend(f_list)
         advisories.extend(a_list)
 
-    if args.strict_wave2 and advisories:
+    if args.strict_parity and advisories:
         failures.extend(advisories)
         advisories = []
 
@@ -558,7 +561,7 @@ def main() -> int:
         return 1
 
     if advisories:
-        print(f"ADVISORY ({len(advisories)} upcoming Wave-2 parity target(s); enforce with --strict-wave2):")
+        print(f"ADVISORY ({len(advisories)} extended cross-repo parity target(s); enforce with --strict-parity):")
         for a in advisories:
             print(f"  ~ {a}")
 

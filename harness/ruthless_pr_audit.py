@@ -13,6 +13,7 @@ leniency), and inside GitHub Actions on public repositories.
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import re
@@ -25,8 +26,9 @@ from typing import Iterable
 SEVERITY_RANK = {"BLOCKING": 4, "HIGH": 3, "MEDIUM": 2, "LOW": 1}
 
 CODE_EXTENSIONS = {".go", ".ts", ".tsx", ".kt", ".kts", ".yml", ".yaml"}
+NAMING_SYMBOL_EXTENSIONS = {".go", ".ts", ".tsx", ".kt", ".kts", ".py"}
 TEST_MARKERS = ("_test.go", ".test.ts", ".test.tsx", ".spec.ts", ".spec.tsx", ".stories.tsx")
-IGNORED_PATH_PARTS = (
+BUILD_IGNORED_PARTS = (
     ".git",
     "node_modules",
     "dist",
@@ -35,6 +37,8 @@ IGNORED_PATH_PARTS = (
     "coverage",
     "graphify-out",
     "vendor",
+)
+TEST_IGNORED_PARTS = (
     "__tests__",
     "commonTest",
     "jvmTest",
@@ -42,6 +46,7 @@ IGNORED_PATH_PARTS = (
     "iosTest",
     "wasmJsTest",
 )
+IGNORED_PATH_PARTS = BUILD_IGNORED_PARTS + TEST_IGNORED_PARTS
 
 LOCAL_PATH_RX = re.compile(
     r"(/Users/[A-Za-z0-9._-]+/|/home/[A-Za-z0-9._-]+/|C:[\\/]Users[\\/]|~/Documents|~/Downloads)"
@@ -50,8 +55,15 @@ SECRET_RX = re.compile(
     r"(BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|npm_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})"
 )
 GO_FUNC_RX = re.compile(r"^func\s+(?:\([^)]+\)\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*(?:\[[^\]]+\])?\(")
-KT_FUNC_RX = re.compile(r"^\s*(?:(?:public|private|internal|override|suspend|inline)\s+)*fun\s+(?:<[^>]+>\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*\(")
-TS_FUNC_RX = re.compile(r"^\s*(?:export\s+)?(?:async\s+)?function\s+([A-Za-z_][A-Za-z0-9_]*)\s*(?:<[^>]+>)?\(")
+KT_FUNC_RX = re.compile(
+    r"^\s*(?:(?:public|private|internal|protected|override|suspend|inline|operator|infix|open|final|expect|actual)\s+)*"
+    r"fun\s+(?:<[^>]+>\s+)?(?:[A-Za-z0-9_<>?.,]+\.)?([A-Za-z_][A-Za-z0-9_]*)\s*\("
+)
+KT_BACKTICK_FUNC_RX = re.compile(
+    r"^\s*(?:(?:public|private|internal|protected|override|suspend|inline|operator|infix|open|final|expect|actual)\s+)*"
+    r"fun\s+(?:<[^>]+>\s+)?`([^`]+)`\s*\("
+)
+TS_FUNC_RX = re.compile(r"^\s*(?:export\s+(?:default\s+)?)?(?:async\s+)?function\s+([A-Za-z_][A-Za-z0-9_]*)\s*(?:<[^>]+>)?\(")
 UUID_OMITEMPTY_RX = re.compile(r"\buuid\.UUID\b.*`[^`]*json:\"[^\"]*omitempty[^\"]*\"`")
 GO_SORT_SLICE_RX = re.compile(r"\bsort\.Slice\s*\(")
 GO_REPLACER_RX = re.compile(r"\bstrings\.NewReplacer\s*\(")
@@ -75,6 +87,87 @@ KT_CATCH_ALL_RX = re.compile(r"\bcatch\s*\(\s*\w+\s*:\s*(?:Exception|Throwable)\
 PROM_DIV_NO_CLAMP_RX = re.compile(r"pgxpool_acquired_conns\s*/\s*pgxpool_max_conns\b")
 SERVERLESS_ALERT_RX = re.compile(r"alert:\s*ServerlessDBPool\w+")
 
+# Naming hygiene: forbid tracking/ticket/audit/phase/wave/release-patch prefixes in folders, filenames, and symbols.
+FOLDER_TRACKING_PREFIX_RX = re.compile(
+    r"(?i)(?:^|[-_])(?:"
+    r"(?:phase|wave)[-_]?\d+"
+    r"|ab[-_]?hr[-_]?\d+"
+    r"|(?:gl|rl|ak|up)[-_]?\d{2,}"
+    r"|(?:jira|eng|lin|pin)[-_]?\d+"
+    r"|v0\d{2,}"
+    r"|v\d+\.\d+(?:\.\d+)?"
+    r")(?:$|[-_])"
+)
+FILE_TRACKING_PREFIX_RX = re.compile(
+    r"(?i)(?:^|[-_.])(?:"
+    r"(?:phase|wave)[-_]?\d+"
+    r"|ab[-_]?hr[-_]?\d+"
+    r"|(?:gl|rl|ak|up)[-_]?\d{2,}"
+    r"|(?:jira|eng|lin|pin)[-_]?\d+"
+    r"|v0\d{2,}"
+    r"|v\d+\.\d+(?:\.\d+)?"
+    r")(?:$|[-_.])"
+)
+SYMBOL_TRACKING_PREFIX_RX = re.compile(
+    r"(?:"
+    r"(?:^|(?<=[_\-.])|(?<=[a-z])|(?<=[A-Z]))(?:Phase|Wave|PHASE|WAVE)[-_]?\d+(?:$|(?=[_\-.A-Z])|(?=[a-z]))"
+    r"|(?:^|(?<=[_\-.]))(?:phase|wave)[-_]?\d+(?:$|(?=[_\-.A-Z]))"
+    r"|(?:^|(?<=[_\-.])|(?<=[a-z0-9]))(?:AB|Ab)[-_]?(?:HR|Hr)[-_]?\d+(?:$|(?=[_\-.A-Z]))"
+    r"|(?:^|(?<=[_\-.])|(?<=[a-z]))(?:GL|RL|AK|UP|Gl|Rl|Ak|Up)[-_]?\d{2,}(?:$|(?=[_\-.A-Z]))"
+    r"|(?:^|(?<=[_\-.])|(?<=[a-z]))(?:JIRA|ENG|LIN|PIN|Jira|Eng|Lin|Pin)[-_]?\d+(?:$|(?=[_\-.A-Z]))"
+    r"|(?:^|(?<=[_\-.]))(?:ab[-_]?hr[-_]?\d+|(?:gl|rl|ak|up)[-_]?\d{2,}|(?:jira|eng|lin|pin)[-_]?\d+)(?:$|(?=[_\-.A-Z]))"
+    r"|(?:^|(?<=[_\-.])|(?<=[a-zA-Z]))[Vv]0\d{2,}(?:$|(?=[_\-.A-Z]))"
+    r")"
+)
+TEST_TITLE_TRACKING_PREFIX_RX = re.compile(
+    r"(?i)(?:^|[\s_\-./(\[:])(?:"
+    r"(?:phase|wave)[\s_-]?\d+"
+    r"|ab[-_]?hr[-_]?\d+"
+    r"|(?:gl|rl|ak|up)[-_]?\d{2,}"
+    r"|(?:jira|eng|lin|pin)[-_]\d+"
+    r"|(?:jira|eng|lin|pin)\d{2,}"
+    r"|v0\d{2,}"
+    r"|v0\.\d+(?:\.\d+)?"
+    r")(?:$|[\s_\-./)\]:,])"
+)
+GO_TYPE_RX = re.compile(r"^\s*type\s+([A-Za-z_][A-Za-z0-9_]*)\b")
+GO_SUBTEST_RX = re.compile(r"""^\s*t\.Run\s*\(\s*"([^"]+)"\s*,""")
+KT_TYPE_RX = re.compile(
+    r"^\s*(?:(?:public|private|internal|protected|open|final|abstract|sealed|data|value|enum|inner|annotation|expect|actual|companion)\s+)*"
+    r"(?:class|interface|object|typealias)\s+([A-Za-z_][A-Za-z0-9_]*)\b"
+)
+TS_TYPE_RX = re.compile(
+    r"^\s*(?:export\s+)?(?:declare\s+)?(?:abstract\s+)?(?:class|interface|type|enum)\s+([A-Za-z_][A-Za-z0-9_]*)\b"
+)
+TS_EXPORT_CONST_RX = re.compile(r"^\s*export\s+const\s+([A-Za-z_][A-Za-z0-9_]*)\b")
+TS_TEST_CALL_PREFIX_RX = re.compile(
+    r"""^\s*(?:describe|it|test)(?:\.(?:only|skip|concurrent|each))?\s*\(\s*(['"`])"""
+)
+
+
+def _extract_ts_test_title(line: str) -> str | None:
+    """Linear-time extractor for JS/TS describe/it/test quoted or template-literal titles."""
+    m = TS_TEST_CALL_PREFIX_RX.match(line)
+    if not m:
+        return None
+    quote = m.group(1)
+    idx = m.end()
+    chars: list[str] = []
+    escaped = False
+    while idx < len(line):
+        ch = line[idx]
+        if escaped:
+            chars.append(ch)
+            escaped = False
+        elif ch == "\\":
+            escaped = True
+        elif ch == quote:
+            return "".join(chars)
+        else:
+            chars.append(ch)
+        idx += 1
+    return None
+
 
 @dataclass(frozen=True)
 class Finding:
@@ -85,6 +178,11 @@ class Finding:
     line: int
     message: str
     remediation: str
+
+
+def is_build_ignored_path(rel_path: str) -> bool:
+    parts = Path(rel_path).parts
+    return any(p in BUILD_IGNORED_PARTS for p in parts)
 
 
 def is_ignored_path(rel_path: str) -> bool:
@@ -131,6 +229,8 @@ def find_block_functions(lines: list[str], func_rx: re.Pattern[str]) -> list[tup
         seen_brace = False
         j = i
         while j < n:
+            if not seen_brace and j > i and func_rx.match(lines[j]):
+                break
             for ch in lines[j]:
                 if ch == "{":
                     depth += 1
@@ -141,7 +241,7 @@ def find_block_functions(lines: list[str], func_rx: re.Pattern[str]) -> list[tup
                 results.append((name, start, j + 1))
                 break
             j += 1
-        i = j + 1 if seen_brace else i + 1
+        i = j + 1 if seen_brace else (j if j < n and func_rx.match(lines[j]) else i + 1)
     return results
 
 
@@ -510,6 +610,132 @@ def audit_dry_clones(file_lines: dict[str, list[str]], window_size: int = 10) ->
     return findings
 
 
+def audit_path_naming(rel: str) -> list[Finding]:
+    """Enforces self-explanatory domain naming for folder segments and filenames."""
+    findings: list[Finding] = []
+    parts = Path(rel).parts
+    for seg in parts[:-1]:
+        if seg.startswith("."):
+            continue
+        m = FOLDER_TRACKING_PREFIX_RX.search(seg) or SYMBOL_TRACKING_PREFIX_RX.search(seg)
+        if m:
+            findings.append(
+                Finding(
+                    severity="HIGH",
+                    category="NAMING",
+                    rule="naming-no-tracking-prefix-folder",
+                    path=rel,
+                    line=1,
+                    message=(
+                        f"Folder segment `{seg}` contains non-descriptive tracking/phase/wave/patch token "
+                        f"`{m.group(0).strip('_-')}`."
+                    ),
+                    remediation=(
+                        "Rename the directory to a self-explanatory domain package name "
+                        "(major API folders like `v1/`, `v2/` remain allowed)."
+                    ),
+                )
+            )
+
+    fname = parts[-1]
+    if fname.lower() != "changelog.md":
+        base = re.sub(r"\.(?:test|spec|stories)\.[A-Za-z0-9]+$", "", fname)
+        base = re.sub(r"\.[A-Za-z0-9]+$", "", base)
+        m = FILE_TRACKING_PREFIX_RX.search(base) or SYMBOL_TRACKING_PREFIX_RX.search(base)
+        if m:
+            findings.append(
+                Finding(
+                    severity="HIGH",
+                    category="NAMING",
+                    rule="naming-no-tracking-prefix-file",
+                    path=rel,
+                    line=1,
+                    message=(
+                        f"Filename `{fname}` contains non-descriptive tracking/phase/wave/patch token "
+                        f"`{m.group(0).strip('_-.')}`."
+                    ),
+                    remediation=(
+                        "Rename the file after the domain capability it owns "
+                        "(e.g., `core-utils.test.ts` instead of release/phase/ticket prefixes)."
+                    ),
+                )
+            )
+    return findings
+
+
+def _iter_declared_symbols(rel: str, lines: list[str]) -> list[tuple[int, str, bool]]:
+    """Returns (line_1based, name_or_title, is_test_title) for code/test declarations."""
+    ext = Path(rel).suffix.lower()
+    declared: list[tuple[int, str, bool]] = []
+    if ext == ".py":
+        try:
+            tree = ast.parse("\n".join(lines))
+        except SyntaxError:
+            return declared
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                declared.append((node.lineno, node.name, False))
+        declared.sort(key=lambda item: (item[0], item[1]))
+        return declared
+
+    for idx, line in enumerate(lines, start=1):
+        stripped = line.lstrip()
+        if stripped.startswith("//"):
+            continue
+        code = re.sub(r"//.*$", "", line)
+        if ext == ".go":
+            m = GO_FUNC_RX.match(code) or GO_TYPE_RX.match(code)
+            if m:
+                declared.append((idx, m.group(1), False))
+            sm = GO_SUBTEST_RX.match(line)
+            if sm:
+                declared.append((idx, sm.group(1), True))
+        elif ext in {".kt", ".kts"}:
+            bm = KT_BACKTICK_FUNC_RX.match(line)
+            if bm:
+                declared.append((idx, bm.group(1), True))
+            else:
+                m = KT_FUNC_RX.match(code) or KT_TYPE_RX.match(code)
+                if m:
+                    declared.append((idx, m.group(1), False))
+        elif ext in {".ts", ".tsx"}:
+            m = TS_FUNC_RX.match(code) or TS_TYPE_RX.match(code) or TS_EXPORT_CONST_RX.match(code)
+            if m:
+                declared.append((idx, m.group(1), False))
+            title = _extract_ts_test_title(line)
+            if title is not None:
+                declared.append((idx, title, True))
+    return declared
+
+
+def audit_symbol_naming(rel: str, lines: list[str]) -> list[Finding]:
+    """Enforces self-explanatory naming across method, function, class, type, and test declarations."""
+    findings: list[Finding] = []
+    for line_no, name, is_test_title in _iter_declared_symbols(rel, lines):
+        rx = TEST_TITLE_TRACKING_PREFIX_RX if is_test_title else SYMBOL_TRACKING_PREFIX_RX
+        m = rx.search(name)
+        if m:
+            kind = "Test title" if is_test_title else "Declaration"
+            findings.append(
+                Finding(
+                    severity="HIGH",
+                    category="NAMING",
+                    rule="naming-no-tracking-prefix-symbol",
+                    path=rel,
+                    line=line_no,
+                    message=(
+                        f"{kind} `{name}` contains non-descriptive tracking/issue/phase/wave/patch token "
+                        f"`{m.group(0).strip()}`."
+                    ),
+                    remediation=(
+                        "Rename using a clear domain/behavior name without ticket, audit, phase, wave, "
+                        "or release-patch identifiers."
+                    ),
+                )
+            )
+    return findings
+
+
 def audit_hygiene(rel: str, lines: list[str]) -> list[Finding]:
     findings: list[Finding] = []
     for idx, line in enumerate(lines, start=1):
@@ -563,12 +789,27 @@ def audit_paths(root: Path, paths: Iterable[Path], clone_window: int = 10) -> li
             rel = p.resolve().relative_to(root.resolve()).as_posix()
         except ValueError:
             rel = p.as_posix()
-        if Path(rel).suffix.lower() not in CODE_EXTENSIONS or is_ignored_path(rel):
+        if is_build_ignored_path(rel):
             continue
-        try:
-            lines = p.read_text(encoding="utf-8").splitlines()
-        except (OSError, UnicodeDecodeError):
+
+        findings.extend(audit_path_naming(rel))
+        ext = Path(rel).suffix.lower()
+        lines: list[str] | None = None
+        if ext in NAMING_SYMBOL_EXTENSIONS:
+            try:
+                lines = p.read_text(encoding="utf-8").splitlines()
+            except (OSError, UnicodeDecodeError):
+                lines = None
+            if lines is not None:
+                findings.extend(audit_symbol_naming(rel, lines))
+
+        if ext not in CODE_EXTENSIONS or is_ignored_path(rel):
             continue
+        if lines is None:
+            try:
+                lines = p.read_text(encoding="utf-8").splitlines()
+            except (OSError, UnicodeDecodeError):
+                continue
         file_lines[rel] = lines
         stack = detect_stack(rel)
         findings.extend(audit_hygiene(rel, lines))
@@ -623,16 +864,21 @@ def main() -> int:
 
     root = Path(args.root).resolve()
     paths = discover_files(root, args.base_ref, args.paths)
-    code_paths = [
-        p for p in paths if p.suffix.lower() in CODE_EXTENSIONS and not is_ignored_path(p.relative_to(root).as_posix())
-    ]
-    findings = audit_paths(root, code_paths, clone_window=args.clone_window)
+    audit_targets = []
+    for p in paths:
+        try:
+            rel = p.resolve().relative_to(root).as_posix()
+        except ValueError:
+            rel = p.as_posix()
+        if not is_build_ignored_path(rel):
+            audit_targets.append(p)
+    findings = audit_paths(root, audit_targets, clone_window=args.clone_window)
 
     if args.format == "json":
         print(
             json.dumps(
                 {
-                    "scanned_files": len(code_paths),
+                    "scanned_files": len(audit_targets),
                     "finding_count": len(findings),
                     "findings": [asdict(f) for f in findings],
                 },
@@ -640,7 +886,7 @@ def main() -> int:
             )
         )
     else:
-        print(render_markdown(findings, len(code_paths)))
+        print(render_markdown(findings, len(audit_targets)))
 
     if args.fail_on != "none":
         threshold = SEVERITY_RANK[args.fail_on.upper()]

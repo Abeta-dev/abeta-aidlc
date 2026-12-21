@@ -202,6 +202,17 @@ class TestAbetaAidlcMCP(unittest.TestCase):
             self.assertEqual(bad.returncode, 1)
             self.assertIn("Golden vector SHA-256 drift in golden_tds_fy2026-27.json", bad.stderr)
 
+    def test_wire_parity_strict_parity_and_legacy_alias_flags(self) -> None:
+        script = str(ROOT / "harness" / "wire_parity_check.py")
+        for flag in ("--strict-parity", "--strict-wave2"):
+            res = subprocess.run(
+                [sys.executable, script, "--help"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            self.assertIn(flag, res.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -45,7 +45,8 @@ Audit EVERY changed line and its full call/data/failure flow across all 7 dimens
    - Reject `O(N^2)` scans, linear `Object.entries` key lookups, STW pauses (`runtime.ReadMemStats` in HTTP handlers), unbounded in-memory caches/goroutines, and un-`remember`ed Compose allocations.
 6. **Security, Accessibility & Edge Cases**
    - Fail-closed authorization/defaults, multi-level URL/path traversal (`%25`/`%2e`/`%2f`/`%5c`/`%00`), prototype pollution guards, constant-time comparisons, RFC 3339 date/int64 overflow/rounding boundaries, WCAG 2.2 AA (`role="status"`, `aria-live="polite"`, `>= 44px`/`48dp` targets), SSR hydration determinism, and zero local paths or secrets.
-7. **Truth Gates, Docs, CodeGraph & Coverage Parity**
+7. **Truth Gates, Naming Standard, Docs, CodeGraph & Coverage Parity**
+   - **Folder, File & Symbol Naming Standard**: Enforce purely self-explanatory domain names across all folders, filenames, methods, functions, classes, interfaces, types, and tests (`naming-no-tracking-prefix-folder`, `naming-no-tracking-prefix-file`, `naming-no-tracking-prefix-symbol` — `HIGH` severity). Reject ticket/issue/audit/phase/wave/release-patch prefixes (`GL-01`, `RL-01`, `AK02`, `AB-HR-04`, `UP-11`, `JIRA-123`, `ENG-123`, `LIN-123`, `PIN-123`, `phase19`, `wave6`, `v029`, `V030`, `V040`, `V060`) and non-Abeta company names while allowing legitimate major API/hash versions (`v1/`, `v2/`, `push-wire-v1.json`, `HashVersionV2`) and technical acronyms (`SHA256`, `P256DH`, `ES256`, `HS256`, `RS256`, `H2C`, `B2B`, `S3`, `HTTP2`).
    - `100.0%` statement coverage on Go repos, zero linter warnings (`golangci-lint`, `eslint --max-warnings 0`, `detekt`), `promtool` firing + non-firing boundary tests, synchronized `CHANGELOG.md`, `docs/CODEGRAPH.md`, `llms.txt` ↔ `docs/llms.txt`, and `skills/*/SKILL.md`.
 
 ## 3. Severity Taxonomy & Closed-Loop Auto-Remediation
@@ -61,4 +62,5 @@ Classify every finding strictly:
 2. Fix ALL findings cleanly on the PR's `headRefName` branch (never force-push; merge updated base branches into stacked PRs).
 3. Run the repo's full linter, test, coverage, leaf-import, docs/CodeGraph, and static audit harness locally.
 4. Re-audit the updated diff until **0 `[BLOCKING]` and 0 `[HIGH]`** findings remain.
-5. Push, confirm 100% green GitHub Actions CI, and post a review ending with `Reviewed commit: <headRefOid>` (always `event: "COMMENT"` on own PRs).
+5. Push, resolve every fixed review thread via GraphQL, confirm 100% green GitHub Actions CI, and post a confirmation review (`event: "COMMENT"` on own PRs) stating `MERGE-READY` / `0 P0 · 0 P1` and ending with `Reviewed commit: <headRefOid>`.
+6. **Anti-Rubber-Stamp PR Review Integrity Gate**: Before declaring ANY PR merge-ready, run `python3 ../abeta-aidlc/harness/check_pr_review_gate.py --repo Abeta-dev/<repo> --pr <number>` (or wire `.github/workflows/reusable-pr-review-gate.yml`). The gate hard-fails (`exit 1`) on unresolved non-outdated threads, active non-bot `CHANGES_REQUESTED`, or unconfirmed blocking markers (`NEEDS FIXES`, `VERDICT: BLOCK`, `**[P0`, `**[P1`, `[BLOCKING]`) on `headRefOid` — and automated bot approvals NEVER waive these blockers.
