@@ -346,7 +346,7 @@ def check_http_envelope_parity(
         ("requestid/requestid.go", [headers["request_id"]], False),
         ("httpmw/tenant.go", [headers["tenant_id"]], True),
         ("etag/etag.go", [headers["app_version"], headers["page_version"], headers["client_app_version"]], False),
-        ("ginmw/ratelimit.go", ["RateLimit-Remaining", headers["retry_after"]], False),
+        ("ratelimit/limiter.go", ["RateLimit-Remaining", headers["retry_after"]], False),
     ]
     for rel_path, expected_headers, ci in go_checks:
         try:
