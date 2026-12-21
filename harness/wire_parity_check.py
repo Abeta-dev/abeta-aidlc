@@ -22,6 +22,7 @@ advisory notices into hard failures once target upstream releases land on main.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -52,12 +53,12 @@ def parse_overrides(raw_overrides: list[str], valid_repo_ids: set[str]) -> dict[
     return overrides
 
 
-def fetch_repo_file(
+def fetch_repo_bytes(
     repo_entry: dict[str, Any],
     rel_path: str,
     mode: str,
     overrides: dict[str, Path] | None = None,
-) -> str:
+) -> bytes:
     rid = repo_entry["id"]
     if overrides and rid in overrides:
         base = overrides[rid]
@@ -66,18 +67,27 @@ def fetch_repo_file(
             raise ValueError(f"Refusing path outside override directory for {rid}: {rel_path}")
         if not candidate.is_file():
             raise FileNotFoundError(f"Missing overridden file for {rid}: {rel_path}")
-        return candidate.read_text(encoding="utf-8", errors="ignore")
+        return candidate.read_bytes()
 
     if mode in ("local", "auto"):
         candidate = (ROOT / repo_entry["local_rel_path"]).resolve() / rel_path
         if candidate.is_file():
-            return candidate.read_text(encoding="utf-8", errors="ignore")
+            return candidate.read_bytes()
         if mode == "local":
             raise FileNotFoundError(f"Missing local file: {candidate}")
     raw_url = f"https://raw.githubusercontent.com/{repo_entry['repo']}/main/{rel_path}"
-    req = urllib.request.Request(raw_url, headers={"User-Agent": "abeta-aidlc-harness/0.4.3"})
+    req = urllib.request.Request(raw_url, headers={"User-Agent": "abeta-aidlc-harness/0.4.4"})
     with urllib.request.urlopen(req, timeout=20) as resp:
-        return resp.read().decode("utf-8", errors="ignore")
+        return resp.read()
+
+
+def fetch_repo_file(
+    repo_entry: dict[str, Any],
+    rel_path: str,
+    mode: str,
+    overrides: dict[str, Path] | None = None,
+) -> str:
+    return fetch_repo_bytes(repo_entry, rel_path, mode, overrides).decode("utf-8", errors="ignore")
 
 
 def _has_quoted_token(text: str, token: str, case_insensitive: bool = False) -> bool:
@@ -163,6 +173,88 @@ def check_sdui_wire_parity(
         failures.append(
             f"[sdui-wire-v1] kmp/llms.txt missing KMP module count {contract['kmp_publishable_modules_count']}"
         )
+    return failures
+
+
+def _check_india_payment_codes(
+    contract: dict[str, Any],
+    repos_by_id: dict[str, dict[str, Any]],
+    mode: str,
+    overrides: dict[str, Path] | None = None,
+) -> list[str]:
+    failures: list[str] = []
+    routes: dict[str, str] = contract.get("tds_payment_code_routes", {})
+    if not routes:
+        return ["[india-tax-kyc-v1] Contract missing tds_payment_code_routes"]
+
+    targets = [
+        ("go-fintech-india", "tds.go"),
+        ("react-libs", "packages/india/src/tds-registry.ts"),
+    ]
+    for repo_id, rel_path in targets:
+        try:
+            text = fetch_repo_file(repos_by_id[repo_id], rel_path, mode, overrides)
+        except Exception as exc:
+            failures.append(f"[india-tax-kyc-v1] Unable to load {repo_id}:{rel_path}: {exc}")
+            continue
+        for route_name, code in routes.items():
+            if not _has_quoted_token(text, code):
+                failures.append(
+                    f"[india-tax-kyc-v1] {repo_id} ({rel_path}) missing payment code '{code}' for '{route_name}'"
+                )
+        for amb in contract.get("ambiguous_tds_payment_sections", []):
+            if not _has_quoted_token(text, amb):
+                failures.append(
+                    f"[india-tax-kyc-v1] {repo_id} ({rel_path}) missing fail-closed ambiguous section '{amb}'"
+                )
+    return failures
+
+
+def _check_india_golden_vectors(
+    contract: dict[str, Any],
+    repos_by_id: dict[str, dict[str, Any]],
+    mode: str,
+    overrides: dict[str, Path] | None = None,
+) -> list[str]:
+    failures: list[str] = []
+    fixtures: list[dict[str, Any]] = contract.get("golden_vector_fixtures", [])
+    if len(fixtures) < 3:
+        return ["[india-tax-kyc-v1] Contract must declare at least 3 shared golden_vector_fixtures"]
+
+    for fx in fixtures:
+        name = fx["name"]
+        expected_count = int(fx["vectors"])
+        try:
+            go_bytes = fetch_repo_bytes(repos_by_id["go-fintech-india"], fx["go_path"], mode, overrides)
+        except Exception as exc:
+            failures.append(f"[india-tax-kyc-v1] Unable to load go-fintech-india:{fx['go_path']}: {exc}")
+            continue
+        try:
+            ts_bytes = fetch_repo_bytes(repos_by_id["react-libs"], fx["ts_path"], mode, overrides)
+        except Exception as exc:
+            failures.append(f"[india-tax-kyc-v1] Unable to load react-libs:{fx['ts_path']}: {exc}")
+            continue
+
+        go_sha = hashlib.sha256(go_bytes).hexdigest()
+        ts_sha = hashlib.sha256(ts_bytes).hexdigest()
+        if go_sha != ts_sha:
+            failures.append(
+                f"[india-tax-kyc-v1] Golden vector SHA-256 drift in {name}: "
+                f"go-fintech-india={go_sha[:16]} != react-libs={ts_sha[:16]}"
+            )
+            continue
+
+        try:
+            doc = json.loads(go_bytes.decode("utf-8"))
+        except Exception as exc:
+            failures.append(f"[india-tax-kyc-v1] Invalid JSON in golden fixture {name}: {exc}")
+            continue
+        actual_count = len(doc.get("vectors", [])) if isinstance(doc, dict) else 0
+        if actual_count != expected_count:
+            failures.append(
+                f"[india-tax-kyc-v1] Golden fixture {name} vector count mismatch: "
+                f"expected {expected_count}, got {actual_count}"
+            )
     return failures
 
 
@@ -265,6 +357,10 @@ def check_india_tax_kyc_parity(
             )
     except Exception as exc:
         failures.append(f"[india-tax-kyc-v1] Unable to load react-libs:packages/india/src/upi.ts: {exc}")
+
+    # 7. Verify ITA 2025 Section 393(1) payment-code routes and SHA-256 byte-identity of shared golden vectors
+    failures.extend(_check_india_payment_codes(contract, repos_by_id, mode, overrides))
+    failures.extend(_check_india_golden_vectors(contract, repos_by_id, mode, overrides))
 
     return failures, advisories
 

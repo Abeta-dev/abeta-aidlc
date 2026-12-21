@@ -1,4 +1,4 @@
-# Abeta-dev AI-DLC Control Plane (`abeta-aidlc` · `v0.4.3`)
+# Abeta-dev AI-DLC Control Plane (`abeta-aidlc` · `v0.4.4`)
 
 **Federated Context Graph, Knowledge Graph, Cross-Repo Wire-Parity Harness (5 frozen contracts), Reusable Guardrails, Deterministic AI-DLC Evals, 11 Portable Cross-Repo Skills, Multi-IDE Support (8 AI IDEs/CLIs), and Zero-Dependency MCP Server** unifying all **8 active `Abeta-dev` open-source repositories**.
 
@@ -25,13 +25,13 @@ When an engineering ecosystem spans **Go 1.26 backend libraries**, **Indian FinT
 
 | Repository | Canonical Release | Stack / Registry | Scope |
 | :--- | :---: | :--- | :--- |
-| [`Abeta-dev/go-libs`](https://github.com/Abeta-dev/go-libs) | **`v0.15.0`** | Go 1.26 (`proxy.golang.org`) | 64 zero-business-logic foundational Go packages (`100.0%` coverage) |
-| [`Abeta-dev/go-fintech-india`](https://github.com/Abeta-dev/go-fintech-india) | **`v0.11.0`** | Go 1.26 (`proxy.golang.org`) | 26 Indian statutory & FinTech domain files (`385` symbols, CGST Rule 35 & Sec 170, `100.0%` coverage) |
-| [`Abeta-dev/go-app-kit`](https://github.com/Abeta-dev/go-app-kit) | **`v0.15.1`** | Go 1.26 (`proxy.golang.org`) | 12 core enterprise Go workflow engines + 2 `pgstore` adapters incl. W3C Web Push, FCM v1, Direct APNs `.p8`, `dataport`, `avscan` & `linkpreview` (`100.0%` coverage) |
+| [`Abeta-dev/go-libs`](https://github.com/Abeta-dev/go-libs) | **`v0.17.0`** | Go 1.26 (`proxy.golang.org`) | 64 zero-business-logic foundational Go packages + `telemetry/otlp` submodule (`100.0%` coverage) |
+| [`Abeta-dev/go-fintech-india`](https://github.com/Abeta-dev/go-fintech-india) | **`v0.12.0`** | Go 1.26 (`proxy.golang.org`) | 26 Indian statutory & FinTech domain files (`397` symbols, `110` golden vectors, `0 allocs/op` `TDSPaymentCode`, `100.0%` coverage) |
+| [`Abeta-dev/go-app-kit`](https://github.com/Abeta-dev/go-app-kit) | **`v0.18.0`** | Go 1.26 (`proxy.golang.org`) | 16 root enterprise Go packages + `mongo` & `storage/s3` submodules (`HashVersionV2` UUIDv7 audit, Web Push/FCM/APNs, `dataport`, `avscan`, `linkpreview`, `100.0%` coverage) |
 | [`Abeta-dev/cloud-native-observability`](https://github.com/Abeta-dev/cloud-native-observability) | **`v0.7.0`** | OTel + LGTM + Terraform | OTel PII redaction, Single-Node VPS LGTM, 9 Grafana dashboards, SRE burn-rate & serverless DB pool SLO alerts |
 | [`Abeta-dev/sdui-bff`](https://github.com/Abeta-dev/sdui-bff) | **`v0.7.0`** | Go 1.26 (`proxy.golang.org`) | Clean Architecture SDUI Domain BFF (7 verticals) + Postgres `pgx`/`fieldcrypto`/`consent`/`outbox` Push & SSE Inbox |
 | [`Abeta-dev/layout-engine`](https://github.com/Abeta-dev/layout-engine) | **`v0.5.2`** | Go 1.26 (`proxy.golang.org`) | Dynamic SDUI CMS, targeting rules, slotting & schedule hydration |
-| [`Abeta-dev/react-libs`](https://github.com/Abeta-dev/react-libs) | **`v0.30.0`** | React 19 + TS (`npm`, 9 pkgs) | `@abeta.dev/{core,ui,india,talent,auth,analytics,push,mcp,react-libs}` with Sigstore provenance |
+| [`Abeta-dev/react-libs`](https://github.com/Abeta-dev/react-libs) | **`v0.33.1`** | React 19 + TS (`npm`, 9 pkgs) | `@abeta.dev/{core,ui,india,talent,auth,analytics,push,mcp,react-libs}` (`110` India golden vectors, optional Radix/qrcode peers, DataSheet adapter, Sigstore provenance) |
 | [`Abeta-dev/kmp`](https://github.com/Abeta-dev/kmp) | **`v0.12.0`** | KMP + Compose (`Maven Central`, 14 arts + `kmp-spm@0.12.0`) | 12 publishable KMP modules (incl. `:push`), 37 WCAG AA Compose atoms, 21-story Wasm Storybook, Apple XCFrameworks |
 
 ---

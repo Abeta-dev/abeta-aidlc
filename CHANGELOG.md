@@ -4,6 +4,22 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.4] - 2026-12-21
+
+### Added
+- **Automated Cross-Repo Golden-Vector SHA-256 & ITA 2025 Payment-Code Wire-Parity Enforcement (`contracts/india-tax-kyc-v1.json` v1.1.0 & `harness/wire_parity_check.py`)**:
+  - Extended `contracts/india-tax-kyc-v1.json` with all 15 ITA 2025 Section 393(1) ITNS 281N payment-code routes (`194A(BANK_SENIOR)`→`393(1)-1020`, `194A(BANK)`→`393(1)-1021`, `194A(OTHER)`→`393(1)-1022`, `194J(BA)`→`393(1)-1028`, `194R(INKIND)`→`393(1)-1034`, fail-closed ambiguous `194A`/`194I`/`194J`), `packages/india/src/{tds-registry.ts,statutory-vectors.ts}`, and the 3 shared golden-vector fixtures (`golden_gst_fy2025-26.json`, `golden_tds_fy2025-26.json`, `golden_tds_fy2026-27.json` — `110` vectors total).
+  - Added `_check_india_payment_codes` and `_check_india_golden_vectors` in `harness/wire_parity_check.py` (with `fetch_repo_bytes`) enforcing exact byte-for-byte SHA-256 identity and vector counts between `go-fintech-india/testdata` and `react-libs/packages/india/src/__tests__/fixtures`, plus unit test `test_wire_parity_detects_golden_vector_sha256_drift` in `tests/test_mcp_and_harness.py`.
+
+### Changed
+- **Post-Release Federated Context Graph & Ecosystem Registry Sync (`5,640` symbols, `200` RAG chunks, `55` total skills)**:
+  - Updated `registry/repos.json`, `graph/ecosystem-context-graph.json`, `graph/rag-chunks.jsonl`, `graph/ecosystem-knowledge-report.md`, `llms.txt`, `docs/llms.txt`, and `llms-full.txt` against live published `main` branches and public registries (`proxy.golang.org` & `registry.npmjs.org`):
+    - `Abeta-dev/go-libs`: `v0.15.0` → **`v0.17.0`** (`64` root packages + `telemetry/otlp` submodule, `1,574` indexed symbols).
+    - `Abeta-dev/go-fintech-india`: `v0.11.0` → **`v0.12.0`** (`397` exported symbols across `26` domain files, `110` shared golden vectors, `0 allocs/op` `TDSPaymentCode`).
+    - `Abeta-dev/go-app-kit`: `v0.15.1` → **`v0.18.0`** (`16` root packages + `mongo` & `storage/s3` submodules, `HashVersionV2` UUIDv7 audit, `795` indexed symbols).
+    - `Abeta-dev/react-libs`: `v0.30.0` → **`v0.33.1`** (`9` npm packages incl. optional Radix/qrcode peers, `@layer components` order, DataSheet adapter/`loadMore`, `110` India golden vectors, WebView helpers & PDF canvas controls, `1,207` indexed symbols).
+  - Synchronized `v0.4.4` and updated ecosystem versions/metrics across `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `SECURITY.md`, `docs/*`, `docs/site/index.html`, `skills/abeta-ecosystem/SKILL.md`, `skills/abeta-aidlc-push-fullstack/SKILL.md`, `skills/abeta-aidlc-wire-parity/SKILL.md`, all 8 IDE/agent config headers, `scripts/install_skills.sh`, `scripts/sync_ecosystem_graph.py`, `harness/check_ecosystem_drift.py`, `harness/wire_parity_check.py`, and `evals/reports/*`.
+
 ## [0.4.3] - 2026-12-18
 
 ### Changed

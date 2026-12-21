@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "ecosystem": "Abeta-dev",
   "hub_repo": "Abeta-dev/abeta-aidlc",
-  "hub_version": "v0.4.3",
+  "hub_version": "v0.4.4",
   "hub_skills": [
     "abeta-ecosystem",
     "abeta-aidlc-grounding",
@@ -41,12 +41,13 @@
       "layer": "foundation-go",
       "stack": "go",
       "toolchain": "Go 1.26.0",
-      "version": "v0.15.0",
+      "version": "v0.17.0",
       "local_rel_path": "../go-backend-libraries/go-libs",
       "module": "github.com/abeta-dev/go-libs",
-      "summary": "64 zero-business-logic foundational Go packages (100.0% statement coverage): resilience, concurrency, Gin & stdlib httpmw middleware, featureflag, RFC 8693 impersonation guard, SLI quantiles, SSE Hub, fieldcrypto, urlguard, fileguard, oauthstate, revocation, tokenmgr, batcher, runtimesettings, idgen, buildinfo, hmacauth, deltasync, configlayer, markdownutil, geoutil, csvimport, spacedrep, piimask, sqlite, pgx db, RBAC, JWKS, OTel.",
+      "summary": "64 zero-business-logic foundational Go packages + telemetry/otlp submodule (100.0% statement coverage): resilience, concurrency, Gin & stdlib httpmw middleware, featureflag, RFC 8693 impersonation guard, SLI quantiles, SSE Hub, fieldcrypto, urlguard, fileguard, oauthstate, revocation, tokenmgr, batcher, runtimesettings, idgen, buildinfo, hmacauth, deltasync, configlayer, markdownutil, geoutil, csvimport, spacedrep, piimask, sqlite, pgx db, RBAC, JWKS, OTel.",
       "metrics": {
         "packages": 64,
+        "submodules": 1,
         "coverage_percent": 100.0,
         "skills": 5
       },
@@ -56,7 +57,8 @@
         "pages_url": "https://abeta-dev.github.io/go-libs/"
       },
       "registries": [
-        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-libs/@v/v0.15.0.info" }
+        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-libs/@v/v0.17.0.info" },
+        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-libs/telemetry/otlp/@v/v0.17.0.info" }
       ],
       "skills": [
         "go-libs",
@@ -74,13 +76,14 @@
       "layer": "domain-go",
       "stack": "go",
       "toolchain": "Go 1.26.0",
-      "version": "v0.11.0",
+      "version": "v0.12.0",
       "local_rel_path": "../go-backend-libraries/go-fintech-india",
       "module": "github.com/abeta-dev/go-fintech-india",
-      "summary": "Zero-dependency Indian statutory & FinTech primitives (26 domain files, 385 exported symbols, 100.0% coverage): int64 paise Money, GST tax-split, CGST Rule 35 inclusive extraction & Section 170 rounding, TDS 194C-194R & Form 24Q, IT Act 1961/2025 taxref concordance, Section 80G/133 cash cap, cash runway projector, EPF/ESIC/Gratuity, Tally Prime XML, KYC validators (GSTIN/PAN/Aadhaar/IFSC/UPI), Indian PII scanner, and payment gateway webhooks.",
+      "summary": "Zero-dependency Indian statutory & FinTech primitives (26 domain files, 397 exported symbols, 110 shared golden vectors, 100.0% coverage): int64 paise Money, GST tax-split, CGST Rule 35 inclusive extraction & Section 170 rounding, TDS 194C-194R & Form 24Q, 0-alloc ITA 2025 Section 393(1) TDSPaymentCode & DeducteeKindFromPAN, IT Act 1961/2025 taxref concordance, Section 80G/133 cash cap, cash runway projector, EPF/ESIC/Gratuity, Tally Prime XML, KYC validators (GSTIN/PAN/Aadhaar/IFSC/UPI), Indian PII scanner, and payment gateway webhooks.",
       "metrics": {
         "domain_files": 26,
-        "exported_symbols": 385,
+        "exported_symbols": 397,
+        "golden_vectors": 110,
         "coverage_percent": 100.0,
         "skills": 4
       },
@@ -90,7 +93,7 @@
         "pages_url": "https://abeta-dev.github.io/go-fintech-india/"
       },
       "registries": [
-        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-fintech-india/@v/v0.11.0.info" }
+        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-fintech-india/@v/v0.12.0.info" }
       ],
       "skills": [
         "go-fintech-india",
@@ -107,12 +110,13 @@
       "layer": "application-go",
       "stack": "go",
       "toolchain": "Go 1.26.0",
-      "version": "v0.15.1",
+      "version": "v0.18.0",
       "local_rel_path": "../go-backend-libraries/go-app-kit",
       "module": "github.com/abeta-dev/go-app-kit",
-      "summary": "12 core enterprise Go application workflow engines + 2 PostgreSQL pgstore adapters (100.0% coverage): transactional outbox (DeferUntil/DedupeKey), Chromium/pure-Go GST PDF invoices, multi-channel notifications (pure-stdlib Web Push RFC 8291/8292 VAPID, FCM HTTP v1, direct APNs HTTP/2 .p8, PushDispatcher, Resend/Brevo/SMTP/WhatsApp/DLT SMS/Slack/HMAC & Standard Webhooks-Svix/QuietHours/24h Cascade), partitioned audit + VerifyChain, streaming CSV export, atomic/presigned/Copier storage, flock/Postgres scheduler, expirywatch, DPDP consent ledger, dataport CSV FSM, ClamAV avscan & SSRF-hardened linkpreview.",
+      "summary": "16 root Go packages (12 core enterprise workflow engines + audit/pgstore, outbox/pgstore, storage/storagetest) + mongo & storage/s3 submodules (100.0% coverage): transactional outbox (DeferUntil/DedupeKey), Chromium/pure-Go GST PDF invoices, multi-channel notifications (pure-stdlib Web Push RFC 8291/8292 VAPID, FCM HTTP v1, direct APNs HTTP/2 .p8, PushDispatcher, Resend/Brevo/SMTP/WhatsApp/DLT SMS/Slack/HMAC & Standard Webhooks-Svix/QuietHours/24h Cascade), HashVersionV2 UUIDv7 partitioned audit + VerifyChain, streaming CSV export, atomic/presigned/S3/Copier storage, flock/Postgres scheduler, expirywatch, DPDP consent ledger, dataport CSV FSM, ClamAV avscan & SSRF-hardened linkpreview.",
       "metrics": {
-        "packages": 12,
+        "packages": 16,
+        "submodules": 2,
         "coverage_percent": 100.0,
         "skills": 13
       },
@@ -122,7 +126,9 @@
         "pages_url": "https://abeta-dev.github.io/go-app-kit/"
       },
       "registries": [
-        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/@v/v0.15.1.info" }
+        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/@v/v0.18.0.info" },
+        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/mongo/@v/v0.18.0.info" },
+        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/storage/s3/@v/v0.18.0.info" }
       ],
       "skills": [
         "go-app-kit",
@@ -226,10 +232,10 @@
       "layer": "web-frontend",
       "stack": "typescript-react",
       "toolchain": "React 19 + TypeScript 5 + Tailwind v4",
-      "version": "v0.30.0",
+      "version": "v0.33.1",
       "local_rel_path": "../react-libs",
       "module": "@abeta.dev/react-libs",
-      "summary": "Production-grade React 19 component library & enterprise design system (9 npm packages): @abeta.dev/core (zero-Radix RSC utils & SSR-safe hooks), @abeta.dev/ui (Tailwind v4, Radix, DataSheet), @abeta.dev/india (GSTIN/PAN/IFSC/UPI + CGST Rule 35 & Section 194R BigInt tax + pure IST/paise helpers), @abeta.dev/talent, @abeta.dev/auth (FeatureFlagProvider + RFC 8693 ImpersonationBanner), @abeta.dev/analytics, @abeta.dev/push (W3C VAPID + optional FCM + SW + SSE Notification Bell Inbox), @abeta.dev/mcp, and @abeta.dev/react-libs.",
+      "summary": "Production-grade React 19 component library & enterprise design system (9 npm packages): @abeta.dev/core (zero-Radix RSC utils, WebView helpers & SSR-safe hooks), @abeta.dev/ui (Tailwind v4 @layer components, optional Radix peers, DataSheet adapter/loadMore & PDF canvas controls), @abeta.dev/india (GSTIN/PAN/IFSC/UPI + CGST Rule 35 & Section 194A-194R BigInt tax + 110 go-fintech-india golden vectors + optional qrcode peer), @abeta.dev/talent, @abeta.dev/auth (FeatureFlagProvider + RFC 8693 ImpersonationBanner), @abeta.dev/analytics, @abeta.dev/push (W3C VAPID + optional FCM + SW + SSE Notification Bell Inbox), @abeta.dev/mcp, and @abeta.dev/react-libs.",
       "metrics": {
         "packages": 9,
         "skills": 9
@@ -242,10 +248,10 @@
         "pages_url": "https://abeta-dev.github.io/react-libs/"
       },
       "registries": [
-        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/core/0.30.0" },
-        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/push/0.30.0" },
-        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/ui/0.30.0" },
-        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/mcp/0.30.0" }
+        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/core/0.33.1" },
+        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/push/0.33.1" },
+        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/ui/0.33.1" },
+        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/mcp/0.33.1" }
       ],
       "skills": [
         "react-libs",
