@@ -1,4 +1,4 @@
-# End-to-End AI-DLC Flows — `Abeta-dev/abeta-aidlc` (`v0.4.5`)
+# End-to-End AI-DLC Flows — `Abeta-dev/abeta-aidlc` (`v0.5.0`)
 
 ## 1. Agent Grounding & Code-Generation Flow
 1. Agent receives a cross-stack engineering request (e.g., *"Add real-time push alerts for GST invoice approvals across Go, React, and KMP"*).

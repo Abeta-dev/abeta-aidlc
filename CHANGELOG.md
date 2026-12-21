@@ -4,6 +4,27 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-21
+
+### Added
+- **Centralized Brand Hygiene & Folder/File/Symbol Naming Guardrails (`harness/ruthless_pr_audit.py`, `harness/check_hygiene.sh`, `.github/workflows/reusable-hygiene-gate.yml`)**:
+  - Enforces self-explanatory domain/behavior naming across directories, filenames, functions, methods, classes, types, and tests (`HIGH` severity rules `naming-no-tracking-prefix-folder`, `naming-no-tracking-prefix-file`, `naming-no-tracking-prefix-symbol`) while preserving legitimate major API/schema versions and protocol/crypto identifiers.
+  - Enforces centralized brand hygiene rejecting non-Abeta legacy and third-party company names across all consuming `Abeta-dev` repositories, with linear-time `O(N)` TypeScript test-title extraction (eliminating regex backtracking).
+- **Anti-Rubber-Stamp PR Review Integrity Gate (`harness/check_pr_review_gate.py`, `.github/workflows/reusable-pr-review-gate.yml`, `tests/test_pr_review_gate.py`)**:
+  - Deterministically blocks merge (`exit 1`) on unresolved non-outdated review threads, active non-bot `CHANGES_REQUESTED` reviews, or blocking markers on the current `headRefOid` lacking a strictly newer non-blocking confirmation review on the exact same commit SHA.
+- **Canonical Wire-Parity Strict Flag (`harness/wire_parity_check.py`)**:
+  - Added `--strict-parity` as the canonical strict-verification flag across all 5 frozen cross-repo wire contracts.
+
+### Changed
+- **Post-Release Federated Context Graph & Ecosystem Registry Sync (`5,727` symbols, `200` RAG chunks, `68` nodes, `76` edges, `55` total skills)**:
+  - Updated `registry/repos.json`, `graph/ecosystem-context-graph.json`, `graph/rag-chunks.jsonl`, `graph/ecosystem-knowledge-report.md`, `llms.txt`, `docs/llms.txt`, and `llms-full.txt` against live published `main` branches and public registries (`proxy.golang.org` & `registry.npmjs.org`):
+    - `Abeta-dev/go-libs`: `v0.17.0` → **`v0.18.0`** (and `telemetry/otlp/v0.18.0`; `64` root packages, `1,589` indexed symbols).
+    - `Abeta-dev/go-fintech-india`: `v0.12.0` → **`v0.13.0`** (`26` domain files, `403` exported symbols, `110` golden vectors, `218` CodeGraph-indexed top-level entries).
+    - `Abeta-dev/go-app-kit`: `v0.18.0` → **`v0.19.0`** (and `mongo/v0.19.0`, `storage/s3/v0.19.0`; `16` root packages + `2` submodules, `854` indexed symbols).
+    - `Abeta-dev/cloud-native-observability`: `v0.7.0` → **`v0.7.1`** (`9` Grafana dashboards, hardened PromQL/OTLP/alerts & demo-app).
+    - `Abeta-dev/react-libs`: `v0.33.1` → **`v0.34.0`** (`9` npm packages with Sigstore provenance, `1,216` indexed symbols).
+  - Synchronized `v0.5.0`, `SECURITY.md` (`0.5.x` Active / Current, `0.4.x` Maintenance), `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `docs/*`, `docs/site/index.html`, `skills/abeta-ecosystem/SKILL.md`, `skills/abeta-aidlc-push-fullstack/SKILL.md`, all 8 AI IDE/CLI configs, `scripts/install_skills.sh`, `scripts/sync_ecosystem_graph.py`, `harness/check_ecosystem_drift.py`, `harness/wire_parity_check.py`, `evals/reports/*`, and `tests/test_ide_configs_and_skills.py`.
+
 ## [0.4.5] - 2026-12-21
 
 ### Changed

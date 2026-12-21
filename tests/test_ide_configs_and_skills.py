@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated validation tests for all 6 portable AI-DLC skills and all 8 AI IDE/CLI configs."""
+"""Automated validation tests for all 11 portable AI-DLC skills and all 8 AI IDE/CLI configs."""
 
 from __future__ import annotations
 
@@ -176,8 +176,8 @@ class TestSkillsAndMultiIDEConfigs(unittest.TestCase):
         self.assertIn('interval: "weekly"', dep)
 
         sec = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
-        self.assertIn("| `0.4.x` | Yes | **Active / Current**", sec)
-        self.assertIn("| `0.3.x` | Yes | Maintenance |", sec)
+        self.assertIn("| `0.5.x` | Yes | **Active / Current**", sec)
+        self.assertIn("| `0.4.x` | Yes | Maintenance |", sec)
 
     def test_ecosystem_skills_versions_match_registry(self) -> None:
         reg = json.loads((ROOT / "registry" / "repos.json").read_text(encoding="utf-8"))
