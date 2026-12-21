@@ -90,7 +90,104 @@ else
   echo "   - Secret hygiene scan: 0 violations"
 fi
 
-# 6. Verify skills/abeta-ecosystem/SKILL.md and skills/abeta-aidlc-push-fullstack/SKILL.md versions match registry/repos.json
+# 6. Zero forbidden third-party or legacy brand/company names
+FORBIDDEN_BRAND_CI="$(printf '%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s' \
+  'blin' 'kit' \
+  'grof' 'er' \
+  'deliv' 'erit' \
+  'deliv' 'er-it' \
+  'deliv' 'er_it' \
+  'pin' 'deal' \
+  'influe' 'nceum' \
+  'eter' 'nal' \
+  'zom' 'ato' \
+  'jum' 'bo' \
+  'bl_' 'form' \
+  'urban' 'house' \
+  'urban' 'company' \
+  'swig' 'gy' \
+  'zep' 'to' \
+  'insta' 'mart' \
+  'dun' 'zo' \
+  'flip' 'kart' \
+  'tata cor' 'us' \
+  'ada' 'ni' \
+  'info' 'sys')"
+FORBIDDEN_BRAND_CS="$(printf '(^|[^A-Za-z0-9_])%s%s([^A-Za-z0-9_]|$)' 'U' 'H')"
+BHITS=""
+while IFS= read -r f; do
+  [ -f "${f}" ] || continue
+  case "${f}" in
+    .git|.git/*|harness/check_hygiene.sh|.github/workflows/reusable-hygiene-gate.yml|graphify-out/*|go.sum|*/go.sum|package-lock.json|*/package-lock.json|*.png|*.jpg|*.jpeg|*.gif|*.webp|*.ico|*.woff|*.woff2|*.pdf|*.zip|*.jar)
+      continue
+      ;;
+  esac
+  m_ci="$(grep -I -nEi "${FORBIDDEN_BRAND_CI}" "${f}" 2>/dev/null || true)"
+  if [ -n "${m_ci}" ]; then
+    BHITS="${BHITS}${f}:\n${m_ci}\n"
+  fi
+  m_cs="$(grep -I -nE "${FORBIDDEN_BRAND_CS}" "${f}" 2>/dev/null || true)"
+  if [ -n "${m_cs}" ]; then
+    BHITS="${BHITS}${f}:\n${m_cs}\n"
+  fi
+done < <(find . -maxdepth 4 -type f -not -name '.git' -not -path './.git/*' -not -path './graphify-out/*' -not -path '*/__pycache__/*' -not -name '*.pyc' | sed 's|^\./||' | sort)
+
+if [ -n "${BHITS}" ]; then
+  fail "Forbidden brand/company name reference(s) detected:\n${BHITS}"
+else
+  echo "   - Forbidden brand/company hygiene scan: 0 violations"
+fi
+
+# 7. Self-explanatory folder and filename naming hygiene (zero tracking/phase/wave/patch-version prefixes)
+FOLDER_BAD_RX='(^|[-_])((phase|wave)[-_]?[0-9]+|ab[-_]?hr[-_]?[0-9]+|(gl|rl|ak|up)[-_]?[0-9]{2,}|(jira|eng|lin|pin)[-_]?[0-9]+|v0[0-9]{2,}|v[0-9]+\.[0-9]+(\.[0-9]+)?)($|[-_])'
+FILE_BAD_RX='(^|[-_.])((phase|wave)[-_]?[0-9]+|ab[-_]?hr[-_]?[0-9]+|(gl|rl|ak|up)[-_]?[0-9]{2,}|(jira|eng|lin|pin)[-_]?[0-9]+|v0[0-9]{2,}|v[0-9]+\.[0-9]+(\.[0-9]+)?)($|[-_.])'
+NHITS=""
+while IFS= read -r f; do
+  [ -f "${f}" ] || continue
+  case "${f}" in
+    .git|.git/*|graphify-out/*)
+      continue
+      ;;
+  esac
+  dir_part="${f%/*}"
+  if [ "${dir_part}" != "${f}" ]; then
+    rem="${dir_part}"
+    while [ -n "${rem}" ]; do
+      case "${rem}" in
+        */*)
+          seg="${rem%%/*}"
+          rem="${rem#*/}"
+          ;;
+        *)
+          seg="${rem}"
+          rem=""
+          ;;
+      esac
+      case "${seg}" in
+        ""|.*) continue ;;
+      esac
+      if printf '%s\n' "${seg}" | grep -Eqi "${FOLDER_BAD_RX}"; then
+        NHITS="${NHITS}${f} (folder segment '${seg}')\n"
+      fi
+    done
+  fi
+  fname="${f##*/}"
+  case "${fname}" in
+    CHANGELOG.md|changelog.md) continue ;;
+  esac
+  base="$(printf '%s\n' "${fname}" | sed -E 's/\.(test|spec|stories)\.[A-Za-z0-9]+$//; s/\.[A-Za-z0-9]+$//')"
+  if printf '%s\n' "${base}" | grep -Eqi "${FILE_BAD_RX}"; then
+    NHITS="${NHITS}${f} (filename '${fname}')\n"
+  fi
+done < <(git ls-files | sort)
+
+if [ -n "${NHITS}" ]; then
+  fail "Non-descriptive folder/filename naming violation(s) detected:\n${NHITS}"
+else
+  echo "   - Folder & filename naming hygiene scan: 0 violations"
+fi
+
+# 8. Verify skills/abeta-ecosystem/SKILL.md and skills/abeta-aidlc-push-fullstack/SKILL.md versions match registry/repos.json
 if ! python3 - <<'PY'
 import json
 import re

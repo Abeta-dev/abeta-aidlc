@@ -38,6 +38,105 @@ jobs:
             exit 1
           fi
           echo "PASS: 0 local machine path leaks across tracked files."
+      - name: Verify zero forbidden third-party or legacy brand names in tracked files
+        run: |
+          set -euo pipefail
+          FORBIDDEN_BRAND_CI="$(printf '%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s' \
+            'blin' 'kit' \
+            'grof' 'er' \
+            'deliv' 'erit' \
+            'deliv' 'er-it' \
+            'deliv' 'er_it' \
+            'pin' 'deal' \
+            'influe' 'nceum' \
+            'eter' 'nal' \
+            'zom' 'ato' \
+            'jum' 'bo' \
+            'bl_' 'form' \
+            'urban' 'house' \
+            'urban' 'company' \
+            'swig' 'gy' \
+            'zep' 'to' \
+            'insta' 'mart' \
+            'dun' 'zo' \
+            'flip' 'kart' \
+            'tata cor' 'us' \
+            'ada' 'ni' \
+            'info' 'sys')"
+          FORBIDDEN_BRAND_CS="$(printf '(^|[^A-Za-z0-9_])%s%s([^A-Za-z0-9_]|$)' 'U' 'H')"
+          VIOLATIONS=0
+          while IFS= read -r -d '' f; do
+            case "${f}" in
+              .git/*|graphify-out/*|go.sum|*/go.sum|package-lock.json|*/package-lock.json|pnpm-lock.yaml|*/pnpm-lock.yaml|yarn.lock|*/yarn.lock|harness/check_hygiene.sh|*/check_hygiene.sh|scripts/check_brand_hygiene.sh|*/check_brand_hygiene.sh|.github/workflows/reusable-hygiene-gate.yml|*.png|*.jpg|*.jpeg|*.gif|*.webp|*.ico|*.woff|*.woff2|*.pdf|*.zip|*.jar|*.db|*.db-wal|*.db-shm|*.sqlite|*.sqlite3)
+                continue
+                ;;
+            esac
+            if grep -I -nEi "${FORBIDDEN_BRAND_CI}" "${f}" >/dev/null 2>&1; then
+              echo "Forbidden brand/company name detected in ${f}:" >&2
+              grep -I -nEi "${FORBIDDEN_BRAND_CI}" "${f}" >&2 || true
+              VIOLATIONS=$((VIOLATIONS + 1))
+            fi
+            if grep -I -nE "${FORBIDDEN_BRAND_CS}" "${f}" >/dev/null 2>&1; then
+              echo "Forbidden standalone brand acronym detected in ${f}:" >&2
+              grep -I -nE "${FORBIDDEN_BRAND_CS}" "${f}" >&2 || true
+              VIOLATIONS=$((VIOLATIONS + 1))
+            fi
+          done < <(git ls-files -z)
+          if [ "${VIOLATIONS}" -gt 0 ]; then
+            echo "FAIL: Found ${VIOLATIONS} file(s) with forbidden brand/company references." >&2
+            exit 1
+          fi
+          echo "PASS: 0 forbidden brand or company-name leaks across tracked files."
+      - name: Verify self-explanatory folder and filename naming hygiene
+        run: |
+          set -euo pipefail
+          FOLDER_BAD_RX='(^|[-_])((phase|wave)[-_]?[0-9]+|ab[-_]?hr[-_]?[0-9]+|(gl|rl|ak|up)[-_]?[0-9]{2,}|(jira|eng|lin|pin)[-_]?[0-9]+|v0[0-9]{2,}|v[0-9]+\.[0-9]+(\.[0-9]+)?)($|[-_])'
+          FILE_BAD_RX='(^|[-_.])((phase|wave)[-_]?[0-9]+|ab[-_]?hr[-_]?[0-9]+|(gl|rl|ak|up)[-_]?[0-9]{2,}|(jira|eng|lin|pin)[-_]?[0-9]+|v0[0-9]{2,}|v[0-9]+\.[0-9]+(\.[0-9]+)?)($|[-_.])'
+          VIOLATIONS=0
+          while IFS= read -r -d '' f; do
+            case "${f}" in
+              .git/*|graphify-out/*)
+                continue
+                ;;
+            esac
+            dir_part="${f%/*}"
+            if [ "${dir_part}" != "${f}" ]; then
+              rem="${dir_part}"
+              while [ -n "${rem}" ]; do
+                case "${rem}" in
+                  */*)
+                    seg="${rem%%/*}"
+                    rem="${rem#*/}"
+                    ;;
+                  *)
+                    seg="${rem}"
+                    rem=""
+                    ;;
+                esac
+                case "${seg}" in
+                  ""|.*) continue ;;
+                esac
+                if printf '%s\n' "${seg}" | grep -Eqi "${FOLDER_BAD_RX}"; then
+                  echo "Non-descriptive tracking/phase/wave/version folder segment '${seg}' in: ${f}" >&2
+                  VIOLATIONS=$((VIOLATIONS + 1))
+                fi
+              done
+            fi
+            fname="${f##*/}"
+            case "${fname}" in
+              CHANGELOG.md|changelog.md) continue ;;
+            esac
+            base="$(printf '%s\n' "${fname}" | sed -E 's/\.(test|spec|stories)\.[A-Za-z0-9]+$//; s/\.[A-Za-z0-9]+$//')"
+            if printf '%s\n' "${base}" | grep -Eqi "${FILE_BAD_RX}"; then
+              echo "Non-descriptive tracking/phase/wave/version filename '${fname}' in: ${f}" >&2
+              VIOLATIONS=$((VIOLATIONS + 1))
+            fi
+          done < <(git ls-files -z)
+          if [ "${VIOLATIONS}" -gt 0 ]; then
+            echo "FAIL: Found ${VIOLATIONS} folder/filename naming violation(s)." >&2
+            exit 1
+          fi
+          echo "PASS: 0 folder or filename naming hygiene violations across tracked files."
       - name: Verify llms.txt <-> docs/llms.txt parity
         if: inputs.check_llms_parity == true
         run: |

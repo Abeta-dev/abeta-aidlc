@@ -45,7 +45,8 @@ Audit EVERY changed line and its full call/data/failure flow across all 7 dimens
    - Reject `O(N^2)` scans, linear `Object.entries` key lookups, STW pauses (`runtime.ReadMemStats` in HTTP handlers), unbounded in-memory caches/goroutines, and un-`remember`ed Compose allocations.
 6. **Security, Accessibility & Edge Cases**
    - Fail-closed authorization/defaults, multi-level URL/path traversal (`%25`/`%2e`/`%2f`/`%5c`/`%00`), prototype pollution guards, constant-time comparisons, RFC 3339 date/int64 overflow/rounding boundaries, WCAG 2.2 AA (`role="status"`, `aria-live="polite"`, `>= 44px`/`48dp` targets), SSR hydration determinism, and zero local paths or secrets.
-7. **Truth Gates, Docs, CodeGraph & Coverage Parity**
+7. **Truth Gates, Naming Standard, Docs, CodeGraph & Coverage Parity**
+   - **Folder, File & Symbol Naming Standard**: Enforce purely self-explanatory domain names across all folders, filenames, methods, functions, classes, interfaces, types, and tests (`naming-no-tracking-prefix-folder`, `naming-no-tracking-prefix-file`, `naming-no-tracking-prefix-symbol` — `HIGH` severity). Reject ticket/issue/audit/phase/wave/release-patch prefixes (`GL-01`, `RL-01`, `AK02`, `AB-HR-04`, `UP-11`, `JIRA-123`, `ENG-123`, `LIN-123`, `PIN-123`, `phase19`, `wave6`, `v029`, `V030`, `V040`, `V060`) and non-Abeta company names while allowing legitimate major API/hash versions (`v1/`, `v2/`, `push-wire-v1.json`, `HashVersionV2`) and technical acronyms (`SHA256`, `P256DH`, `ES256`, `HS256`, `RS256`, `H2C`, `B2B`, `S3`, `HTTP2`).
    - `100.0%` statement coverage on Go repos, zero linter warnings (`golangci-lint`, `eslint --max-warnings 0`, `detekt`), `promtool` firing + non-firing boundary tests, synchronized `CHANGELOG.md`, `docs/CODEGRAPH.md`, `llms.txt` ↔ `docs/llms.txt`, and `skills/*/SKILL.md`.
 
 ## 3. Severity Taxonomy & Closed-Loop Auto-Remediation

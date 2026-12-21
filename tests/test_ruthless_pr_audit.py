@@ -257,6 +257,95 @@ func SafeClone(base *http.Transport) *http.Transport {
         )
         self.assertEqual(clean_findings, [])
 
+    def test_detects_tracking_prefixes_in_folders_files_and_symbols(self) -> None:
+        findings = self._write_and_audit(
+            {
+                "internal/phase19/server_phase19.go": """package phase19
+type Phase20Server struct{}
+func ResetPhase19() {}
+""",
+                "packages/core/src/__tests__/v029-core-utils.test.ts": """export function helperRL01() { return 1; }
+describe('Wave 6 utilities', () => {
+  it('GL-01 handles empty input', () => {});
+});
+""",
+                "packages/ui/src/data-sheet/__tests__/data-sheet-v031.test.tsx": """export const AB_HR_04_FLAG = true;
+""",
+                "gl-01/handler_test.go": """package gl01
+import "testing"
+func TestVerify_GL04_Header(t *testing.T) {}
+func TestRecorder_AK02_Idempotency(t *testing.T) {}
+func TestV013_Backoff(t *testing.T) {}
+func TestV030Snippets(t *testing.T) {}
+func TestTransform_V040Kinds(t *testing.T) {}
+func TestUP11_RateLimit(t *testing.T) {}
+func TestJIRA123_Fallback(t *testing.T) {}
+""",
+                "kmp/sample/src/commonTest/kotlin/wave6_builder.kt": """package dev.abeta.kmp
+class Wave6Builder {
+    fun wireContractsSerializeMatchingSduiBffV060Schema() {}
+    fun wave6ExpressCommercePrimitives() {}
+}
+""",
+            }
+        )
+        folder_rules = [f for f in findings if f.rule == "naming-no-tracking-prefix-folder"]
+        file_rules = [f for f in findings if f.rule == "naming-no-tracking-prefix-file"]
+        symbol_rules = [f for f in findings if f.rule == "naming-no-tracking-prefix-symbol"]
+
+        self.assertTrue(all(f.severity == "HIGH" for f in folder_rules + file_rules + symbol_rules))
+        self.assertGreaterEqual(len(folder_rules), 2)
+        self.assertGreaterEqual(len(file_rules), 4)
+        self.assertGreaterEqual(len(symbol_rules), 12)
+
+    def test_allows_clean_domain_paths_and_technical_identifiers(self) -> None:
+        findings = self._write_and_audit(
+            {
+                "api/v1/contracts/push-wire-v1.json": '{"version": 1}\n',
+                "migrations/001_initial_schema.sql": "CREATE TABLE t (id INT);\n",
+                "docs/adr/0001-architecture.md": "# ADR 0001\n",
+                "CHANGELOG.md": "# Changelog\n",
+                "pkg/v2/crypto_test.go": """package v2
+import "testing"
+type HashVersionV2 struct{}
+func ComputeHashV2() string { return "" }
+func VerifySHA256AndP256DH() bool { return true }
+func SignES256HS256RS256() bool { return true }
+func NewH2CServerB2BS3HTTP2() {}
+func TestRealIPAndUUIDv7(t *testing.T) {}
+""",
+                "packages/core/src/__tests__/core-utils.test.ts": """describe('core HTTP2 and SHA256 utilities', () => {
+  it('verifies P256DH key serialization in v1 payloads', () => {});
+});
+""",
+            }
+        )
+        naming_findings = [f for f in findings if f.category == "NAMING"]
+        self.assertEqual(naming_findings, [])
+
+    def test_kotlin_expression_body_functions_do_not_bleed_into_next_block_function(self) -> None:
+        expr_lines = "\n".join(f"            item({i})," for i in range(45))
+        block_lines = "\n".join(f"        val x{i} = {i}" for i in range(45))
+        findings = self._write_and_audit(
+            {
+                "kmp/sample/src/main/kotlin/SampleHelpers.kt": f"""package dev.abeta.kmp.sample
+internal object SampleHelpers {{
+    private fun firstExpressionBody(): List<Int> =
+        listOf(
+{expr_lines}
+        )
+
+    private fun secondBlockBody(): Int {{
+{block_lines}
+        return x0
+    }}
+}}
+"""
+            }
+        )
+        cohesion = [f for f in findings if f.rule == "max-function-loc"]
+        self.assertEqual(cohesion, [])
+
 
 if __name__ == "__main__":
     unittest.main()
