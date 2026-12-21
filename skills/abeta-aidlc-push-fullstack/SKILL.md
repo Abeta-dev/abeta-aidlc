@@ -1,6 +1,6 @@
 ---
 name: abeta-aidlc-push-fullstack
-description: "Wire end-to-end Multi-Platform Push Notifications and a Durable Real-Time SSE Notification Inbox across go-app-kit@v0.18.0 (Web Push RFC 8291/8292 VAPID, FCM HTTP v1, Direct APNs HTTP/2 .p8), sdui-bff@v0.7.0 (PostgreSQL pgx + fieldcrypto + consent + outbox + SSE), @abeta.dev/push@0.33.1 (React 19 + Service Worker), and kmp :push@0.12.0 (Android/iOS/Desktop/Wasm + 3 WCAG AA Compose atoms)."
+description: "Wire end-to-end Multi-Platform Push Notifications and a Durable Real-Time SSE Notification Inbox across go-app-kit@v0.18.0 (Web Push RFC 8291/8292 VAPID, FCM HTTP v1, Direct APNs HTTP/2 .p8), sdui-bff@v0.7.1 (PostgreSQL pgx + fieldcrypto + consent + outbox + SSE), @abeta.dev/push@0.33.1 (React 19 + Service Worker), and kmp :push@0.12.0 (Android/iOS/Desktop/Wasm + 3 WCAG AA Compose atoms)."
 ---
 
 # Abeta-dev Full-Stack Push Notifications & SSE Inbox Blueprint
@@ -12,7 +12,7 @@ Use this cross-repo integration guide to deploy zero-lock-in, cross-platform Pus
 | Layer | Package / Module | Version | Key APIs |
 | :--- | :--- | :---: | :--- |
 | **Core Push Engine (Go)** | `github.com/abeta-dev/go-app-kit/notifications` | `v0.18.0` | `GenerateVAPIDKeys`, `NewWebPushSender` (RFC 8291/8292 + `urlguard`), `NewFCMSender`, `NewAPNSSender` (ES256 `.p8` 45m rotation), `NewPushDispatcher` (`WithPushAPNS`, `WithPushQuietHours`), `EvaluateCascadeWithPush` |
-| **Runtime API, DB & SSE (Go)** | `github.com/abeta-dev/sdui-bff` | `v0.7.0` | `pushstore.PGStore` (`go-libs/fieldcrypto` AAD AES-256-GCM + `BlindIndex`, `consent.NewReceipt`, `outbox.Relay`), 11 REST/SSE routes (`/api/v1/push/*`, `/api/v1/notifications/*`, `/api/v1/notifications/stream`) |
+| **Runtime API, DB & SSE (Go)** | `github.com/abeta-dev/sdui-bff` | `v0.7.1` | `pushstore.PGStore` (`go-libs/fieldcrypto` AAD AES-256-GCM + `BlindIndex`, `consent.NewReceipt`, `outbox.Relay`), 11 REST/SSE routes (`/api/v1/push/*`, `/api/v1/notifications/*`, `/api/v1/notifications/stream`) |
 | **Web / PWA SDK (React 19)** | `@abeta.dev/push` (`.`, `./fcm`, `./sw`, `./react`) | `0.33.1` | `PushClient`, `VapidPushAdapter`, `MockPushAdapter`, `FcmPushAdapter`, `attachWebPushHandlers`, `PushProvider`, `PushPermissionBanner`, `NotificationPreferencesCard`, `NotificationBellInbox`, `templates/sw.js` |
 | **Native Multiplatform (KMP)** | `io.github.abeta-dev:push` + `:ui-atoms` | `0.12.0` | `PushCoordinator`, `HttpPushGateway`, `AndroidPushChannelHelper`, `ApplePushTokenFormatter`, `DesktopNotificationStreamBridge`, `UiPushPermissionBanner`, `UiNotificationPreferencesCard`, `UiNotificationInboxRow` |
 

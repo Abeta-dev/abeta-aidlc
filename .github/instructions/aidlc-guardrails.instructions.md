@@ -2,7 +2,7 @@
 applyTo: "**"
 ---
 
-# Abeta-dev AI-DLC Scoped Guardrail Instructions (`v0.4.4`)
+# Abeta-dev AI-DLC Scoped Guardrail Instructions (`v0.4.5`)
 
 - Always follow the mandatory 6-step grounding order in `AGENTS.md`.
 - Keep `llms.txt` and `docs/llms.txt` byte-for-byte identical.

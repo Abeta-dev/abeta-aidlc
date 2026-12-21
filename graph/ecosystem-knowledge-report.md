@@ -1,4 +1,4 @@
-# Abeta-dev Federated Ecosystem Knowledge Report (`v0.4.4`)
+# Abeta-dev Federated Ecosystem Knowledge Report (`v0.4.5`)
 
 Deterministic, 100% local-path-agnostic cross-repository Context Graph & Knowledge Graph spanning all **8 active `Abeta-dev` open-source repositories**.
 
@@ -7,7 +7,7 @@ Deterministic, 100% local-path-agnostic cross-repository Context Graph & Knowled
 | Metric | Measured Value |
 | :--- | ---: |
 | **Active Repositories Federated** | `8` |
-| **Indexed Exported Symbols (`file:line`)** | `5640` |
+| **Indexed Exported Symbols (`file:line`)** | `5641` |
 | **Portable Agent Skills (`SKILL.md`)** | `55` |
 | **Canonical Cross-Repo Wire Contracts** | `5` |
 | **Cross-Repo Architectural Bridges** | `6` |
@@ -21,8 +21,8 @@ Deterministic, 100% local-path-agnostic cross-repository Context Graph & Knowled
 | [`Abeta-dev/go-fintech-india`](https://github.com/Abeta-dev/go-fintech-india) | **`v0.12.0`** | `go` (`domain-go`) | `215` | `1` | `4` | https://abeta-dev.github.io/go-fintech-india/ |
 | [`Abeta-dev/go-app-kit`](https://github.com/Abeta-dev/go-app-kit) | **`v0.18.0`** | `go` (`application-go`) | `795` | `18` | `13` | https://abeta-dev.github.io/go-app-kit/ |
 | [`Abeta-dev/cloud-native-observability`](https://github.com/Abeta-dev/cloud-native-observability) | **`v0.7.0`** | `observability` (`observability-infra`) | `0` | `0` | `4` | https://abeta-dev.github.io/cloud-native-observability/ |
-| [`Abeta-dev/sdui-bff`](https://github.com/Abeta-dev/sdui-bff) | **`v0.7.0`** | `go` (`runtime-bff`) | `192` | `14` | `1` | https://github.com/Abeta-dev/sdui-bff |
-| [`Abeta-dev/layout-engine`](https://github.com/Abeta-dev/layout-engine) | **`v0.5.2`** | `go` (`sdui-cms`) | `166` | `9` | `1` | https://github.com/Abeta-dev/layout-engine |
+| [`Abeta-dev/sdui-bff`](https://github.com/Abeta-dev/sdui-bff) | **`v0.7.1`** | `go` (`runtime-bff`) | `193` | `14` | `1` | https://github.com/Abeta-dev/sdui-bff |
+| [`Abeta-dev/layout-engine`](https://github.com/Abeta-dev/layout-engine) | **`v0.5.3`** | `go` (`sdui-cms`) | `166` | `9` | `1` | https://github.com/Abeta-dev/layout-engine |
 | [`Abeta-dev/react-libs`](https://github.com/Abeta-dev/react-libs) | **`v0.33.1`** | `typescript-react` (`web-frontend`) | `1207` | `33` | `9` | https://abeta-dev.github.io/react-libs/ |
 | [`Abeta-dev/kmp`](https://github.com/Abeta-dev/kmp) | **`v0.12.0`** | `kotlin-kmp` (`native-multiplatform`) | `1491` | `29` | `7` | https://abeta-dev.github.io/kmp/ |
 

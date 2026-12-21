@@ -4,6 +4,16 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.5] - 2026-12-21
+
+### Changed
+- **Post-Release Federated Context Graph & Ecosystem Registry Sync (`5,641` symbols, `200` RAG chunks, `55` total skills)**:
+  - Updated `registry/repos.json`, `graph/ecosystem-context-graph.json`, `graph/rag-chunks.jsonl`, `graph/ecosystem-knowledge-report.md`, `llms.txt`, `docs/llms.txt`, and `llms-full.txt` against live published `main` branches and public registries (`proxy.golang.org`):
+    - `Abeta-dev/layout-engine`: `v0.5.2` → **`v0.5.3`** (upgraded to `go-libs@v0.17.0`, SHA-pinned `codeql-action@v4.39.7`, synced OpenAPI/docs/`llms*.txt`, `166` indexed symbols).
+    - `Abeta-dev/sdui-bff`: `v0.7.0` → **`v0.7.1`** (upgraded to `go-libs@v0.17.0` & `go-app-kit@v0.18.0` via `outbox/pgstore` + `PGOutboxStore`, guarded `strconv.ParseFloat` against `NaN`/`±Inf`, split cohesive `pg_store_inbox.go` & `openapi_{paths,schemas}.go`, `193` indexed symbols).
+    - `Abeta-dev/kmp` (`v0.12.0` `main` refresh): atomic `codeql-action@v4.39.7` + `github-actions` Dependabot grouping, `Ktor 3.6.3`, `KSP 2.3.16`, `bff` `go-libs@v0.17.0` (`1,491` indexed symbols).
+  - Synchronized `v0.4.5` and updated ecosystem versions/metrics across `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `SECURITY.md`, `docs/*`, `docs/site/index.html`, `skills/abeta-ecosystem/SKILL.md`, `skills/abeta-aidlc-push-fullstack/SKILL.md`, all 8 IDE/agent config headers, `scripts/install_skills.sh`, `scripts/sync_ecosystem_graph.py`, `harness/check_ecosystem_drift.py`, `harness/wire_parity_check.py`, and `evals/reports/*`.
+
 ## [0.4.4] - 2026-12-21
 
 ### Added
