@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "hub_repo": "Abeta-dev/abeta-aidlc",
-  "hub_version": "v0.4.4",
+  "hub_version": "v0.4.5",
   "grounding_order": [
     "AGENTS.md",
     "Architecture Docs (docs/ARCHITECTURE.md or docs/architecture.md)",
@@ -35,7 +35,7 @@
   ],
   "stats": {
     "repositories": 8,
-    "total_symbols": 5640,
+    "total_symbols": 5641,
     "total_skills": 55,
     "hub_skills": 11,
     "supported_ides": 8,
@@ -97,11 +97,11 @@
     {
       "id": "sdui-bff",
       "repo": "Abeta-dev/sdui-bff",
-      "version": "v0.7.0",
+      "version": "v0.7.1",
       "stack": "go",
       "layer": "runtime-bff",
       "module": "github.com/abeta-dev/sdui-bff",
-      "symbols_indexed": 192,
+      "symbols_indexed": 193,
       "packages_indexed": 14,
       "skills_count": 1,
       "pages_url": "https://github.com/Abeta-dev/sdui-bff"
@@ -109,7 +109,7 @@
     {
       "id": "layout-engine",
       "repo": "Abeta-dev/layout-engine",
-      "version": "v0.5.2",
+      "version": "v0.5.3",
       "stack": "go",
       "layer": "sdui-cms",
       "module": "github.com/abeta-dev/layout-engine",
@@ -444,11 +444,11 @@
       "id": "repo:sdui-bff",
       "kind": "repository",
       "label": "Abeta-dev/sdui-bff",
-      "version": "v0.7.0",
+      "version": "v0.7.1",
       "stack": "go",
       "layer": "runtime-bff",
       "module": "github.com/abeta-dev/sdui-bff",
-      "symbol_count": 192,
+      "symbol_count": 193,
       "skills": [
         "abeta-sdui-bff"
       ],
@@ -473,7 +473,7 @@
       "id": "repo:layout-engine",
       "kind": "repository",
       "label": "Abeta-dev/layout-engine",
-      "version": "v0.5.2",
+      "version": "v0.5.3",
       "stack": "go",
       "layer": "sdui-cms",
       "module": "github.com/abeta-dev/layout-engine",
@@ -24947,9 +24947,9 @@
       "repo": "sdui-bff",
       "package": "internal/infra/pushstore",
       "name": "AppendInboxItem",
-      "file": "internal/infra/pushstore/pg_store.go",
-      "line": 502,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L502"
+      "file": "internal/infra/pushstore/pg_store_inbox.go",
+      "line": 120,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store_inbox.go#L120"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:AppendInboxItem",
@@ -24966,8 +24966,8 @@
       "package": "internal/infra/pushstore",
       "name": "ApplyMigrations",
       "file": "internal/infra/pushstore/pg_store.go",
-      "line": 89,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L89"
+      "line": 96,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L96"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:DeliveryEngine",
@@ -24984,8 +24984,8 @@
       "package": "internal/infra/pushstore",
       "name": "DeviceStore",
       "file": "internal/infra/pushstore/pg_store.go",
-      "line": 100,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L100"
+      "line": 107,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L107"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:DeviceStore",
@@ -25019,9 +25019,9 @@
       "repo": "sdui-bff",
       "package": "internal/infra/pushstore",
       "name": "EnqueueOutboxDispatch",
-      "file": "internal/infra/pushstore/pg_store.go",
-      "line": 736,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L736"
+      "file": "internal/infra/pushstore/pg_store_inbox.go",
+      "line": 354,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store_inbox.go#L354"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:FCMEnabled",
@@ -25037,9 +25037,9 @@
       "repo": "sdui-bff",
       "package": "internal/infra/pushstore",
       "name": "GetPreferences",
-      "file": "internal/infra/pushstore/pg_store.go",
-      "line": 399,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L399"
+      "file": "internal/infra/pushstore/pg_store_inbox.go",
+      "line": 17,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store_inbox.go#L17"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:GetPreferences",
@@ -25065,8 +25065,8 @@
       "package": "internal/infra/pushstore",
       "name": "ListActiveDevices",
       "file": "internal/infra/pushstore/pg_store.go",
-      "line": 289,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L289"
+      "line": 318,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L318"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:ListActiveDevices",
@@ -25074,8 +25074,8 @@
       "package": "internal/infra/pushstore",
       "name": "ListActiveDevices",
       "file": "internal/infra/pushstore/pg_store.go",
-      "line": 824,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L824"
+      "line": 434,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L434"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:ListActiveDevices",
@@ -25091,9 +25091,9 @@
       "repo": "sdui-bff",
       "package": "internal/infra/pushstore",
       "name": "ListInbox",
-      "file": "internal/infra/pushstore/pg_store.go",
-      "line": 560,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L560"
+      "file": "internal/infra/pushstore/pg_store_inbox.go",
+      "line": 178,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store_inbox.go#L178"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:ListInbox",
@@ -25109,9 +25109,9 @@
       "repo": "sdui-bff",
       "package": "internal/infra/pushstore",
       "name": "ListInboxAfterEventID",
-      "file": "internal/infra/pushstore/pg_store.go",
-      "line": 607,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L607"
+      "file": "internal/infra/pushstore/pg_store_inbox.go",
+      "line": 225,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store_inbox.go#L225"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:ListInboxAfterEventID",
@@ -25127,9 +25127,9 @@
       "repo": "sdui-bff",
       "package": "internal/infra/pushstore",
       "name": "MarkRead",
-      "file": "internal/infra/pushstore/pg_store.go",
-      "line": 664,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L664"
+      "file": "internal/infra/pushstore/pg_store_inbox.go",
+      "line": 282,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store_inbox.go#L282"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:MarkRead",
@@ -25146,8 +25146,8 @@
       "package": "internal/infra/pushstore",
       "name": "MigrationSQL",
       "file": "internal/infra/pushstore/pg_store.go",
-      "line": 84,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L84"
+      "line": 91,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L91"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:NewDeliveryEngine",
@@ -25163,9 +25163,9 @@
       "repo": "sdui-bff",
       "package": "internal/infra/pushstore",
       "name": "NewPGOutboxRelay",
-      "file": "internal/infra/pushstore/pg_store.go",
-      "line": 757,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L757"
+      "file": "internal/infra/pushstore/pg_store_inbox.go",
+      "line": 375,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store_inbox.go#L375"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:NewPGStore",
@@ -25173,8 +25173,8 @@
       "package": "internal/infra/pushstore",
       "name": "NewPGStore",
       "file": "internal/infra/pushstore/pg_store.go",
-      "line": 63,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L63"
+      "line": 70,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L70"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:NewSSEBroadcaster",
@@ -25199,9 +25199,9 @@
       "repo": "sdui-bff",
       "package": "internal/infra/pushstore",
       "name": "OutboxDispatchPayload",
-      "file": "internal/infra/pushstore/pg_store.go",
-      "line": 729,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L729"
+      "file": "internal/infra/pushstore/pg_store_inbox.go",
+      "line": 347,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store_inbox.go#L347"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:OutboxEventTypePushDispatch",
@@ -25209,8 +25209,8 @@
       "package": "internal/infra/pushstore",
       "name": "OutboxEventTypePushDispatch",
       "file": "internal/infra/pushstore/pg_store.go",
-      "line": 25,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L25"
+      "line": 23,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L23"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:PGDB",
@@ -25218,8 +25218,17 @@
       "package": "internal/infra/pushstore",
       "name": "PGDB",
       "file": "internal/infra/pushstore/pg_store.go",
-      "line": 28,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L28"
+      "line": 26,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L26"
+    },
+    {
+      "id": "sdui-bff:internal/infra/pushstore:PGOutboxStore",
+      "repo": "sdui-bff",
+      "package": "internal/infra/pushstore",
+      "name": "PGOutboxStore",
+      "file": "internal/infra/pushstore/pg_store.go",
+      "line": 29,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L29"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:PGStore",
@@ -25227,8 +25236,8 @@
       "package": "internal/infra/pushstore",
       "name": "PGStore",
       "file": "internal/infra/pushstore/pg_store.go",
-      "line": 34,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L34"
+      "line": 38,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L38"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:PGStoreOption",
@@ -25236,8 +25245,8 @@
       "package": "internal/infra/pushstore",
       "name": "PGStoreOption",
       "file": "internal/infra/pushstore/pg_store.go",
-      "line": 44,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L44"
+      "line": 51,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L51"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:PublicVAPIDKey",
@@ -25271,9 +25280,9 @@
       "repo": "sdui-bff",
       "package": "internal/infra/pushstore",
       "name": "RecordReceipt",
-      "file": "internal/infra/pushstore/pg_store.go",
-      "line": 704,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L704"
+      "file": "internal/infra/pushstore/pg_store_inbox.go",
+      "line": 322,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store_inbox.go#L322"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:RecordReceipt",
@@ -25290,8 +25299,8 @@
       "package": "internal/infra/pushstore",
       "name": "RevokeDevice",
       "file": "internal/infra/pushstore/pg_store.go",
-      "line": 267,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L267"
+      "line": 296,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L296"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:RevokeDevice",
@@ -25299,8 +25308,8 @@
       "package": "internal/infra/pushstore",
       "name": "RevokeDevice",
       "file": "internal/infra/pushstore/pg_store.go",
-      "line": 820,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L820"
+      "line": 430,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L430"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:RevokeDevice",
@@ -25343,9 +25352,9 @@
       "repo": "sdui-bff",
       "package": "internal/infra/pushstore",
       "name": "UpdatePreferences",
-      "file": "internal/infra/pushstore/pg_store.go",
-      "line": 438,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L438"
+      "file": "internal/infra/pushstore/pg_store_inbox.go",
+      "line": 56,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store_inbox.go#L56"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:UpdatePreferences",
@@ -25362,8 +25371,8 @@
       "package": "internal/infra/pushstore",
       "name": "UpsertDevice",
       "file": "internal/infra/pushstore/pg_store.go",
-      "line": 156,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L156"
+      "line": 229,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L229"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:UpsertDevice",
@@ -25371,8 +25380,8 @@
       "package": "internal/infra/pushstore",
       "name": "UpsertDevice",
       "file": "internal/infra/pushstore/pg_store.go",
-      "line": 790,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L790"
+      "line": 400,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L400"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:UpsertDevice",
@@ -25398,8 +25407,8 @@
       "package": "internal/infra/pushstore",
       "name": "WithPGClock",
       "file": "internal/infra/pushstore/pg_store.go",
-      "line": 54,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L54"
+      "line": 61,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L61"
     },
     {
       "id": "sdui-bff:internal/infra/pushstore:WithPGOutboxStore",
@@ -25407,8 +25416,8 @@
       "package": "internal/infra/pushstore",
       "name": "WithPGOutboxStore",
       "file": "internal/infra/pushstore/pg_store.go",
-      "line": 47,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L47"
+      "line": 54,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/infra/pushstore/pg_store.go#L54"
     },
     {
       "id": "sdui-bff:internal/usecase:AnalyticsService",

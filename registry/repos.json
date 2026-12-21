@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "ecosystem": "Abeta-dev",
   "hub_repo": "Abeta-dev/abeta-aidlc",
-  "hub_version": "v0.4.4",
+  "hub_version": "v0.4.5",
   "hub_skills": [
     "abeta-ecosystem",
     "abeta-aidlc-grounding",
@@ -184,7 +184,7 @@
       "layer": "runtime-bff",
       "stack": "go",
       "toolchain": "Go 1.26.0",
-      "version": "v0.7.0",
+      "version": "v0.7.1",
       "local_rel_path": "../sdui-bff",
       "module": "github.com/abeta-dev/sdui-bff",
       "summary": "Standalone Go 1.26 Clean Architecture SDUI Domain BFF powering 7 stateful Super-App verticals plus multi-platform Web Push/FCM/APNs registry, PostgreSQL pgx + fieldcrypto + consent + outbox persistence, durable Notification Inbox & live SSE stream.",
@@ -197,7 +197,7 @@
         "llms_full_txt": "llms-full.txt"
       },
       "registries": [
-        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/sdui-bff/@v/v0.7.0.info" }
+        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/sdui-bff/@v/v0.7.1.info" }
       ],
       "skills": ["abeta-sdui-bff"],
       "domains": ["sdui", "bff", "push", "inbox", "sse", "postgres", "verticals", "openapi"],
@@ -209,7 +209,7 @@
       "layer": "sdui-cms",
       "stack": "go",
       "toolchain": "Go 1.26.0",
-      "version": "v0.5.2",
+      "version": "v0.5.3",
       "local_rel_path": "../layout-engine",
       "module": "github.com/abeta-dev/layout-engine",
       "summary": "Dynamic Server-Driven UI (SDUI) Layout Engine, Rule/Slotting/Schedule Resolver, Transformer, and Admin Studio powering runtime CMS hydration for Abeta SDUI BFF & KMP.",
@@ -220,7 +220,7 @@
         "llms_txt": "llms.txt"
       },
       "registries": [
-        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/layout-engine/@v/v0.5.2.info" }
+        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/layout-engine/@v/v0.5.3.info" }
       ],
       "skills": ["abeta-layout-engine"],
       "domains": ["sdui", "layout", "cms", "targeting", "rules", "slotting", "scheduling"],
