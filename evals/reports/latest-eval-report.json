@@ -1,5 +1,5 @@
 {
-  "hub_version": "v0.4.3",
+  "hub_version": "v0.4.4",
   "status": "PASS",
   "suites": {
     "routing": {
@@ -71,10 +71,10 @@
             "go-libs"
           ],
           "retrieved_top4": [
-            "go-app-kit",
             "react-libs",
+            "go-app-kit",
             "go-libs",
-            "go-fintech-india"
+            "sdui-bff"
           ]
         },
         {
@@ -129,7 +129,7 @@
             "layout-engine",
             "sdui-bff",
             "kmp",
-            "go-fintech-india"
+            "react-libs"
           ]
         },
         {
@@ -142,7 +142,7 @@
             "go-app-kit",
             "sdui-bff",
             "go-fintech-india",
-            "go-libs"
+            "layout-engine"
           ]
         },
         {
@@ -154,8 +154,8 @@
           "retrieved_top4": [
             "go-libs",
             "sdui-bff",
-            "go-fintech-india",
-            "react-libs"
+            "react-libs",
+            "go-fintech-india"
           ]
         },
         {
@@ -166,8 +166,8 @@
           ],
           "retrieved_top4": [
             "react-libs",
-            "go-app-kit",
             "go-libs",
+            "go-app-kit",
             "sdui-bff"
           ]
         }
@@ -177,7 +177,7 @@
       "total": 20,
       "passed": 20,
       "recall_at_5": 1.0,
-      "mrr": 0.975,
+      "mrr": 1.0,
       "threshold_recall_at_5": 0.95,
       "threshold_mrr": 0.85,
       "details": [
@@ -293,13 +293,13 @@
           "id": "rag-010",
           "query": "PGStore",
           "passed": true,
-          "rank": 2,
+          "rank": 1,
           "symbol_verified": true,
           "expected_repo": "sdui-bff",
           "top_repos": [
-            "go-libs",
             "sdui-bff",
             "go-libs",
+            "go-app-kit",
             "go-app-kit",
             "go-app-kit"
           ]

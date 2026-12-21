@@ -69,6 +69,9 @@ class TestAbetaAidlcMCP(unittest.TestCase):
         india_c = self.mcp.call_tool("abeta_check_wire_contract", {"contract_id": "india-tax-kyc-v1"})
         self.assertEqual(len(india_c["tds_sections"]), 10)
         self.assertIn("194R", india_c["tds_sections"])
+        self.assertEqual(india_c["tds_payment_code_routes"]["194A(BANK_SENIOR)"], "393(1)-1020")
+        self.assertEqual(india_c["tds_payment_code_routes"]["194R(INKIND)"], "393(1)-1034")
+        self.assertEqual(len(india_c["golden_vector_fixtures"]), 3)
         self.assertEqual(india_c["validators"]["gstin"]["position_13_charset"], "[1-9A-Z]")
         self.assertEqual(india_c["validators"]["pan"]["position_4_entity_charset"], "[ABCFGHLJPT]")
 
@@ -174,6 +177,30 @@ class TestAbetaAidlcMCP(unittest.TestCase):
             )
             self.assertEqual(bad.returncode, 1)
             self.assertIn("missing TDS section '194R'", bad.stderr)
+
+    def test_wire_parity_detects_golden_vector_sha256_drift(self) -> None:
+        script = str(ROOT / "harness" / "wire_parity_check.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            (tmp_path / "tds.go").write_text('package fintechin\nconst A = "194C_IND"\n', encoding="utf-8")
+            (tmp_path / "upi.go").write_text("package fintechin\n// [a-zA-Z0-9]\n", encoding="utf-8")
+            (tmp_path / "gst_tax.go").write_text("package fintechin\n// CalculateTaxableFromInclusive\n", encoding="utf-8")
+            td = tmp_path / "testdata"
+            td.mkdir(parents=True, exist_ok=True)
+            for fname in (
+                "golden_gst_fy2025-26.json",
+                "golden_tds_fy2025-26.json",
+                "golden_tds_fy2026-27.json",
+            ):
+                (td / fname).write_text('{"schema_version": 1, "vectors": []}\n', encoding="utf-8")
+
+            bad = subprocess.run(
+                [sys.executable, script, "--mode", "remote", "--override-repo", f"go-fintech-india={tmp}"],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(bad.returncode, 1)
+            self.assertIn("Golden vector SHA-256 drift in golden_tds_fy2026-27.json", bad.stderr)
 
 
 if __name__ == "__main__":

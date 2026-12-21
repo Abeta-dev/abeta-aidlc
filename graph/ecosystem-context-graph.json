@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "hub_repo": "Abeta-dev/abeta-aidlc",
-  "hub_version": "v0.4.3",
+  "hub_version": "v0.4.4",
   "grounding_order": [
     "AGENTS.md",
     "Architecture Docs (docs/ARCHITECTURE.md or docs/architecture.md)",
@@ -35,13 +35,13 @@
   ],
   "stats": {
     "repositories": 8,
-    "total_symbols": 5522,
+    "total_symbols": 5640,
     "total_skills": 55,
     "hub_skills": 11,
     "supported_ides": 8,
     "wire_contracts": 5,
     "cross_repo_bridges": 6,
-    "rag_chunks": 198,
+    "rag_chunks": 200,
     "graph_nodes": 68,
     "graph_edges": 76
   },
@@ -49,11 +49,11 @@
     {
       "id": "go-libs",
       "repo": "Abeta-dev/go-libs",
-      "version": "v0.15.0",
+      "version": "v0.17.0",
       "stack": "go",
       "layer": "foundation-go",
       "module": "github.com/abeta-dev/go-libs",
-      "symbols_indexed": 1543,
+      "symbols_indexed": 1574,
       "packages_indexed": 64,
       "skills_count": 5,
       "pages_url": "https://abeta-dev.github.io/go-libs/"
@@ -61,7 +61,7 @@
     {
       "id": "go-fintech-india",
       "repo": "Abeta-dev/go-fintech-india",
-      "version": "v0.11.0",
+      "version": "v0.12.0",
       "stack": "go",
       "layer": "domain-go",
       "module": "github.com/abeta-dev/go-fintech-india",
@@ -73,12 +73,12 @@
     {
       "id": "go-app-kit",
       "repo": "Abeta-dev/go-app-kit",
-      "version": "v0.15.1",
+      "version": "v0.18.0",
       "stack": "go",
       "layer": "application-go",
       "module": "github.com/abeta-dev/go-app-kit",
-      "symbols_indexed": 746,
-      "packages_indexed": 16,
+      "symbols_indexed": 795,
+      "packages_indexed": 18,
       "skills_count": 13,
       "pages_url": "https://abeta-dev.github.io/go-app-kit/"
     },
@@ -121,11 +121,11 @@
     {
       "id": "react-libs",
       "repo": "Abeta-dev/react-libs",
-      "version": "v0.30.0",
+      "version": "v0.33.1",
       "stack": "typescript-react",
       "layer": "web-frontend",
       "module": "@abeta.dev/react-libs",
-      "symbols_indexed": 1169,
+      "symbols_indexed": 1207,
       "packages_indexed": 33,
       "skills_count": 9,
       "pages_url": "https://abeta-dev.github.io/react-libs/"
@@ -148,11 +148,11 @@
       "id": "repo:go-libs",
       "kind": "repository",
       "label": "Abeta-dev/go-libs",
-      "version": "v0.15.0",
+      "version": "v0.17.0",
       "stack": "go",
       "layer": "foundation-go",
       "module": "github.com/abeta-dev/go-libs",
-      "symbol_count": 1543,
+      "symbol_count": 1574,
       "skills": [
         "go-libs",
         "go-libs-resilience",
@@ -210,7 +210,7 @@
       "id": "repo:go-fintech-india",
       "kind": "repository",
       "label": "Abeta-dev/go-fintech-india",
-      "version": "v0.11.0",
+      "version": "v0.12.0",
       "stack": "go",
       "layer": "domain-go",
       "module": "github.com/abeta-dev/go-fintech-india",
@@ -267,11 +267,11 @@
       "id": "repo:go-app-kit",
       "kind": "repository",
       "label": "Abeta-dev/go-app-kit",
-      "version": "v0.15.1",
+      "version": "v0.18.0",
       "stack": "go",
       "layer": "application-go",
       "module": "github.com/abeta-dev/go-app-kit",
-      "symbol_count": 746,
+      "symbol_count": 795,
       "skills": [
         "go-app-kit",
         "go-app-kit-outbox",
@@ -501,11 +501,11 @@
       "id": "repo:react-libs",
       "kind": "repository",
       "label": "Abeta-dev/react-libs",
-      "version": "v0.30.0",
+      "version": "v0.33.1",
       "stack": "typescript-react",
       "layer": "web-frontend",
       "module": "@abeta.dev/react-libs",
-      "symbol_count": 1169,
+      "symbol_count": 1207,
       "skills": [
         "react-libs",
         "react-libs-core",
@@ -679,7 +679,7 @@
       "id": "contract:india-tax-kyc-v1",
       "kind": "wire_contract",
       "label": "india-tax-kyc-v1",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "contract:push-wire-v1",
@@ -14962,6 +14962,87 @@
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/workerpool/workerpool.go#L197"
     },
     {
+      "id": "go-libs:workerpool:*Provider.Enabled",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "*Provider.Enabled",
+      "file": "telemetry/otlp/provider.go",
+      "line": 70,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/provider.go#L70"
+    },
+    {
+      "id": "go-libs:workerpool:*Provider.ForceFlush",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "*Provider.ForceFlush",
+      "file": "telemetry/otlp/provider.go",
+      "line": 74,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/provider.go#L74"
+    },
+    {
+      "id": "go-libs:workerpool:*Provider.MeterProvider",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "*Provider.MeterProvider",
+      "file": "telemetry/otlp/provider.go",
+      "line": 47,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/provider.go#L47"
+    },
+    {
+      "id": "go-libs:workerpool:*Provider.MetricsEnabled",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "*Provider.MetricsEnabled",
+      "file": "telemetry/otlp/provider.go",
+      "line": 67,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/provider.go#L67"
+    },
+    {
+      "id": "go-libs:workerpool:*Provider.Propagator",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "*Provider.Propagator",
+      "file": "telemetry/otlp/provider.go",
+      "line": 56,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/provider.go#L56"
+    },
+    {
+      "id": "go-libs:workerpool:*Provider.Shutdown",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "*Provider.Shutdown",
+      "file": "telemetry/otlp/provider.go",
+      "line": 91,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/provider.go#L91"
+    },
+    {
+      "id": "go-libs:workerpool:*Provider.TracerProvider",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "*Provider.TracerProvider",
+      "file": "telemetry/otlp/provider.go",
+      "line": 39,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/provider.go#L39"
+    },
+    {
+      "id": "go-libs:workerpool:*Provider.TracesEnabled",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "*Provider.TracesEnabled",
+      "file": "telemetry/otlp/provider.go",
+      "line": 64,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/provider.go#L64"
+    },
+    {
+      "id": "go-libs:workerpool:ErrInvalidConfig",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "ErrInvalidConfig",
+      "file": "telemetry/otlp/otlp.go",
+      "line": 28,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/otlp.go#L28"
+    },
+    {
       "id": "go-libs:workerpool:ErrPoolClosed",
       "repo": "go-libs",
       "package": "workerpool",
@@ -14980,6 +15061,15 @@
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/workerpool/workerpool.go#L20"
     },
     {
+      "id": "go-libs:workerpool:Init",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "Init",
+      "file": "telemetry/otlp/provider.go",
+      "line": 118,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/provider.go#L118"
+    },
+    {
       "id": "go-libs:workerpool:Metrics",
       "repo": "go-libs",
       "package": "workerpool",
@@ -14993,9 +15083,27 @@
       "repo": "go-libs",
       "package": "workerpool",
       "name": "New",
+      "file": "telemetry/otlp/provider.go",
+      "line": 111,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/provider.go#L111"
+    },
+    {
+      "id": "go-libs:workerpool:New",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "New",
       "file": "workerpool/workerpool.go",
       "line": 72,
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/workerpool/workerpool.go#L72"
+    },
+    {
+      "id": "go-libs:workerpool:Option",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "Option",
+      "file": "telemetry/otlp/otlp.go",
+      "line": 96,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/otlp.go#L96"
     },
     {
       "id": "go-libs:workerpool:Option",
@@ -15016,6 +15124,87 @@
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/workerpool/workerpool.go#L56"
     },
     {
+      "id": "go-libs:workerpool:Provider",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "Provider",
+      "file": "telemetry/otlp/provider.go",
+      "line": 29,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/provider.go#L29"
+    },
+    {
+      "id": "go-libs:workerpool:WithCompression",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "WithCompression",
+      "file": "telemetry/otlp/otlp.go",
+      "line": 153,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/otlp.go#L153"
+    },
+    {
+      "id": "go-libs:workerpool:WithEndpoint",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "WithEndpoint",
+      "file": "telemetry/otlp/otlp.go",
+      "line": 116,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/otlp.go#L116"
+    },
+    {
+      "id": "go-libs:workerpool:WithEnvLookup",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "WithEnvLookup",
+      "file": "telemetry/otlp/otlp.go",
+      "line": 217,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/otlp.go#L217"
+    },
+    {
+      "id": "go-libs:workerpool:WithEnvironment",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "WithEnvironment",
+      "file": "telemetry/otlp/otlp.go",
+      "line": 106,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/otlp.go#L106"
+    },
+    {
+      "id": "go-libs:workerpool:WithGzip",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "WithGzip",
+      "file": "telemetry/otlp/otlp.go",
+      "line": 164,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/otlp.go#L164"
+    },
+    {
+      "id": "go-libs:workerpool:WithHTTPClient",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "WithHTTPClient",
+      "file": "telemetry/otlp/otlp.go",
+      "line": 179,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/otlp.go#L179"
+    },
+    {
+      "id": "go-libs:workerpool:WithHeaders",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "WithHeaders",
+      "file": "telemetry/otlp/otlp.go",
+      "line": 123,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/otlp.go#L123"
+    },
+    {
+      "id": "go-libs:workerpool:WithInsecure",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "WithInsecure",
+      "file": "telemetry/otlp/otlp.go",
+      "line": 119,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/otlp.go#L119"
+    },
+    {
       "id": "go-libs:workerpool:WithLogger",
       "repo": "go-libs",
       "package": "workerpool",
@@ -15023,6 +15212,24 @@
       "file": "workerpool/workerpool.go",
       "line": 35,
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/workerpool/workerpool.go#L35"
+    },
+    {
+      "id": "go-libs:workerpool:WithMetricInterval",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "WithMetricInterval",
+      "file": "telemetry/otlp/otlp.go",
+      "line": 207,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/otlp.go#L207"
+    },
+    {
+      "id": "go-libs:workerpool:WithMetricReader",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "WithMetricReader",
+      "file": "telemetry/otlp/otlp.go",
+      "line": 237,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/otlp.go#L237"
     },
     {
       "id": "go-libs:workerpool:WithMetrics",
@@ -15041,6 +15248,78 @@
       "file": "workerpool/workerpool.go",
       "line": 42,
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/workerpool/workerpool.go#L42"
+    },
+    {
+      "id": "go-libs:workerpool:WithPropagator",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "WithPropagator",
+      "file": "telemetry/otlp/otlp.go",
+      "line": 188,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/otlp.go#L188"
+    },
+    {
+      "id": "go-libs:workerpool:WithResourceAttributes",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "WithResourceAttributes",
+      "file": "telemetry/otlp/otlp.go",
+      "line": 109,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/otlp.go#L109"
+    },
+    {
+      "id": "go-libs:workerpool:WithSampler",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "WithSampler",
+      "file": "telemetry/otlp/otlp.go",
+      "line": 197,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/otlp.go#L197"
+    },
+    {
+      "id": "go-libs:workerpool:WithServiceName",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "WithServiceName",
+      "file": "telemetry/otlp/otlp.go",
+      "line": 99,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/otlp.go#L99"
+    },
+    {
+      "id": "go-libs:workerpool:WithServiceVersion",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "WithServiceVersion",
+      "file": "telemetry/otlp/otlp.go",
+      "line": 102,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/otlp.go#L102"
+    },
+    {
+      "id": "go-libs:workerpool:WithSpanExporter",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "WithSpanExporter",
+      "file": "telemetry/otlp/otlp.go",
+      "line": 227,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/otlp.go#L227"
+    },
+    {
+      "id": "go-libs:workerpool:WithTLSConfig",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "WithTLSConfig",
+      "file": "telemetry/otlp/otlp.go",
+      "line": 168,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/otlp.go#L168"
+    },
+    {
+      "id": "go-libs:workerpool:WithTimeout",
+      "repo": "go-libs",
+      "package": "workerpool",
+      "name": "WithTimeout",
+      "file": "telemetry/otlp/otlp.go",
+      "line": 143,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/telemetry/otlp/otlp.go#L143"
     },
     {
       "id": "go-fintech-india:.:Abs",
@@ -16983,8 +17262,8 @@
       "package": "audit",
       "name": "*MemoryStore.Append",
       "file": "audit/store.go",
-      "line": 45,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L45"
+      "line": 58,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L58"
     },
     {
       "id": "go-app-kit:audit:*MemoryStore.Events",
@@ -16992,8 +17271,8 @@
       "package": "audit",
       "name": "*MemoryStore.Events",
       "file": "audit/store.go",
-      "line": 73,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L73"
+      "line": 86,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L86"
     },
     {
       "id": "go-app-kit:audit:*MemoryStore.EventsByTenant",
@@ -17001,8 +17280,8 @@
       "package": "audit",
       "name": "*MemoryStore.EventsByTenant",
       "file": "audit/store.go",
-      "line": 85,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L85"
+      "line": 98,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L98"
     },
     {
       "id": "go-app-kit:audit:*MemoryStore.LastHash",
@@ -17010,35 +17289,8 @@
       "package": "audit",
       "name": "*MemoryStore.LastHash",
       "file": "audit/store.go",
-      "line": 62,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L62"
-    },
-    {
-      "id": "go-app-kit:audit:*pgRecorder.Close",
-      "repo": "go-app-kit",
-      "package": "audit",
-      "name": "*pgRecorder.Close",
-      "file": "audit/audit.go",
-      "line": 499,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L499"
-    },
-    {
-      "id": "go-app-kit:audit:*pgRecorder.Record",
-      "repo": "go-app-kit",
-      "package": "audit",
-      "name": "*pgRecorder.Record",
-      "file": "audit/audit.go",
-      "line": 375,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L375"
-    },
-    {
-      "id": "go-app-kit:audit:*pgRecorder.RecordAsync",
-      "repo": "go-app-kit",
-      "package": "audit",
-      "name": "*pgRecorder.RecordAsync",
-      "file": "audit/audit.go",
-      "line": 494,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L494"
+      "line": 75,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L75"
     },
     {
       "id": "go-app-kit:audit:*storeRecorder.Close",
@@ -17046,8 +17298,8 @@
       "package": "audit",
       "name": "*storeRecorder.Close",
       "file": "audit/store.go",
-      "line": 328,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L328"
+      "line": 420,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L420"
     },
     {
       "id": "go-app-kit:audit:*storeRecorder.Record",
@@ -17055,8 +17307,8 @@
       "package": "audit",
       "name": "*storeRecorder.Record",
       "file": "audit/store.go",
-      "line": 261,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L261"
+      "line": 393,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L393"
     },
     {
       "id": "go-app-kit:audit:*storeRecorder.RecordAsync",
@@ -17064,8 +17316,8 @@
       "package": "audit",
       "name": "*storeRecorder.RecordAsync",
       "file": "audit/store.go",
-      "line": 323,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L323"
+      "line": 415,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L415"
     },
     {
       "id": "go-app-kit:audit:Actor",
@@ -17073,8 +17325,8 @@
       "package": "audit",
       "name": "Actor",
       "file": "audit/audit.go",
-      "line": 50,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L50"
+      "line": 40,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L40"
     },
     {
       "id": "go-app-kit:audit:ActorFromContext",
@@ -17082,8 +17334,17 @@
       "package": "audit",
       "name": "ActorFromContext",
       "file": "audit/audit.go",
-      "line": 64,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L64"
+      "line": 54,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L54"
+    },
+    {
+      "id": "go-app-kit:audit:ChainLocker",
+      "repo": "go-app-kit",
+      "package": "audit",
+      "name": "ChainLocker",
+      "file": "audit/store.go",
+      "line": 36,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L36"
     },
     {
       "id": "go-app-kit:audit:ChainVerification",
@@ -17091,8 +17352,8 @@
       "package": "audit",
       "name": "ChainVerification",
       "file": "audit/verify.go",
-      "line": 40,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L40"
+      "line": 117,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L117"
     },
     {
       "id": "go-app-kit:audit:Comment",
@@ -17100,8 +17361,8 @@
       "package": "audit",
       "name": "Comment",
       "file": "audit/audit.go",
-      "line": 76,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L76"
+      "line": 66,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L66"
     },
     {
       "id": "go-app-kit:audit:ComputeDiff",
@@ -17109,8 +17370,8 @@
       "package": "audit",
       "name": "ComputeDiff",
       "file": "audit/audit.go",
-      "line": 128,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L128"
+      "line": 118,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L118"
     },
     {
       "id": "go-app-kit:audit:ComputeHash",
@@ -17118,8 +17379,17 @@
       "package": "audit",
       "name": "ComputeHash",
       "file": "audit/audit.go",
-      "line": 112,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L112"
+      "line": 102,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L102"
+    },
+    {
+      "id": "go-app-kit:audit:ComputeHashForVersion",
+      "repo": "go-app-kit",
+      "package": "audit",
+      "name": "ComputeHashForVersion",
+      "file": "audit/verify.go",
+      "line": 402,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L402"
     },
     {
       "id": "go-app-kit:audit:ComputeHashV2",
@@ -17127,17 +17397,8 @@
       "package": "audit",
       "name": "ComputeHashV2",
       "file": "audit/verify.go",
-      "line": 84,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L84"
-    },
-    {
-      "id": "go-app-kit:audit:Config",
-      "repo": "go-app-kit",
-      "package": "audit",
-      "name": "Config",
-      "file": "audit/audit.go",
-      "line": 230,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L230"
+      "line": 203,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L203"
     },
     {
       "id": "go-app-kit:audit:ContextWithActor",
@@ -17145,17 +17406,8 @@
       "package": "audit",
       "name": "ContextWithActor",
       "file": "audit/audit.go",
-      "line": 59,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L59"
-    },
-    {
-      "id": "go-app-kit:audit:DBOperator",
-      "repo": "go-app-kit",
-      "package": "audit",
-      "name": "DBOperator",
-      "file": "audit/audit.go",
-      "line": 41,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L41"
+      "line": 49,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L49"
     },
     {
       "id": "go-app-kit:audit:DefaultSyncFallbackTimeout",
@@ -17163,8 +17415,8 @@
       "package": "audit",
       "name": "DefaultSyncFallbackTimeout",
       "file": "audit/audit.go",
-      "line": 201,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L201"
+      "line": 194,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L194"
     },
     {
       "id": "go-app-kit:audit:ErrEmptyHash",
@@ -17172,8 +17424,8 @@
       "package": "audit",
       "name": "ErrEmptyHash",
       "file": "audit/verify.go",
-      "line": 31,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L31"
+      "line": 42,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L42"
     },
     {
       "id": "go-app-kit:audit:ErrHashMismatch",
@@ -17181,8 +17433,17 @@
       "package": "audit",
       "name": "ErrHashMismatch",
       "file": "audit/verify.go",
-      "line": 35,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L35"
+      "line": 46,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L46"
+    },
+    {
+      "id": "go-app-kit:audit:ErrHashVersionDowngrade",
+      "repo": "go-app-kit",
+      "package": "audit",
+      "name": "ErrHashVersionDowngrade",
+      "file": "audit/verify.go",
+      "line": 50,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L50"
     },
     {
       "id": "go-app-kit:audit:ErrInvalidTableName",
@@ -17190,8 +17451,8 @@
       "package": "audit",
       "name": "ErrInvalidTableName",
       "file": "audit/audit.go",
-      "line": 23,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L23"
+      "line": 22,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L22"
     },
     {
       "id": "go-app-kit:audit:ErrMissingDB",
@@ -17199,8 +17460,8 @@
       "package": "audit",
       "name": "ErrMissingDB",
       "file": "audit/audit.go",
-      "line": 22,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L22"
+      "line": 20,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L20"
     },
     {
       "id": "go-app-kit:audit:ErrMissingStore",
@@ -17208,8 +17469,8 @@
       "package": "audit",
       "name": "ErrMissingStore",
       "file": "audit/store.go",
-      "line": 17,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L17"
+      "line": 18,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L18"
     },
     {
       "id": "go-app-kit:audit:ErrPrevHashMismatch",
@@ -17217,8 +17478,17 @@
       "package": "audit",
       "name": "ErrPrevHashMismatch",
       "file": "audit/verify.go",
-      "line": 33,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L33"
+      "line": 44,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L44"
+    },
+    {
+      "id": "go-app-kit:audit:ErrUnsupportedHashVersion",
+      "repo": "go-app-kit",
+      "package": "audit",
+      "name": "ErrUnsupportedHashVersion",
+      "file": "audit/verify.go",
+      "line": 48,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L48"
     },
     {
       "id": "go-app-kit:audit:Event",
@@ -17226,8 +17496,8 @@
       "package": "audit",
       "name": "Event",
       "file": "audit/audit.go",
-      "line": 94,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L94"
+      "line": 84,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L84"
     },
     {
       "id": "go-app-kit:audit:FieldDiff",
@@ -17235,8 +17505,17 @@
       "package": "audit",
       "name": "FieldDiff",
       "file": "audit/audit.go",
-      "line": 88,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L88"
+      "line": 78,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L78"
+    },
+    {
+      "id": "go-app-kit:audit:HashEpochV1ToV2",
+      "repo": "go-app-kit",
+      "package": "audit",
+      "name": "HashEpochV1ToV2",
+      "file": "audit/verify.go",
+      "line": 27,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L27"
     },
     {
       "id": "go-app-kit:audit:HashVersion",
@@ -17244,8 +17523,8 @@
       "package": "audit",
       "name": "HashVersion",
       "file": "audit/verify.go",
-      "line": 20,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L20"
+      "line": 31,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L31"
     },
     {
       "id": "go-app-kit:audit:HashVersionV1",
@@ -17253,8 +17532,8 @@
       "package": "audit",
       "name": "HashVersionV1",
       "file": "audit/verify.go",
-      "line": 24,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L24"
+      "line": 35,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L35"
     },
     {
       "id": "go-app-kit:audit:HashVersionV2",
@@ -17262,8 +17541,8 @@
       "package": "audit",
       "name": "HashVersionV2",
       "file": "audit/verify.go",
-      "line": 26,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L26"
+      "line": 37,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L37"
     },
     {
       "id": "go-app-kit:audit:MemoryStore",
@@ -17271,8 +17550,26 @@
       "package": "audit",
       "name": "MemoryStore",
       "file": "audit/store.go",
-      "line": 29,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L29"
+      "line": 42,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L42"
+    },
+    {
+      "id": "go-app-kit:audit:MetadataHashEpochKey",
+      "repo": "go-app-kit",
+      "package": "audit",
+      "name": "MetadataHashEpochKey",
+      "file": "audit/verify.go",
+      "line": 25,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L25"
+    },
+    {
+      "id": "go-app-kit:audit:MetadataHashVersionKey",
+      "repo": "go-app-kit",
+      "package": "audit",
+      "name": "MetadataHashVersionKey",
+      "file": "audit/verify.go",
+      "line": 22,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L22"
     },
     {
       "id": "go-app-kit:audit:NewEvent",
@@ -17280,8 +17577,8 @@
       "package": "audit",
       "name": "NewEvent",
       "file": "audit/audit.go",
-      "line": 154,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L154"
+      "line": 145,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L145"
     },
     {
       "id": "go-app-kit:audit:NewMemoryStore",
@@ -17289,17 +17586,8 @@
       "package": "audit",
       "name": "NewMemoryStore",
       "file": "audit/store.go",
-      "line": 38,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L38"
-    },
-    {
-      "id": "go-app-kit:audit:NewPGRecorder",
-      "repo": "go-app-kit",
-      "package": "audit",
-      "name": "NewPGRecorder",
-      "file": "audit/audit.go",
-      "line": 258,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L258"
+      "line": 51,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L51"
     },
     {
       "id": "go-app-kit:audit:NewRecorder",
@@ -17307,17 +17595,8 @@
       "package": "audit",
       "name": "NewRecorder",
       "file": "audit/store.go",
-      "line": 228,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L228"
-    },
-    {
-      "id": "go-app-kit:audit:Option",
-      "repo": "go-app-kit",
-      "package": "audit",
-      "name": "Option",
-      "file": "audit/audit.go",
-      "line": 204,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L204"
+      "line": 254,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L254"
     },
     {
       "id": "go-app-kit:audit:PolicyBlock",
@@ -17325,8 +17604,8 @@
       "package": "audit",
       "name": "PolicyBlock",
       "file": "audit/audit.go",
-      "line": 194,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L194"
+      "line": 187,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L187"
     },
     {
       "id": "go-app-kit:audit:PolicyDrop",
@@ -17334,8 +17613,8 @@
       "package": "audit",
       "name": "PolicyDrop",
       "file": "audit/audit.go",
-      "line": 197,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L197"
+      "line": 190,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L190"
     },
     {
       "id": "go-app-kit:audit:PolicyFallbackSync",
@@ -17343,8 +17622,8 @@
       "package": "audit",
       "name": "PolicyFallbackSync",
       "file": "audit/audit.go",
-      "line": 191,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L191"
+      "line": 184,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L184"
     },
     {
       "id": "go-app-kit:audit:QueueFullPolicy",
@@ -17352,8 +17631,8 @@
       "package": "audit",
       "name": "QueueFullPolicy",
       "file": "audit/audit.go",
-      "line": 186,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L186"
+      "line": 179,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L179"
     },
     {
       "id": "go-app-kit:audit:Recorder",
@@ -17361,8 +17640,8 @@
       "package": "audit",
       "name": "Recorder",
       "file": "audit/audit.go",
-      "line": 179,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L179"
+      "line": 172,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L172"
     },
     {
       "id": "go-app-kit:audit:RecorderOption",
@@ -17370,8 +17649,8 @@
       "package": "audit",
       "name": "RecorderOption",
       "file": "audit/store.go",
-      "line": 147,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L147"
+      "line": 160,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L160"
     },
     {
       "id": "go-app-kit:audit:ResolveEventHashes",
@@ -17379,8 +17658,17 @@
       "package": "audit",
       "name": "ResolveEventHashes",
       "file": "audit/verify.go",
-      "line": 125,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L125"
+      "line": 248,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L248"
+    },
+    {
+      "id": "go-app-kit:audit:ResolveHashVersion",
+      "repo": "go-app-kit",
+      "package": "audit",
+      "name": "ResolveHashVersion",
+      "file": "audit/verify.go",
+      "line": 393,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L393"
     },
     {
       "id": "go-app-kit:audit:Store",
@@ -17388,8 +17676,8 @@
       "package": "audit",
       "name": "Store",
       "file": "audit/store.go",
-      "line": 22,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L22"
+      "line": 23,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L23"
     },
     {
       "id": "go-app-kit:audit:ValidateTableName",
@@ -17397,8 +17685,8 @@
       "package": "audit",
       "name": "ValidateTableName",
       "file": "audit/audit.go",
-      "line": 30,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L30"
+      "line": 29,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L29"
     },
     {
       "id": "go-app-kit:audit:VerifyChain",
@@ -17406,8 +17694,26 @@
       "package": "audit",
       "name": "VerifyChain",
       "file": "audit/verify.go",
-      "line": 207,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L207"
+      "line": 376,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L376"
+    },
+    {
+      "id": "go-app-kit:audit:VerifyChainAcrossEpochs",
+      "repo": "go-app-kit",
+      "package": "audit",
+      "name": "VerifyChainAcrossEpochs",
+      "file": "audit/verify.go",
+      "line": 415,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L415"
+    },
+    {
+      "id": "go-app-kit:audit:VerifyChainAcrossEpochsFrom",
+      "repo": "go-app-kit",
+      "package": "audit",
+      "name": "VerifyChainAcrossEpochsFrom",
+      "file": "audit/verify.go",
+      "line": 425,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L425"
     },
     {
       "id": "go-app-kit:audit:VerifyChainV2",
@@ -17415,8 +17721,8 @@
       "package": "audit",
       "name": "VerifyChainV2",
       "file": "audit/verify.go",
-      "line": 215,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L215"
+      "line": 384,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/verify.go#L384"
     },
     {
       "id": "go-app-kit:audit:WithComment",
@@ -17424,8 +17730,8 @@
       "package": "audit",
       "name": "WithComment",
       "file": "audit/audit.go",
-      "line": 71,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L71"
+      "line": 61,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L61"
     },
     {
       "id": "go-app-kit:audit:WithHashVersion",
@@ -17433,8 +17739,8 @@
       "package": "audit",
       "name": "WithHashVersion",
       "file": "audit/store.go",
-      "line": 204,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L204"
+      "line": 218,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L218"
     },
     {
       "id": "go-app-kit:audit:WithLogger",
@@ -17442,8 +17748,8 @@
       "package": "audit",
       "name": "WithLogger",
       "file": "audit/store.go",
-      "line": 177,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L177"
+      "line": 190,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L190"
     },
     {
       "id": "go-app-kit:audit:WithQueueFullPolicy",
@@ -17451,8 +17757,8 @@
       "package": "audit",
       "name": "WithQueueFullPolicy",
       "file": "audit/store.go",
-      "line": 186,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L186"
+      "line": 199,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L199"
     },
     {
       "id": "go-app-kit:audit:WithQueueSize",
@@ -17460,8 +17766,8 @@
       "package": "audit",
       "name": "WithQueueSize",
       "file": "audit/store.go",
-      "line": 168,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L168"
+      "line": 181,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L181"
     },
     {
       "id": "go-app-kit:audit:WithRecorderSyncFallbackTimeout",
@@ -17469,26 +17775,8 @@
       "package": "audit",
       "name": "WithRecorderSyncFallbackTimeout",
       "file": "audit/store.go",
-      "line": 195,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L195"
-    },
-    {
-      "id": "go-app-kit:audit:WithSyncFallbackTimeout",
-      "repo": "go-app-kit",
-      "package": "audit",
-      "name": "WithSyncFallbackTimeout",
-      "file": "audit/audit.go",
-      "line": 221,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L221"
-    },
-    {
-      "id": "go-app-kit:audit:WithTableName",
-      "repo": "go-app-kit",
-      "package": "audit",
-      "name": "WithTableName",
-      "file": "audit/audit.go",
-      "line": 209,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/audit.go#L209"
+      "line": 208,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L208"
     },
     {
       "id": "go-app-kit:audit:WithWorkers",
@@ -17496,8 +17784,8 @@
       "package": "audit",
       "name": "WithWorkers",
       "file": "audit/store.go",
-      "line": 159,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L159"
+      "line": 172,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/store.go#L172"
     },
     {
       "id": "go-app-kit:audit/pgstore:*Store.Append",
@@ -17505,8 +17793,8 @@
       "package": "audit/pgstore",
       "name": "*Store.Append",
       "file": "audit/pgstore/pgstore.go",
-      "line": 95,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L95"
+      "line": 181,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L181"
     },
     {
       "id": "go-app-kit:audit/pgstore:*Store.LastHash",
@@ -17514,8 +17802,17 @@
       "package": "audit/pgstore",
       "name": "*Store.LastHash",
       "file": "audit/pgstore/pgstore.go",
-      "line": 164,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L164"
+      "line": 250,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L250"
+    },
+    {
+      "id": "go-app-kit:audit/pgstore:*Store.LockTenant",
+      "repo": "go-app-kit",
+      "package": "audit/pgstore",
+      "name": "*Store.LockTenant",
+      "file": "audit/pgstore/pgstore.go",
+      "line": 144,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L144"
     },
     {
       "id": "go-app-kit:audit/pgstore:Config",
@@ -17523,14 +17820,41 @@
       "package": "audit/pgstore",
       "name": "Config",
       "file": "audit/pgstore/pgstore.go",
-      "line": 183,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L183"
+      "line": 301,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L301"
     },
     {
       "id": "go-app-kit:audit/pgstore:DBOperator",
       "repo": "go-app-kit",
       "package": "audit/pgstore",
       "name": "DBOperator",
+      "file": "audit/pgstore/pgstore.go",
+      "line": 24,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L24"
+    },
+    {
+      "id": "go-app-kit:audit/pgstore:DecodeDiff",
+      "repo": "go-app-kit",
+      "package": "audit/pgstore",
+      "name": "DecodeDiff",
+      "file": "audit/pgstore/pgstore.go",
+      "line": 287,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L287"
+    },
+    {
+      "id": "go-app-kit:audit/pgstore:DecodeJSONMap",
+      "repo": "go-app-kit",
+      "package": "audit/pgstore",
+      "name": "DecodeJSONMap",
+      "file": "audit/pgstore/pgstore.go",
+      "line": 271,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L271"
+    },
+    {
+      "id": "go-app-kit:audit/pgstore:ErrMissingDB",
+      "repo": "go-app-kit",
+      "package": "audit/pgstore",
+      "name": "ErrMissingDB",
       "file": "audit/pgstore/pgstore.go",
       "line": 20,
       "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L20"
@@ -17541,8 +17865,8 @@
       "package": "audit/pgstore",
       "name": "NewRecorder",
       "file": "audit/pgstore/pgstore.go",
-      "line": 195,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L195"
+      "line": 313,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L313"
     },
     {
       "id": "go-app-kit:audit/pgstore:NewStore",
@@ -17550,8 +17874,8 @@
       "package": "audit/pgstore",
       "name": "NewStore",
       "file": "audit/pgstore/pgstore.go",
-      "line": 53,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L53"
+      "line": 84,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L84"
     },
     {
       "id": "go-app-kit:audit/pgstore:Option",
@@ -17559,8 +17883,8 @@
       "package": "audit/pgstore",
       "name": "Option",
       "file": "audit/pgstore/pgstore.go",
-      "line": 26,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L26"
+      "line": 37,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L37"
     },
     {
       "id": "go-app-kit:audit/pgstore:Store",
@@ -17568,8 +17892,26 @@
       "package": "audit/pgstore",
       "name": "Store",
       "file": "audit/pgstore/pgstore.go",
-      "line": 41,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L41"
+      "line": 65,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L65"
+    },
+    {
+      "id": "go-app-kit:audit/pgstore:TxBeginner",
+      "repo": "go-app-kit",
+      "package": "audit/pgstore",
+      "name": "TxBeginner",
+      "file": "audit/pgstore/pgstore.go",
+      "line": 32,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L32"
+    },
+    {
+      "id": "go-app-kit:audit/pgstore:WithAdvisoryLock",
+      "repo": "go-app-kit",
+      "package": "audit/pgstore",
+      "name": "WithAdvisoryLock",
+      "file": "audit/pgstore/pgstore.go",
+      "line": 56,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L56"
     },
     {
       "id": "go-app-kit:audit/pgstore:WithTableName",
@@ -17577,8 +17919,8 @@
       "package": "audit/pgstore",
       "name": "WithTableName",
       "file": "audit/pgstore/pgstore.go",
-      "line": 30,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L30"
+      "line": 41,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/audit/pgstore/pgstore.go#L41"
     },
     {
       "id": "go-app-kit:avscan:*ClamAVScanner.Ping",
@@ -18468,8 +18810,8 @@
       "package": "examples/invoice_service",
       "name": "*InvoiceService.ExportInvoicesCSV",
       "file": "examples/invoice_service/service.go",
-      "line": 309,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/examples/invoice_service/service.go#L309"
+      "line": 355,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/examples/invoice_service/service.go#L355"
     },
     {
       "id": "go-app-kit:examples/invoice_service:*InvoiceService.ProcessInvoice",
@@ -18477,8 +18819,8 @@
       "package": "examples/invoice_service",
       "name": "*InvoiceService.ProcessInvoice",
       "file": "examples/invoice_service/service.go",
-      "line": 101,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/examples/invoice_service/service.go#L101"
+      "line": 294,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/examples/invoice_service/service.go#L294"
     },
     {
       "id": "go-app-kit:examples/invoice_service:InvoiceItem",
@@ -18486,8 +18828,8 @@
       "package": "examples/invoice_service",
       "name": "InvoiceItem",
       "file": "examples/invoice_service/service.go",
-      "line": 20,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/examples/invoice_service/service.go#L20"
+      "line": 27,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/examples/invoice_service/service.go#L27"
     },
     {
       "id": "go-app-kit:examples/invoice_service:InvoiceRequest",
@@ -18495,8 +18837,8 @@
       "package": "examples/invoice_service",
       "name": "InvoiceRequest",
       "file": "examples/invoice_service/service.go",
-      "line": 35,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/examples/invoice_service/service.go#L35"
+      "line": 42,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/examples/invoice_service/service.go#L42"
     },
     {
       "id": "go-app-kit:examples/invoice_service:InvoiceService",
@@ -18504,8 +18846,8 @@
       "package": "examples/invoice_service",
       "name": "InvoiceService",
       "file": "examples/invoice_service/service.go",
-      "line": 55,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/examples/invoice_service/service.go#L55"
+      "line": 62,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/examples/invoice_service/service.go#L62"
     },
     {
       "id": "go-app-kit:examples/invoice_service:NewInvoiceService",
@@ -18513,8 +18855,17 @@
       "package": "examples/invoice_service",
       "name": "NewInvoiceService",
       "file": "examples/invoice_service/service.go",
-      "line": 63,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/examples/invoice_service/service.go#L63"
+      "line": 70,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/examples/invoice_service/service.go#L70"
+    },
+    {
+      "id": "go-app-kit:examples/invoice_service:OutboxStore",
+      "repo": "go-app-kit",
+      "package": "examples/invoice_service",
+      "name": "OutboxStore",
+      "file": "examples/invoice_service/service.go",
+      "line": 21,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/examples/invoice_service/service.go#L21"
     },
     {
       "id": "go-app-kit:expirywatch:Alert",
@@ -18846,8 +19197,26 @@
       "package": "linkpreview",
       "name": "*HTTPFetcher.Fetch",
       "file": "linkpreview/linkpreview.go",
-      "line": 337,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L337"
+      "line": 405,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L405"
+    },
+    {
+      "id": "go-app-kit:linkpreview:*unsafeURLError.Error",
+      "repo": "go-app-kit",
+      "package": "linkpreview",
+      "name": "*unsafeURLError.Error",
+      "file": "linkpreview/linkpreview.go",
+      "line": 75,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L75"
+    },
+    {
+      "id": "go-app-kit:linkpreview:*unsafeURLError.Unwrap",
+      "repo": "go-app-kit",
+      "package": "linkpreview",
+      "name": "*unsafeURLError.Unwrap",
+      "file": "linkpreview/linkpreview.go",
+      "line": 79,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L79"
     },
     {
       "id": "go-app-kit:linkpreview:DefaultMaxBodyBytes",
@@ -18904,13 +19273,40 @@
       "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L32"
     },
     {
+      "id": "go-app-kit:linkpreview:ErrBlockedIP",
+      "repo": "go-app-kit",
+      "package": "linkpreview",
+      "name": "ErrBlockedIP",
+      "file": "linkpreview/linkpreview.go",
+      "line": 51,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L51"
+    },
+    {
+      "id": "go-app-kit:linkpreview:ErrEmptyURL",
+      "repo": "go-app-kit",
+      "package": "linkpreview",
+      "name": "ErrEmptyURL",
+      "file": "linkpreview/linkpreview.go",
+      "line": 39,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L39"
+    },
+    {
       "id": "go-app-kit:linkpreview:ErrHTTPStatus",
       "repo": "go-app-kit",
       "package": "linkpreview",
       "name": "ErrHTTPStatus",
       "file": "linkpreview/linkpreview.go",
-      "line": 41,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L41"
+      "line": 62,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L62"
+    },
+    {
+      "id": "go-app-kit:linkpreview:ErrHostNotAllowed",
+      "repo": "go-app-kit",
+      "package": "linkpreview",
+      "name": "ErrHostNotAllowed",
+      "file": "linkpreview/linkpreview.go",
+      "line": 49,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L49"
     },
     {
       "id": "go-app-kit:linkpreview:ErrInvalidConfig",
@@ -18918,8 +19314,53 @@
       "package": "linkpreview",
       "name": "ErrInvalidConfig",
       "file": "linkpreview/linkpreview.go",
+      "line": 64,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L64"
+    },
+    {
+      "id": "go-app-kit:linkpreview:ErrInvalidURL",
+      "repo": "go-app-kit",
+      "package": "linkpreview",
+      "name": "ErrInvalidURL",
+      "file": "linkpreview/linkpreview.go",
       "line": 43,
       "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L43"
+    },
+    {
+      "id": "go-app-kit:linkpreview:ErrResolutionFailed",
+      "repo": "go-app-kit",
+      "package": "linkpreview",
+      "name": "ErrResolutionFailed",
+      "file": "linkpreview/linkpreview.go",
+      "line": 54,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L54"
+    },
+    {
+      "id": "go-app-kit:linkpreview:ErrSchemeNotAllowed",
+      "repo": "go-app-kit",
+      "package": "linkpreview",
+      "name": "ErrSchemeNotAllowed",
+      "file": "linkpreview/linkpreview.go",
+      "line": 45,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L45"
+    },
+    {
+      "id": "go-app-kit:linkpreview:ErrTooManyRedirects",
+      "repo": "go-app-kit",
+      "package": "linkpreview",
+      "name": "ErrTooManyRedirects",
+      "file": "linkpreview/linkpreview.go",
+      "line": 56,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L56"
+    },
+    {
+      "id": "go-app-kit:linkpreview:ErrURLTooLong",
+      "repo": "go-app-kit",
+      "package": "linkpreview",
+      "name": "ErrURLTooLong",
+      "file": "linkpreview/linkpreview.go",
+      "line": 41,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L41"
     },
     {
       "id": "go-app-kit:linkpreview:ErrUnsafeURL",
@@ -18931,13 +19372,31 @@
       "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L37"
     },
     {
+      "id": "go-app-kit:linkpreview:ErrUnsupportedContentEncoding",
+      "repo": "go-app-kit",
+      "package": "linkpreview",
+      "name": "ErrUnsupportedContentEncoding",
+      "file": "linkpreview/linkpreview.go",
+      "line": 60,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L60"
+    },
+    {
       "id": "go-app-kit:linkpreview:ErrUnsupportedContentType",
       "repo": "go-app-kit",
       "package": "linkpreview",
       "name": "ErrUnsupportedContentType",
       "file": "linkpreview/linkpreview.go",
-      "line": 39,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L39"
+      "line": 58,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L58"
+    },
+    {
+      "id": "go-app-kit:linkpreview:ErrUserInfoNotAllowed",
+      "repo": "go-app-kit",
+      "package": "linkpreview",
+      "name": "ErrUserInfoNotAllowed",
+      "file": "linkpreview/linkpreview.go",
+      "line": 47,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L47"
     },
     {
       "id": "go-app-kit:linkpreview:Fetcher",
@@ -18945,8 +19404,8 @@
       "package": "linkpreview",
       "name": "Fetcher",
       "file": "linkpreview/linkpreview.go",
-      "line": 49,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L49"
+      "line": 117,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L117"
     },
     {
       "id": "go-app-kit:linkpreview:HTTPFetcher",
@@ -18954,8 +19413,8 @@
       "package": "linkpreview",
       "name": "HTTPFetcher",
       "file": "linkpreview/linkpreview.go",
-      "line": 168,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L168"
+      "line": 236,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L236"
     },
     {
       "id": "go-app-kit:linkpreview:NewFetcher",
@@ -18963,8 +19422,8 @@
       "package": "linkpreview",
       "name": "NewFetcher",
       "file": "linkpreview/linkpreview.go",
-      "line": 181,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L181"
+      "line": 249,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L249"
     },
     {
       "id": "go-app-kit:linkpreview:Option",
@@ -18972,8 +19431,8 @@
       "package": "linkpreview",
       "name": "Option",
       "file": "linkpreview/linkpreview.go",
-      "line": 66,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L66"
+      "line": 134,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L134"
     },
     {
       "id": "go-app-kit:linkpreview:Preview",
@@ -18981,8 +19440,8 @@
       "package": "linkpreview",
       "name": "Preview",
       "file": "linkpreview/linkpreview.go",
-      "line": 54,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L54"
+      "line": 122,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L122"
     },
     {
       "id": "go-app-kit:linkpreview:WithAllowedContentTypes",
@@ -18990,8 +19449,8 @@
       "package": "linkpreview",
       "name": "WithAllowedContentTypes",
       "file": "linkpreview/linkpreview.go",
-      "line": 153,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L153"
+      "line": 221,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L221"
     },
     {
       "id": "go-app-kit:linkpreview:WithHTTPClient",
@@ -18999,8 +19458,8 @@
       "package": "linkpreview",
       "name": "WithHTTPClient",
       "file": "linkpreview/linkpreview.go",
-      "line": 99,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L99"
+      "line": 167,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L167"
     },
     {
       "id": "go-app-kit:linkpreview:WithMaxBodyBytes",
@@ -19008,8 +19467,8 @@
       "package": "linkpreview",
       "name": "WithMaxBodyBytes",
       "file": "linkpreview/linkpreview.go",
-      "line": 124,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L124"
+      "line": 192,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L192"
     },
     {
       "id": "go-app-kit:linkpreview:WithMaxDescriptionLength",
@@ -19017,8 +19476,8 @@
       "package": "linkpreview",
       "name": "WithMaxDescriptionLength",
       "file": "linkpreview/linkpreview.go",
-      "line": 138,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L138"
+      "line": 206,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L206"
     },
     {
       "id": "go-app-kit:linkpreview:WithMaxRedirects",
@@ -19026,8 +19485,8 @@
       "package": "linkpreview",
       "name": "WithMaxRedirects",
       "file": "linkpreview/linkpreview.go",
-      "line": 160,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L160"
+      "line": 228,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L228"
     },
     {
       "id": "go-app-kit:linkpreview:WithMaxTitleLength",
@@ -19035,8 +19494,8 @@
       "package": "linkpreview",
       "name": "WithMaxTitleLength",
       "file": "linkpreview/linkpreview.go",
-      "line": 131,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L131"
+      "line": 199,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L199"
     },
     {
       "id": "go-app-kit:linkpreview:WithTimeout",
@@ -19044,8 +19503,8 @@
       "package": "linkpreview",
       "name": "WithTimeout",
       "file": "linkpreview/linkpreview.go",
-      "line": 116,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L116"
+      "line": 184,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L184"
     },
     {
       "id": "go-app-kit:linkpreview:WithURLGuardOptions",
@@ -19053,8 +19512,8 @@
       "package": "linkpreview",
       "name": "WithURLGuardOptions",
       "file": "linkpreview/linkpreview.go",
-      "line": 107,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L107"
+      "line": 175,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L175"
     },
     {
       "id": "go-app-kit:linkpreview:WithUserAgent",
@@ -19062,8 +19521,8 @@
       "package": "linkpreview",
       "name": "WithUserAgent",
       "file": "linkpreview/linkpreview.go",
-      "line": 145,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L145"
+      "line": 213,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L213"
     },
     {
       "id": "go-app-kit:mongo:*AuditStore.Append",
@@ -21456,8 +21915,8 @@
       "package": "outbox",
       "name": "*MemoryStore.Events",
       "file": "outbox/memory_store.go",
-      "line": 268,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L268"
+      "line": 253,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L253"
     },
     {
       "id": "go-app-kit:outbox:*MemoryStore.FetchPendingBatch",
@@ -21465,8 +21924,8 @@
       "package": "outbox",
       "name": "*MemoryStore.FetchPendingBatch",
       "file": "outbox/memory_store.go",
-      "line": 135,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L135"
+      "line": 120,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L120"
     },
     {
       "id": "go-app-kit:outbox:*MemoryStore.MarkFailed",
@@ -21474,8 +21933,8 @@
       "package": "outbox",
       "name": "*MemoryStore.MarkFailed",
       "file": "outbox/memory_store.go",
-      "line": 219,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L219"
+      "line": 204,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L204"
     },
     {
       "id": "go-app-kit:outbox:*MemoryStore.MarkPublished",
@@ -21483,8 +21942,8 @@
       "package": "outbox",
       "name": "*MemoryStore.MarkPublished",
       "file": "outbox/memory_store.go",
-      "line": 197,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L197"
+      "line": 182,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L182"
     },
     {
       "id": "go-app-kit:outbox:*MemoryStore.Reschedule",
@@ -21492,8 +21951,8 @@
       "package": "outbox",
       "name": "*MemoryStore.Reschedule",
       "file": "outbox/memory_store.go",
-      "line": 246,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L246"
+      "line": 231,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L231"
     },
     {
       "id": "go-app-kit:outbox:*NonRetryableError.Error",
@@ -21537,8 +21996,8 @@
       "package": "outbox",
       "name": "*Relay.ProcessBatch",
       "file": "outbox/relay.go",
-      "line": 179,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L179"
+      "line": 175,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L175"
     },
     {
       "id": "go-app-kit:outbox:*Relay.Start",
@@ -21546,53 +22005,8 @@
       "package": "outbox",
       "name": "*Relay.Start",
       "file": "outbox/relay.go",
-      "line": 238,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L238"
-    },
-    {
-      "id": "go-app-kit:outbox:*pgStore.FetchPendingBatch",
-      "repo": "go-app-kit",
-      "package": "outbox",
-      "name": "*pgStore.FetchPendingBatch",
-      "file": "outbox/store.go",
-      "line": 233,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L233"
-    },
-    {
-      "id": "go-app-kit:outbox:*pgStore.Insert",
-      "repo": "go-app-kit",
-      "package": "outbox",
-      "name": "*pgStore.Insert",
-      "file": "outbox/store.go",
-      "line": 196,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L196"
-    },
-    {
-      "id": "go-app-kit:outbox:*pgStore.MarkFailed",
-      "repo": "go-app-kit",
-      "package": "outbox",
-      "name": "*pgStore.MarkFailed",
-      "file": "outbox/store.go",
-      "line": 317,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L317"
-    },
-    {
-      "id": "go-app-kit:outbox:*pgStore.MarkPublished",
-      "repo": "go-app-kit",
-      "package": "outbox",
-      "name": "*pgStore.MarkPublished",
-      "file": "outbox/store.go",
-      "line": 311,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L311"
-    },
-    {
-      "id": "go-app-kit:outbox:*pgStore.Reschedule",
-      "repo": "go-app-kit",
-      "package": "outbox",
-      "name": "*pgStore.Reschedule",
-      "file": "outbox/store.go",
-      "line": 326,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L326"
+      "line": 234,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L234"
     },
     {
       "id": "go-app-kit:outbox:AsDeferUntil",
@@ -21613,15 +22027,6 @@
       "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/retry.go#L14"
     },
     {
-      "id": "go-app-kit:outbox:DBOperator",
-      "repo": "go-app-kit",
-      "package": "outbox",
-      "name": "DBOperator",
-      "file": "outbox/store.go",
-      "line": 34,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L34"
-    },
-    {
       "id": "go-app-kit:outbox:DeferError",
       "repo": "go-app-kit",
       "package": "outbox",
@@ -21640,31 +22045,13 @@
       "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/retry.go#L75"
     },
     {
-      "id": "go-app-kit:outbox:Dialect",
-      "repo": "go-app-kit",
-      "package": "outbox",
-      "name": "Dialect",
-      "file": "outbox/store.go",
-      "line": 41,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L41"
-    },
-    {
-      "id": "go-app-kit:outbox:DialectPostgres",
-      "repo": "go-app-kit",
-      "package": "outbox",
-      "name": "DialectPostgres",
-      "file": "outbox/store.go",
-      "line": 44,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L44"
-    },
-    {
       "id": "go-app-kit:outbox:Enqueuer",
       "repo": "go-app-kit",
       "package": "outbox",
       "name": "Enqueuer",
       "file": "outbox/store.go",
-      "line": 93,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L93"
+      "line": 42,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L42"
     },
     {
       "id": "go-app-kit:outbox:ErrDeferred",
@@ -21690,8 +22077,8 @@
       "package": "outbox",
       "name": "ErrInvalidTableName",
       "file": "outbox/store.go",
-      "line": 18,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L18"
+      "line": 16,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L16"
     },
     {
       "id": "go-app-kit:outbox:ErrLeaseExpired",
@@ -21699,8 +22086,8 @@
       "package": "outbox",
       "name": "ErrLeaseExpired",
       "file": "outbox/store.go",
-      "line": 22,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L22"
+      "line": 20,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L20"
     },
     {
       "id": "go-app-kit:outbox:ErrMissingPublisher",
@@ -21802,22 +22189,13 @@
       "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L49"
     },
     {
-      "id": "go-app-kit:outbox:NewPGStore",
-      "repo": "go-app-kit",
-      "package": "outbox",
-      "name": "NewPGStore",
-      "file": "outbox/store.go",
-      "line": 129,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L129"
-    },
-    {
       "id": "go-app-kit:outbox:NewRelay",
       "repo": "go-app-kit",
       "package": "outbox",
       "name": "NewRelay",
       "file": "outbox/relay.go",
-      "line": 96,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L96"
+      "line": 92,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L92"
     },
     {
       "id": "go-app-kit:outbox:NonRetryableError",
@@ -21827,6 +22205,15 @@
       "file": "outbox/retry.go",
       "line": 97,
       "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/retry.go#L97"
+    },
+    {
+      "id": "go-app-kit:outbox:NormalizeEvent",
+      "repo": "go-app-kit",
+      "package": "outbox",
+      "name": "NormalizeEvent",
+      "file": "outbox/event.go",
+      "line": 100,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/event.go#L100"
     },
     {
       "id": "go-app-kit:outbox:Publisher",
@@ -21861,8 +22248,8 @@
       "package": "outbox",
       "name": "Relay",
       "file": "outbox/relay.go",
-      "line": 48,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L48"
+      "line": 47,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L47"
     },
     {
       "id": "go-app-kit:outbox:RelayConfig",
@@ -21879,8 +22266,8 @@
       "package": "outbox",
       "name": "RelayStore",
       "file": "outbox/store.go",
-      "line": 85,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L85"
+      "line": 34,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L34"
     },
     {
       "id": "go-app-kit:outbox:Rescheduler",
@@ -21888,8 +22275,8 @@
       "package": "outbox",
       "name": "Rescheduler",
       "file": "outbox/store.go",
-      "line": 99,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L99"
+      "line": 48,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L48"
     },
     {
       "id": "go-app-kit:outbox:Status",
@@ -21955,49 +22342,13 @@
       "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/event.go#L17"
     },
     {
-      "id": "go-app-kit:outbox:Store",
-      "repo": "go-app-kit",
-      "package": "outbox",
-      "name": "Store",
-      "file": "outbox/store.go",
-      "line": 105,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L105"
-    },
-    {
-      "id": "go-app-kit:outbox:StoreOption",
-      "repo": "go-app-kit",
-      "package": "outbox",
-      "name": "StoreOption",
-      "file": "outbox/store.go",
-      "line": 48,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L48"
-    },
-    {
       "id": "go-app-kit:outbox:ValidateTableName",
       "repo": "go-app-kit",
       "package": "outbox",
       "name": "ValidateTableName",
       "file": "outbox/store.go",
-      "line": 26,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L26"
-    },
-    {
-      "id": "go-app-kit:outbox:WithDialect",
-      "repo": "go-app-kit",
-      "package": "outbox",
-      "name": "WithDialect",
-      "file": "outbox/store.go",
-      "line": 51,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L51"
-    },
-    {
-      "id": "go-app-kit:outbox:WithLeaseDuration",
-      "repo": "go-app-kit",
-      "package": "outbox",
-      "name": "WithLeaseDuration",
-      "file": "outbox/store.go",
-      "line": 72,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L72"
+      "line": 24,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L24"
     },
     {
       "id": "go-app-kit:outbox:WithMemoryClock",
@@ -22018,22 +22369,13 @@
       "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L16"
     },
     {
-      "id": "go-app-kit:outbox:WithTableName",
-      "repo": "go-app-kit",
-      "package": "outbox",
-      "name": "WithTableName",
-      "file": "outbox/store.go",
-      "line": 60,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/store.go#L60"
-    },
-    {
       "id": "go-app-kit:outbox/pgstore:*Store.Enqueue",
       "repo": "go-app-kit",
       "package": "outbox/pgstore",
       "name": "*Store.Enqueue",
       "file": "outbox/pgstore/pgstore.go",
-      "line": 201,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L201"
+      "line": 251,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L251"
     },
     {
       "id": "go-app-kit:outbox/pgstore:*Store.FetchPendingBatch",
@@ -22041,8 +22383,8 @@
       "package": "outbox/pgstore",
       "name": "*Store.FetchPendingBatch",
       "file": "outbox/pgstore/pgstore.go",
-      "line": 262,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L262"
+      "line": 316,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L316"
     },
     {
       "id": "go-app-kit:outbox/pgstore:*Store.Insert",
@@ -22050,8 +22392,8 @@
       "package": "outbox/pgstore",
       "name": "*Store.Insert",
       "file": "outbox/pgstore/pgstore.go",
-      "line": 208,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L208"
+      "line": 259,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L259"
     },
     {
       "id": "go-app-kit:outbox/pgstore:*Store.MarkFailed",
@@ -22059,8 +22401,8 @@
       "package": "outbox/pgstore",
       "name": "*Store.MarkFailed",
       "file": "outbox/pgstore/pgstore.go",
-      "line": 347,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L347"
+      "line": 395,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L395"
     },
     {
       "id": "go-app-kit:outbox/pgstore:*Store.MarkPublished",
@@ -22068,8 +22410,8 @@
       "package": "outbox/pgstore",
       "name": "*Store.MarkPublished",
       "file": "outbox/pgstore/pgstore.go",
-      "line": 319,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L319"
+      "line": 368,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L368"
     },
     {
       "id": "go-app-kit:outbox/pgstore:*Store.Reschedule",
@@ -22077,8 +22419,8 @@
       "package": "outbox/pgstore",
       "name": "*Store.Reschedule",
       "file": "outbox/pgstore/pgstore.go",
-      "line": 367,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L367"
+      "line": 418,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L418"
     },
     {
       "id": "go-app-kit:outbox/pgstore:DBOperator",
@@ -22086,8 +22428,17 @@
       "package": "outbox/pgstore",
       "name": "DBOperator",
       "file": "outbox/pgstore/pgstore.go",
-      "line": 19,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L19"
+      "line": 24,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L24"
+    },
+    {
+      "id": "go-app-kit:outbox/pgstore:ErrDedupeKeyDisabled",
+      "repo": "go-app-kit",
+      "package": "outbox/pgstore",
+      "name": "ErrDedupeKeyDisabled",
+      "file": "outbox/pgstore/pgstore.go",
+      "line": 20,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L20"
     },
     {
       "id": "go-app-kit:outbox/pgstore:ErrMissingDB",
@@ -22095,8 +22446,8 @@
       "package": "outbox/pgstore",
       "name": "ErrMissingDB",
       "file": "outbox/pgstore/pgstore.go",
-      "line": 16,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L16"
+      "line": 17,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L17"
     },
     {
       "id": "go-app-kit:outbox/pgstore:NewStore",
@@ -22104,8 +22455,8 @@
       "package": "outbox/pgstore",
       "name": "NewStore",
       "file": "outbox/pgstore/pgstore.go",
-      "line": 88,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L88"
+      "line": 100,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L100"
     },
     {
       "id": "go-app-kit:outbox/pgstore:Option",
@@ -22113,8 +22464,8 @@
       "package": "outbox/pgstore",
       "name": "Option",
       "file": "outbox/pgstore/pgstore.go",
-      "line": 26,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L26"
+      "line": 31,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L31"
     },
     {
       "id": "go-app-kit:outbox/pgstore:Store",
@@ -22122,8 +22473,8 @@
       "package": "outbox/pgstore",
       "name": "Store",
       "file": "outbox/pgstore/pgstore.go",
-      "line": 61,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L61"
+      "line": 84,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L84"
     },
     {
       "id": "go-app-kit:outbox/pgstore:WithDedupeKeySupport",
@@ -22131,8 +22482,8 @@
       "package": "outbox/pgstore",
       "name": "WithDedupeKeySupport",
       "file": "outbox/pgstore/pgstore.go",
-      "line": 53,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L53"
+      "line": 58,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L58"
     },
     {
       "id": "go-app-kit:outbox/pgstore:WithLeaseDuration",
@@ -22140,8 +22491,8 @@
       "package": "outbox/pgstore",
       "name": "WithLeaseDuration",
       "file": "outbox/pgstore/pgstore.go",
-      "line": 41,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L41"
+      "line": 46,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L46"
     },
     {
       "id": "go-app-kit:outbox/pgstore:WithTableName",
@@ -22149,8 +22500,8 @@
       "package": "outbox/pgstore",
       "name": "WithTableName",
       "file": "outbox/pgstore/pgstore.go",
-      "line": 30,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L30"
+      "line": 35,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/pgstore/pgstore.go#L35"
     },
     {
       "id": "go-app-kit:pdf:*ChromiumRenderer.Render",
@@ -23013,8 +23364,8 @@
       "package": "storage",
       "name": "*LocalStore.Copy",
       "file": "storage/local.go",
-      "line": 326,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/local.go#L326"
+      "line": 331,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/local.go#L331"
     },
     {
       "id": "go-app-kit:storage:*LocalStore.Delete",
@@ -23022,8 +23373,8 @@
       "package": "storage",
       "name": "*LocalStore.Delete",
       "file": "storage/local.go",
-      "line": 292,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/local.go#L292"
+      "line": 297,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/local.go#L297"
     },
     {
       "id": "go-app-kit:storage:*LocalStore.Get",
@@ -23031,8 +23382,8 @@
       "package": "storage",
       "name": "*LocalStore.Get",
       "file": "storage/local.go",
-      "line": 233,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/local.go#L233"
+      "line": 238,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/local.go#L238"
     },
     {
       "id": "go-app-kit:storage:*LocalStore.Head",
@@ -23040,8 +23391,17 @@
       "package": "storage",
       "name": "*LocalStore.Head",
       "file": "storage/local.go",
-      "line": 267,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/local.go#L267"
+      "line": 272,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/local.go#L272"
+    },
+    {
+      "id": "go-app-kit:storage:*LocalStore.MaxObjectBytes",
+      "repo": "go-app-kit",
+      "package": "storage",
+      "name": "*LocalStore.MaxObjectBytes",
+      "file": "storage/local.go",
+      "line": 216,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/local.go#L216"
     },
     {
       "id": "go-app-kit:storage:*LocalStore.PresignGet",
@@ -23049,8 +23409,8 @@
       "package": "storage",
       "name": "*LocalStore.PresignGet",
       "file": "storage/local.go",
-      "line": 368,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/local.go#L368"
+      "line": 373,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/local.go#L373"
     },
     {
       "id": "go-app-kit:storage:*LocalStore.PresignPut",
@@ -23058,8 +23418,8 @@
       "package": "storage",
       "name": "*LocalStore.PresignPut",
       "file": "storage/local.go",
-      "line": 373,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/local.go#L373"
+      "line": 378,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/local.go#L378"
     },
     {
       "id": "go-app-kit:storage:*LocalStore.Put",
@@ -23067,8 +23427,8 @@
       "package": "storage",
       "name": "*LocalStore.Put",
       "file": "storage/local.go",
-      "line": 218,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/local.go#L218"
+      "line": 223,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/local.go#L223"
     },
     {
       "id": "go-app-kit:storage:*LocalStore.RootDir",
@@ -23085,8 +23445,8 @@
       "package": "storage",
       "name": "*LocalStore.VerifyPresignedURL",
       "file": "storage/local.go",
-      "line": 379,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/local.go#L379"
+      "line": 384,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/local.go#L384"
     },
     {
       "id": "go-app-kit:storage:*MemoryStore.Copy",
@@ -23094,8 +23454,8 @@
       "package": "storage",
       "name": "*MemoryStore.Copy",
       "file": "storage/storage.go",
-      "line": 312,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/storage.go#L312"
+      "line": 317,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/storage.go#L317"
     },
     {
       "id": "go-app-kit:storage:*MemoryStore.Delete",
@@ -23103,8 +23463,8 @@
       "package": "storage",
       "name": "*MemoryStore.Delete",
       "file": "storage/storage.go",
-      "line": 288,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/storage.go#L288"
+      "line": 293,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/storage.go#L293"
     },
     {
       "id": "go-app-kit:storage:*MemoryStore.Get",
@@ -23112,8 +23472,8 @@
       "package": "storage",
       "name": "*MemoryStore.Get",
       "file": "storage/storage.go",
-      "line": 249,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/storage.go#L249"
+      "line": 254,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/storage.go#L254"
     },
     {
       "id": "go-app-kit:storage:*MemoryStore.Head",
@@ -23121,8 +23481,17 @@
       "package": "storage",
       "name": "*MemoryStore.Head",
       "file": "storage/storage.go",
-      "line": 269,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/storage.go#L269"
+      "line": 274,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/storage.go#L274"
+    },
+    {
+      "id": "go-app-kit:storage:*MemoryStore.MaxObjectBytes",
+      "repo": "go-app-kit",
+      "package": "storage",
+      "name": "*MemoryStore.MaxObjectBytes",
+      "file": "storage/storage.go",
+      "line": 202,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/storage.go#L202"
     },
     {
       "id": "go-app-kit:storage:*MemoryStore.PresignGet",
@@ -23130,8 +23499,8 @@
       "package": "storage",
       "name": "*MemoryStore.PresignGet",
       "file": "storage/storage.go",
-      "line": 344,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/storage.go#L344"
+      "line": 349,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/storage.go#L349"
     },
     {
       "id": "go-app-kit:storage:*MemoryStore.PresignPut",
@@ -23139,8 +23508,8 @@
       "package": "storage",
       "name": "*MemoryStore.PresignPut",
       "file": "storage/storage.go",
-      "line": 349,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/storage.go#L349"
+      "line": 354,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/storage.go#L354"
     },
     {
       "id": "go-app-kit:storage:*MemoryStore.Put",
@@ -23148,8 +23517,8 @@
       "package": "storage",
       "name": "*MemoryStore.Put",
       "file": "storage/storage.go",
-      "line": 203,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/storage.go#L203"
+      "line": 208,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/storage.go#L208"
     },
     {
       "id": "go-app-kit:storage:*MemoryStore.VerifyPresignedURL",
@@ -23157,8 +23526,8 @@
       "package": "storage",
       "name": "*MemoryStore.VerifyPresignedURL",
       "file": "storage/storage.go",
-      "line": 355,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/storage.go#L355"
+      "line": 360,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/storage.go#L360"
     },
     {
       "id": "go-app-kit:storage:*ScopedStore.Delete",
@@ -23166,8 +23535,8 @@
       "package": "storage",
       "name": "*ScopedStore.Delete",
       "file": "storage/scoped.go",
-      "line": 233,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/scoped.go#L233"
+      "line": 238,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/scoped.go#L238"
     },
     {
       "id": "go-app-kit:storage:*ScopedStore.Get",
@@ -23175,8 +23544,8 @@
       "package": "storage",
       "name": "*ScopedStore.Get",
       "file": "storage/scoped.go",
-      "line": 215,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/scoped.go#L215"
+      "line": 220,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/scoped.go#L220"
     },
     {
       "id": "go-app-kit:storage:*ScopedStore.Head",
@@ -23184,8 +23553,8 @@
       "package": "storage",
       "name": "*ScopedStore.Head",
       "file": "storage/scoped.go",
-      "line": 224,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/scoped.go#L224"
+      "line": 229,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/scoped.go#L229"
     },
     {
       "id": "go-app-kit:storage:*ScopedStore.PresignGet",
@@ -23193,8 +23562,8 @@
       "package": "storage",
       "name": "*ScopedStore.PresignGet",
       "file": "storage/scoped.go",
-      "line": 242,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/scoped.go#L242"
+      "line": 247,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/scoped.go#L247"
     },
     {
       "id": "go-app-kit:storage:*ScopedStore.PresignPut",
@@ -23202,8 +23571,8 @@
       "package": "storage",
       "name": "*ScopedStore.PresignPut",
       "file": "storage/scoped.go",
-      "line": 251,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/scoped.go#L251"
+      "line": 256,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/scoped.go#L256"
     },
     {
       "id": "go-app-kit:storage:*ScopedStore.Promote",
@@ -23211,8 +23580,8 @@
       "package": "storage",
       "name": "*ScopedStore.Promote",
       "file": "storage/scoped.go",
-      "line": 347,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/scoped.go#L347"
+      "line": 352,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/scoped.go#L352"
     },
     {
       "id": "go-app-kit:storage:*ScopedStore.PublicURL",
@@ -23220,8 +23589,8 @@
       "package": "storage",
       "name": "*ScopedStore.PublicURL",
       "file": "storage/scoped.go",
-      "line": 261,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/scoped.go#L261"
+      "line": 266,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/scoped.go#L266"
     },
     {
       "id": "go-app-kit:storage:*ScopedStore.Put",
@@ -23229,8 +23598,8 @@
       "package": "storage",
       "name": "*ScopedStore.Put",
       "file": "storage/scoped.go",
-      "line": 206,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/scoped.go#L206"
+      "line": 211,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/scoped.go#L211"
     },
     {
       "id": "go-app-kit:storage:*ScopedStore.ScopeForKey",
@@ -23238,8 +23607,8 @@
       "package": "storage",
       "name": "*ScopedStore.ScopeForKey",
       "file": "storage/scoped.go",
-      "line": 181,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/scoped.go#L181"
+      "line": 186,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/scoped.go#L186"
     },
     {
       "id": "go-app-kit:storage:Copier",
@@ -23472,8 +23841,8 @@
       "package": "storage",
       "name": "PresignGetWithOptions",
       "file": "storage/scoped.go",
-      "line": 425,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/scoped.go#L425"
+      "line": 430,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/scoped.go#L430"
     },
     {
       "id": "go-app-kit:storage:PresignOptions",
@@ -23481,8 +23850,8 @@
       "package": "storage",
       "name": "PresignOptions",
       "file": "storage/scoped.go",
-      "line": 413,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/scoped.go#L413"
+      "line": 418,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/scoped.go#L418"
     },
     {
       "id": "go-app-kit:storage:PresignedURL",
@@ -23571,8 +23940,8 @@
       "package": "storage",
       "name": "VerifyPresignedURL",
       "file": "storage/storage.go",
-      "line": 363,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/storage.go#L363"
+      "line": 368,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/storage.go#L368"
     },
     {
       "id": "go-app-kit:storage:WithBaseURL",
@@ -23690,6 +24059,357 @@
       "file": "storage/storage.go",
       "line": 146,
       "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/storage.go#L146"
+    },
+    {
+      "id": "go-app-kit:storage/s3:*Store.Copy",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "*Store.Copy",
+      "file": "storage/s3/store.go",
+      "line": 421,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/store.go#L421"
+    },
+    {
+      "id": "go-app-kit:storage/s3:*Store.Delete",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "*Store.Delete",
+      "file": "storage/s3/store.go",
+      "line": 403,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/store.go#L403"
+    },
+    {
+      "id": "go-app-kit:storage/s3:*Store.Get",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "*Store.Get",
+      "file": "storage/s3/store.go",
+      "line": 364,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/store.go#L364"
+    },
+    {
+      "id": "go-app-kit:storage/s3:*Store.Head",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "*Store.Head",
+      "file": "storage/s3/store.go",
+      "line": 385,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/store.go#L385"
+    },
+    {
+      "id": "go-app-kit:storage/s3:*Store.MaxObjectBytes",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "*Store.MaxObjectBytes",
+      "file": "storage/s3/store.go",
+      "line": 149,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/store.go#L149"
+    },
+    {
+      "id": "go-app-kit:storage/s3:*Store.PresignGet",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "*Store.PresignGet",
+      "file": "storage/s3/presign.go",
+      "line": 51,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/presign.go#L51"
+    },
+    {
+      "id": "go-app-kit:storage/s3:*Store.PresignGetWithOptions",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "*Store.PresignGetWithOptions",
+      "file": "storage/s3/presign.go",
+      "line": 57,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/presign.go#L57"
+    },
+    {
+      "id": "go-app-kit:storage/s3:*Store.PresignPost",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "*Store.PresignPost",
+      "file": "storage/s3/presign.go",
+      "line": 189,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/presign.go#L189"
+    },
+    {
+      "id": "go-app-kit:storage/s3:*Store.PresignPut",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "*Store.PresignPut",
+      "file": "storage/s3/presign.go",
+      "line": 95,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/presign.go#L95"
+    },
+    {
+      "id": "go-app-kit:storage/s3:*Store.PresignPutWithLength",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "*Store.PresignPutWithLength",
+      "file": "storage/s3/presign.go",
+      "line": 112,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/presign.go#L112"
+    },
+    {
+      "id": "go-app-kit:storage/s3:*Store.Put",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "*Store.Put",
+      "file": "storage/s3/store.go",
+      "line": 317,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/store.go#L317"
+    },
+    {
+      "id": "go-app-kit:storage/s3:ClientConfig",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "ClientConfig",
+      "file": "storage/s3/client.go",
+      "line": 27,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/client.go#L27"
+    },
+    {
+      "id": "go-app-kit:storage/s3:ErrEmptyBucket",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "ErrEmptyBucket",
+      "file": "storage/s3/store.go",
+      "line": 33,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/store.go#L33"
+    },
+    {
+      "id": "go-app-kit:storage/s3:ErrEmptyCredentials",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "ErrEmptyCredentials",
+      "file": "storage/s3/store.go",
+      "line": 37,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/store.go#L37"
+    },
+    {
+      "id": "go-app-kit:storage/s3:ErrInvalidContentLength",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "ErrInvalidContentLength",
+      "file": "storage/s3/store.go",
+      "line": 41,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/store.go#L41"
+    },
+    {
+      "id": "go-app-kit:storage/s3:ErrInvalidEndpoint",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "ErrInvalidEndpoint",
+      "file": "storage/s3/store.go",
+      "line": 35,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/store.go#L35"
+    },
+    {
+      "id": "go-app-kit:storage/s3:ErrInvalidKeyPrefix",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "ErrInvalidKeyPrefix",
+      "file": "storage/s3/store.go",
+      "line": 39,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/store.go#L39"
+    },
+    {
+      "id": "go-app-kit:storage/s3:ErrInvalidMetadata",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "ErrInvalidMetadata",
+      "file": "storage/s3/store.go",
+      "line": 43,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/store.go#L43"
+    },
+    {
+      "id": "go-app-kit:storage/s3:ErrNilClient",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "ErrNilClient",
+      "file": "storage/s3/store.go",
+      "line": 31,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/store.go#L31"
+    },
+    {
+      "id": "go-app-kit:storage/s3:NewClient",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "NewClient",
+      "file": "storage/s3/client.go",
+      "line": 66,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/client.go#L66"
+    },
+    {
+      "id": "go-app-kit:storage/s3:NewScopedStore",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "NewScopedStore",
+      "file": "storage/s3/scoped.go",
+      "line": 37,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/scoped.go#L37"
+    },
+    {
+      "id": "go-app-kit:storage/s3:NewStore",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "NewStore",
+      "file": "storage/s3/store.go",
+      "line": 114,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/store.go#L114"
+    },
+    {
+      "id": "go-app-kit:storage/s3:Option",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "Option",
+      "file": "storage/s3/store.go",
+      "line": 57,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/store.go#L57"
+    },
+    {
+      "id": "go-app-kit:storage/s3:PresignedPost",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "PresignedPost",
+      "file": "storage/s3/presign.go",
+      "line": 33,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/presign.go#L33"
+    },
+    {
+      "id": "go-app-kit:storage/s3:PresignedRequest",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "PresignedRequest",
+      "file": "storage/s3/presign.go",
+      "line": 24,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/presign.go#L24"
+    },
+    {
+      "id": "go-app-kit:storage/s3:ScopedConfig",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "ScopedConfig",
+      "file": "storage/s3/scoped.go",
+      "line": 15,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/scoped.go#L15"
+    },
+    {
+      "id": "go-app-kit:storage/s3:Store",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "Store",
+      "file": "storage/s3/store.go",
+      "line": 97,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/store.go#L97"
+    },
+    {
+      "id": "go-app-kit:storage/s3:WithClock",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "WithClock",
+      "file": "storage/s3/store.go",
+      "line": 86,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/store.go#L86"
+    },
+    {
+      "id": "go-app-kit:storage/s3:WithKeyPrefix",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "WithKeyPrefix",
+      "file": "storage/s3/store.go",
+      "line": 71,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/store.go#L71"
+    },
+    {
+      "id": "go-app-kit:storage/s3:WithMaxObjectBytes",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "WithMaxObjectBytes",
+      "file": "storage/s3/store.go",
+      "line": 60,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/store.go#L60"
+    },
+    {
+      "id": "go-app-kit:storage/s3:minioAPI.CopyObject",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "minioAPI.CopyObject",
+      "file": "storage/s3/client.go",
+      "line": 124,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/client.go#L124"
+    },
+    {
+      "id": "go-app-kit:storage/s3:minioAPI.GetObject",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "minioAPI.GetObject",
+      "file": "storage/s3/client.go",
+      "line": 112,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/client.go#L112"
+    },
+    {
+      "id": "go-app-kit:storage/s3:minioAPI.PresignHeader",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "minioAPI.PresignHeader",
+      "file": "storage/s3/client.go",
+      "line": 128,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/client.go#L128"
+    },
+    {
+      "id": "go-app-kit:storage/s3:minioAPI.PresignedGetObject",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "minioAPI.PresignedGetObject",
+      "file": "storage/s3/client.go",
+      "line": 132,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/client.go#L132"
+    },
+    {
+      "id": "go-app-kit:storage/s3:minioAPI.PresignedPostPolicy",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "minioAPI.PresignedPostPolicy",
+      "file": "storage/s3/client.go",
+      "line": 136,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/client.go#L136"
+    },
+    {
+      "id": "go-app-kit:storage/s3:minioAPI.PutObject",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "minioAPI.PutObject",
+      "file": "storage/s3/client.go",
+      "line": 108,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/client.go#L108"
+    },
+    {
+      "id": "go-app-kit:storage/s3:minioAPI.RemoveObject",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "minioAPI.RemoveObject",
+      "file": "storage/s3/client.go",
+      "line": 120,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/client.go#L120"
+    },
+    {
+      "id": "go-app-kit:storage/s3:minioAPI.StatObject",
+      "repo": "go-app-kit",
+      "package": "storage/s3",
+      "name": "minioAPI.StatObject",
+      "file": "storage/s3/client.go",
+      "line": 116,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/s3/client.go#L116"
+    },
+    {
+      "id": "go-app-kit:storage/storagetest:RunStoreSuite",
+      "repo": "go-app-kit",
+      "package": "storage/storagetest",
+      "name": "RunStoreSuite",
+      "file": "storage/storagetest/storagetest.go",
+      "line": 41,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/storage/storagetest/storagetest.go#L41"
     },
     {
       "id": "sdui-bff:.:LLMsFullTxt",
@@ -28750,6 +29470,15 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/core:getExternalBrowserHandoffUrl",
+      "repo": "react-libs",
+      "package": "@abeta.dev/core",
+      "name": "getExternalBrowserHandoffUrl",
+      "file": "packages/core/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/core:getPlatformInfo",
       "repo": "react-libs",
       "package": "@abeta.dev/core",
@@ -28781,6 +29510,15 @@
       "repo": "react-libs",
       "package": "@abeta.dev/core",
       "name": "isRangeTextInvalid",
+      "file": "packages/core/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/core:isSafeAndroidIntentBreakoutUrl",
+      "repo": "react-libs",
+      "package": "@abeta.dev/core",
+      "name": "isSafeAndroidIntentBreakoutUrl",
       "file": "packages/core/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
@@ -28853,6 +29591,24 @@
       "repo": "react-libs",
       "package": "@abeta.dev/core",
       "name": "normalizeRagTone",
+      "file": "packages/core/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/core:openExternalBrowserHandoff",
+      "repo": "react-libs",
+      "package": "@abeta.dev/core",
+      "name": "openExternalBrowserHandoff",
+      "file": "packages/core/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/core:openUrlSameView",
+      "repo": "react-libs",
+      "package": "@abeta.dev/core",
+      "name": "openUrlSameView",
       "file": "packages/core/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
@@ -29272,6 +30028,15 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/india:DeducteeKind",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "DeducteeKind",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/india:FY_2026_27_TDS_SECTIONS",
       "repo": "react-libs",
       "package": "@abeta.dev/india",
@@ -29285,6 +30050,15 @@
       "repo": "react-libs",
       "package": "@abeta.dev/india",
       "name": "GSTIN_ALPHABET",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:GoverningAct",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "GoverningAct",
       "file": "packages/india/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
@@ -29357,6 +30131,15 @@
       "repo": "react-libs",
       "package": "@abeta.dev/india",
       "name": "IstDateInput",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:MAX_INT64_PAISE",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "MAX_INT64_PAISE",
       "file": "packages/india/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
@@ -29479,6 +30262,69 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/india:StatutoryCalculationError",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "StatutoryCalculationError",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:StatutoryErrorCode",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "StatutoryErrorCode",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:StatutoryTdsSectionEntry",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "StatutoryTdsSectionEntry",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:SupplyType",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "SupplyType",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:TAX_YEAR_TABLES",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "TAX_YEAR_TABLES",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:TaxYearKey",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "TaxYearKey",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:TaxYearTable",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "TaxYearTable",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/india:TdsSectionCode",
       "repo": "react-libs",
       "package": "@abeta.dev/india",
@@ -29492,6 +30338,15 @@
       "repo": "react-libs",
       "package": "@abeta.dev/india",
       "name": "TdsSectionMetadata",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:TdsThresholdBigIntInput",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "TdsThresholdBigIntInput",
       "file": "packages/india/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
@@ -29533,10 +30388,37 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/india:VerificationLevel",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "VerificationLevel",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/india:calculateGSTSplit",
       "repo": "react-libs",
       "package": "@abeta.dev/india",
       "name": "calculateGSTSplit",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:calculateGstAmountBigInt",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "calculateGstAmountBigInt",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:calculateGstByStateBigInt",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "calculateGstByStateBigInt",
       "file": "packages/india/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
@@ -29560,6 +30442,24 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/india:calculateTaxableFromInclusiveBigInt",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "calculateTaxableFromInclusiveBigInt",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:calculateTdsWithThresholdBigInt",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "calculateTdsWithThresholdBigInt",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/india:cleanPhoneNumber",
       "repo": "react-libs",
       "package": "@abeta.dev/india",
@@ -29573,6 +30473,15 @@
       "repo": "react-libs",
       "package": "@abeta.dev/india",
       "name": "computeGSTINCheckDigit",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:deducteeKindFromPAN",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "deducteeKindFromPAN",
       "file": "packages/india/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
@@ -29677,6 +30586,15 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/india:getTdsTableForTaxYear",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "getTdsTableForTaxYear",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/india:isCashDonationOver80GCap",
       "repo": "react-libs",
       "package": "@abeta.dev/india",
@@ -29744,6 +30662,24 @@
       "repo": "react-libs",
       "package": "@abeta.dev/india",
       "name": "resolveIncomeTaxActLabel",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:resolveTdsPaymentCode",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "resolveTdsPaymentCode",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india:roundToNearestRupeeBigInt",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india",
+      "name": "roundToNearestRupeeBigInt",
       "file": "packages/india/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
@@ -29870,6 +30806,15 @@
       "repo": "react-libs",
       "package": "@abeta.dev/india/react",
       "name": "UpiQrCard",
+      "file": "packages/india/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/india/react:UpiQrEngine",
+      "repo": "react-libs",
+      "package": "@abeta.dev/india/react",
+      "name": "UpiQrEngine",
       "file": "packages/india/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/india/src/index.ts"
@@ -35815,6 +36760,15 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/ui:getExternalBrowserHandoffUrl",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui",
+      "name": "getExternalBrowserHandoffUrl",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/ui:getPlatformInfo",
       "repo": "react-libs",
       "package": "@abeta.dev/ui",
@@ -35873,6 +36827,15 @@
       "repo": "react-libs",
       "package": "@abeta.dev/ui",
       "name": "isRangeTextInvalid",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/ui:isSafeAndroidIntentBreakoutUrl",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui",
+      "name": "isSafeAndroidIntentBreakoutUrl",
       "file": "packages/ui/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
@@ -35963,6 +36926,24 @@
       "repo": "react-libs",
       "package": "@abeta.dev/ui",
       "name": "normalizeRagTone",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/ui:openExternalBrowserHandoff",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui",
+      "name": "openExternalBrowserHandoff",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/ui:openUrlSameView",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui",
+      "name": "openUrlSameView",
       "file": "packages/ui/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
@@ -37273,6 +38254,42 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/ui/pdf:ClampedCanvasBacking",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/pdf",
+      "name": "ClampedCanvasBacking",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/ui/pdf:DEFAULT_PDF_VIEWER_LABELS",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/pdf",
+      "name": "DEFAULT_PDF_VIEWER_LABELS",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/ui/pdf:PDF_CANVAS_MAX_DIMENSION",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/pdf",
+      "name": "PDF_CANVAS_MAX_DIMENSION",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/ui/pdf:PDF_CANVAS_MAX_PIXELS",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/pdf",
+      "name": "PDF_CANVAS_MAX_PIXELS",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/ui/pdf:PdfCanvasDocument",
       "repo": "react-libs",
       "package": "@abeta.dev/ui/pdf",
@@ -37286,6 +38303,15 @@
       "repo": "react-libs",
       "package": "@abeta.dev/ui/pdf",
       "name": "PdfCanvasViewer",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/ui/pdf:PdfErrorState",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/pdf",
+      "name": "PdfErrorState",
       "file": "packages/ui/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
@@ -37390,10 +38416,37 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/ui/pdf:PdfViewerLabels",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/pdf",
+      "name": "PdfViewerLabels",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/ui/pdf:ResolvedPdfViewerLabels",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/pdf",
+      "name": "ResolvedPdfViewerLabels",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/ui/pdf:SANDBOXED_PDF_DOCUMENT_OPTIONS",
       "repo": "react-libs",
       "package": "@abeta.dev/ui/pdf",
       "name": "SANDBOXED_PDF_DOCUMENT_OPTIONS",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/ui/pdf:computeClampedCanvasBacking",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/pdf",
+      "name": "computeClampedCanvasBacking",
       "file": "packages/ui/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
@@ -37412,6 +38465,15 @@
       "repo": "react-libs",
       "package": "@abeta.dev/ui/pdf",
       "name": "isSafePdfUrl",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/ui/pdf:resolvePdfViewerLabels",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/pdf",
+      "name": "resolvePdfViewerLabels",
       "file": "packages/ui/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
