@@ -42,6 +42,7 @@
       "httpmw/tenant.go",
       "ginmw/tenant.go",
       "etag/etag.go",
+      "ratelimit/limiter.go",
       "ginmw/ratelimit.go",
       "httputil/response.go",
       "apperror/apperror.go"
