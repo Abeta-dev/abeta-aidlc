@@ -86,6 +86,7 @@ class TestSkillsAndMultiIDEConfigs(unittest.TestCase):
             "docs/IDE_AND_AI_SETUP.md",
             "docs/LINTER_STANDARDS.md",
             "harness/ruthless_pr_audit.py",
+            "harness/check_pr_review_gate.py",
             "scripts/install_skills.sh",
         ]
         for rel in required_files:
@@ -143,6 +144,7 @@ class TestSkillsAndMultiIDEConfigs(unittest.TestCase):
             "reusable-wire-parity.yml",
             "reusable-ruthless-pr-review.yml",
             "reusable-ruthless-ai-review.yml",
+            "reusable-pr-review-gate.yml",
             "codeql.yml",
             "scorecard.yml",
         }

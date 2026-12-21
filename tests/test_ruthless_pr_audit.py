@@ -298,6 +298,33 @@ class Wave6Builder {
         self.assertGreaterEqual(len(file_rules), 4)
         self.assertGreaterEqual(len(symbol_rules), 12)
 
+    def test_detects_camelcase_files_uppercase_constants_backtick_and_subtest_bypasses(self) -> None:
+        findings = self._write_and_audit(
+            {
+                "kmp/sample/src/commonTest/kotlin/Wave6BuilderTest.kt": """package dev.abeta.kmp
+class SampleSuite {
+    fun `wave6 renders card`() {}
+    fun `GL-01 handles empty payload`() {}
+}
+""",
+                "packages/ui/src/DataSheetV031.tsx": """export const PHASE_19_ENABLED = true;
+export const WAVE_6_FLAG = false;
+it("fetches https://api.example.com for GL-01 audit", () => {});
+it(`verifies Phase 19 fallback`, () => {});
+""",
+                "internal/Phase20Server.go": """package internal
+import "testing"
+func TestGl01Handler(t *testing.T) {
+    t.Run("Wave 6 retry", func(t *testing.T) {})
+}
+""",
+            }
+        )
+        file_rules = [f for f in findings if f.rule == "naming-no-tracking-prefix-file"]
+        symbol_rules = [f for f in findings if f.rule == "naming-no-tracking-prefix-symbol"]
+        self.assertEqual(len(file_rules), 3)
+        self.assertGreaterEqual(len(symbol_rules), 8)
+
     def test_allows_clean_domain_paths_and_technical_identifiers(self) -> None:
         findings = self._write_and_audit(
             {
@@ -312,10 +339,12 @@ func ComputeHashV2() string { return "" }
 func VerifySHA256AndP256DH() bool { return true }
 func SignES256HS256RS256() bool { return true }
 func NewH2CServerB2BS3HTTP2() {}
-func TestRealIPAndUUIDv7(t *testing.T) {}
+func TestRealIPAndUUIDv7(t *testing.T) {
+    t.Run("Graph API v21.0 endpoint", func(t *testing.T) {})
+}
 """,
                 "packages/core/src/__tests__/core-utils.test.ts": """describe('core HTTP2 and SHA256 utilities', () => {
-  it('verifies P256DH key serialization in v1 payloads', () => {});
+  it('verifies P256DH key serialization in v1.1 payloads', () => {});
 });
 """,
             }

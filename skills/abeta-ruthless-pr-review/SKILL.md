@@ -62,4 +62,5 @@ Classify every finding strictly:
 2. Fix ALL findings cleanly on the PR's `headRefName` branch (never force-push; merge updated base branches into stacked PRs).
 3. Run the repo's full linter, test, coverage, leaf-import, docs/CodeGraph, and static audit harness locally.
 4. Re-audit the updated diff until **0 `[BLOCKING]` and 0 `[HIGH]`** findings remain.
-5. Push, confirm 100% green GitHub Actions CI, and post a review ending with `Reviewed commit: <headRefOid>` (always `event: "COMMENT"` on own PRs).
+5. Push, resolve every fixed review thread via GraphQL, confirm 100% green GitHub Actions CI, and post a confirmation review (`event: "COMMENT"` on own PRs) stating `MERGE-READY` / `0 P0 · 0 P1` and ending with `Reviewed commit: <headRefOid>`.
+6. **Anti-Rubber-Stamp PR Review Integrity Gate**: Before declaring ANY PR merge-ready, run `python3 ../abeta-aidlc/harness/check_pr_review_gate.py --repo Abeta-dev/<repo> --pr <number>` (or wire `.github/workflows/reusable-pr-review-gate.yml`). The gate hard-fails (`exit 1`) on unresolved non-outdated threads, active non-bot `CHANGES_REQUESTED`, or unconfirmed blocking markers (`NEEDS FIXES`, `VERDICT: BLOCK`, `**[P0`, `**[P1`, `[BLOCKING]`) on `headRefOid` — and automated bot approvals NEVER waive these blockers.

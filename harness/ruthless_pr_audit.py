@@ -55,8 +55,15 @@ SECRET_RX = re.compile(
     r"(BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|npm_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})"
 )
 GO_FUNC_RX = re.compile(r"^func\s+(?:\([^)]+\)\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*(?:\[[^\]]+\])?\(")
-KT_FUNC_RX = re.compile(r"^\s*(?:(?:public|private|internal|override|suspend|inline)\s+)*fun\s+(?:<[^>]+>\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*\(")
-TS_FUNC_RX = re.compile(r"^\s*(?:export\s+)?(?:async\s+)?function\s+([A-Za-z_][A-Za-z0-9_]*)\s*(?:<[^>]+>)?\(")
+KT_FUNC_RX = re.compile(
+    r"^\s*(?:(?:public|private|internal|protected|override|suspend|inline|operator|infix|open|final|expect|actual)\s+)*"
+    r"fun\s+(?:<[^>]+>\s+)?(?:[A-Za-z0-9_<>?.,\s]+\.)?([A-Za-z_][A-Za-z0-9_]*)\s*\("
+)
+KT_BACKTICK_FUNC_RX = re.compile(
+    r"^\s*(?:(?:public|private|internal|protected|override|suspend|inline|operator|infix|open|final|expect|actual)\s+)*"
+    r"fun\s+(?:<[^>]+>\s+)?`([^`]+)`\s*\("
+)
+TS_FUNC_RX = re.compile(r"^\s*(?:export\s+(?:default\s+)?)?(?:async\s+)?function\s+([A-Za-z_][A-Za-z0-9_]*)\s*(?:<[^>]+>)?\(")
 UUID_OMITEMPTY_RX = re.compile(r"\buuid\.UUID\b.*`[^`]*json:\"[^\"]*omitempty[^\"]*\"`")
 GO_SORT_SLICE_RX = re.compile(r"\bsort\.Slice\s*\(")
 GO_REPLACER_RX = re.compile(r"\bstrings\.NewReplacer\s*\(")
@@ -103,12 +110,13 @@ FILE_TRACKING_PREFIX_RX = re.compile(
 )
 SYMBOL_TRACKING_PREFIX_RX = re.compile(
     r"(?:"
-    r"(?:^|(?<=[_\-.])|(?<=[a-z]))(?:[Pp]hase|[Ww]ave)[-_]?\d+"
-    r"|(?:^|(?<=[_\-.])|(?<=[a-z0-9]))AB[-_]?HR[-_]?\d+"
-    r"|(?:^|(?<=[_\-.])|(?<=[a-z]))(?:GL|RL|AK|UP)[-_]?\d{2,}(?:$|(?=[_\-.A-Z]))"
-    r"|(?:^|(?<=[_\-.])|(?<=[a-z]))(?:JIRA|ENG|LIN|PIN)[-_]?\d+(?:$|(?=[_\-.A-Z]))"
-    r"|(?:^|(?<=[_\-.]))(?:ab[-_]?hr[-_]?\d+|(?:gl|rl|ak|up)[-_]?\d{2,}|(?:jira|eng|lin|pin)[-_]?\d+)(?:$|(?=[_\-.]))"
-    r"|(?:^|(?<=[_\-.])|(?<=[a-z]))[Vv]0\d{2,}(?:$|(?=[_\-.A-Z]))"
+    r"(?:^|(?<=[_\-.])|(?<=[a-z])|(?<=[A-Z]))(?:Phase|Wave|PHASE|WAVE)[-_]?\d+(?:$|(?=[_\-.A-Z])|(?=[a-z]))"
+    r"|(?:^|(?<=[_\-.]))(?:phase|wave)[-_]?\d+(?:$|(?=[_\-.A-Z]))"
+    r"|(?:^|(?<=[_\-.])|(?<=[a-z0-9]))(?:AB|Ab)[-_]?(?:HR|Hr)[-_]?\d+(?:$|(?=[_\-.A-Z]))"
+    r"|(?:^|(?<=[_\-.])|(?<=[a-z]))(?:GL|RL|AK|UP|Gl|Rl|Ak|Up)[-_]?\d{2,}(?:$|(?=[_\-.A-Z]))"
+    r"|(?:^|(?<=[_\-.])|(?<=[a-z]))(?:JIRA|ENG|LIN|PIN|Jira|Eng|Lin|Pin)[-_]?\d+(?:$|(?=[_\-.A-Z]))"
+    r"|(?:^|(?<=[_\-.]))(?:ab[-_]?hr[-_]?\d+|(?:gl|rl|ak|up)[-_]?\d{2,}|(?:jira|eng|lin|pin)[-_]?\d+)(?:$|(?=[_\-.A-Z]))"
+    r"|(?:^|(?<=[_\-.])|(?<=[a-zA-Z]))[Vv]0\d{2,}(?:$|(?=[_\-.A-Z]))"
     r")"
 )
 TEST_TITLE_TRACKING_PREFIX_RX = re.compile(
@@ -119,10 +127,11 @@ TEST_TITLE_TRACKING_PREFIX_RX = re.compile(
     r"|(?:jira|eng|lin|pin)[-_]\d+"
     r"|(?:jira|eng|lin|pin)\d{2,}"
     r"|v0\d{2,}"
-    r"|v\d+\.\d+(?:\.\d+)?"
+    r"|v0\.\d+(?:\.\d+)?"
     r")(?:$|[\s_\-./)\]:,])"
 )
 GO_TYPE_RX = re.compile(r"^\s*type\s+([A-Za-z_][A-Za-z0-9_]*)\b")
+GO_SUBTEST_RX = re.compile(r"""^\s*t\.Run\s*\(\s*"([^"]+)"\s*,""")
 KT_TYPE_RX = re.compile(
     r"^\s*(?:(?:public|private|internal|protected|open|final|abstract|sealed|data|value|enum|inner|annotation|expect|actual|companion)\s+)*"
     r"(?:class|interface|object|typealias)\s+([A-Za-z_][A-Za-z0-9_]*)\b"
@@ -132,7 +141,7 @@ TS_TYPE_RX = re.compile(
 )
 TS_EXPORT_CONST_RX = re.compile(r"^\s*export\s+const\s+([A-Za-z_][A-Za-z0-9_]*)\b")
 TS_TEST_CALL_RX = re.compile(
-    r"""^\s*(?:describe|it|test)(?:\.(?:only|skip|concurrent|each))?\s*\(\s*['"]([^'"]+)['"]"""
+    r"""^\s*(?:describe|it|test)(?:\.(?:only|skip|concurrent|each))?\s*\(\s*(['"`])((?:\\.|(?!\1).)+)\1"""
 )
 
 
@@ -584,7 +593,7 @@ def audit_path_naming(rel: str) -> list[Finding]:
     for seg in parts[:-1]:
         if seg.startswith("."):
             continue
-        m = FOLDER_TRACKING_PREFIX_RX.search(seg)
+        m = FOLDER_TRACKING_PREFIX_RX.search(seg) or SYMBOL_TRACKING_PREFIX_RX.search(seg)
         if m:
             findings.append(
                 Finding(
@@ -608,7 +617,7 @@ def audit_path_naming(rel: str) -> list[Finding]:
     if fname.lower() != "changelog.md":
         base = re.sub(r"\.(?:test|spec|stories)\.[A-Za-z0-9]+$", "", fname)
         base = re.sub(r"\.[A-Za-z0-9]+$", "", base)
-        m = FILE_TRACKING_PREFIX_RX.search(base)
+        m = FILE_TRACKING_PREFIX_RX.search(base) or SYMBOL_TRACKING_PREFIX_RX.search(base)
         if m:
             findings.append(
                 Finding(
@@ -646,22 +655,32 @@ def _iter_declared_symbols(rel: str, lines: list[str]) -> list[tuple[int, str, b
         return declared
 
     for idx, line in enumerate(lines, start=1):
+        stripped = line.lstrip()
+        if stripped.startswith("//"):
+            continue
         code = re.sub(r"//.*$", "", line)
         if ext == ".go":
             m = GO_FUNC_RX.match(code) or GO_TYPE_RX.match(code)
             if m:
                 declared.append((idx, m.group(1), False))
+            sm = GO_SUBTEST_RX.match(line)
+            if sm:
+                declared.append((idx, sm.group(1), True))
         elif ext in {".kt", ".kts"}:
-            m = KT_FUNC_RX.match(code) or KT_TYPE_RX.match(code)
-            if m:
-                declared.append((idx, m.group(1), False))
+            bm = KT_BACKTICK_FUNC_RX.match(line)
+            if bm:
+                declared.append((idx, bm.group(1), True))
+            else:
+                m = KT_FUNC_RX.match(code) or KT_TYPE_RX.match(code)
+                if m:
+                    declared.append((idx, m.group(1), False))
         elif ext in {".ts", ".tsx"}:
             m = TS_FUNC_RX.match(code) or TS_TYPE_RX.match(code) or TS_EXPORT_CONST_RX.match(code)
             if m:
                 declared.append((idx, m.group(1), False))
-            tm = TS_TEST_CALL_RX.match(code)
+            tm = TS_TEST_CALL_RX.match(line)
             if tm:
-                declared.append((idx, tm.group(1), True))
+                declared.append((idx, tm.group(2), True))
     return declared
 
 
@@ -821,9 +840,14 @@ def main() -> int:
 
     root = Path(args.root).resolve()
     paths = discover_files(root, args.base_ref, args.paths)
-    audit_targets = [
-        p for p in paths if not is_build_ignored_path(p.relative_to(root).as_posix())
-    ]
+    audit_targets = []
+    for p in paths:
+        try:
+            rel = p.resolve().relative_to(root).as_posix()
+        except ValueError:
+            rel = p.as_posix()
+        if not is_build_ignored_path(rel):
+            audit_targets.append(p)
     findings = audit_paths(root, audit_targets, clone_window=args.clone_window)
 
     if args.format == "json":

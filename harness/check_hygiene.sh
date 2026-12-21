@@ -49,18 +49,18 @@ echo "   - Version lock-step (v${EXPECTED_VER}): verified"
 # 4. Zero hardcoded machine-specific local paths across tracked/repo files
 LOCAL_PATH_REGEX='(/Users/[A-Za-z0-9._-]+/|/home/[A-Za-z0-9._-]+/|C:[\\/]Users[\\/]|~/Documents|~/Downloads)'
 HITS=""
-while IFS= read -r f; do
+while IFS= read -r -d '' f; do
   [ -f "${f}" ] || continue
   case "${f}" in
     .git|.git/*|harness/check_hygiene.sh|harness/ruthless_pr_audit.py|.github/workflows/reusable-hygiene-gate.yml|scripts/sync_ecosystem_graph.py|evals/datasets/guardrail_evals.json|evals/run_evals.py|tests/*|graphify-out/*)
       continue
       ;;
   esac
-  m="$(grep -nE "${LOCAL_PATH_REGEX}" "${f}" 2>/dev/null || true)"
+  m="$(grep -I -nE "${LOCAL_PATH_REGEX}" "${f}" 2>/dev/null || true)"
   if [ -n "${m}" ]; then
     HITS="${HITS}${f}:\n${m}\n"
   fi
-done < <(find . -maxdepth 4 -type f -not -name '.git' -not -path './.git/*' -not -path './graphify-out/*' -not -path '*/__pycache__/*' -not -name '*.pyc' | sed 's|^\./||' | sort)
+done < <(git ls-files -z)
 
 if [ -n "${HITS}" ]; then
   fail "Hardcoded machine-specific path(s) found:\n${HITS}"
@@ -71,18 +71,18 @@ fi
 # 5. Zero private key blocks or raw token patterns
 SECRET_RX='(BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|npm_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})'
 SHITS=""
-while IFS= read -r f; do
+while IFS= read -r -d '' f; do
   [ -f "${f}" ] || continue
   case "${f}" in
     .git|.git/*|harness/check_hygiene.sh|harness/ruthless_pr_audit.py|evals/datasets/guardrail_evals.json|tests/*|graphify-out/*)
       continue
       ;;
   esac
-  m="$(grep -nE "${SECRET_RX}" "${f}" 2>/dev/null || true)"
+  m="$(grep -I -nE "${SECRET_RX}" "${f}" 2>/dev/null || true)"
   if [ -n "${m}" ]; then
     SHITS="${SHITS}${f}:\n${m}\n"
   fi
-done < <(find . -maxdepth 4 -type f -not -name '.git' -not -path './.git/*' -not -path './graphify-out/*' -not -path '*/__pycache__/*' -not -name '*.pyc' | sed 's|^\./||' | sort)
+done < <(git ls-files -z)
 
 if [ -n "${SHITS}" ]; then
   fail "Potential secret material detected:\n${SHITS}"
@@ -115,7 +115,7 @@ FORBIDDEN_BRAND_CI="$(printf '%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|%s%s|
   'info' 'sys')"
 FORBIDDEN_BRAND_CS="$(printf '(^|[^A-Za-z0-9_])%s%s([^A-Za-z0-9_]|$)' 'U' 'H')"
 BHITS=""
-while IFS= read -r f; do
+while IFS= read -r -d '' f; do
   [ -f "${f}" ] || continue
   case "${f}" in
     .git|.git/*|harness/check_hygiene.sh|.github/workflows/reusable-hygiene-gate.yml|graphify-out/*|go.sum|*/go.sum|package-lock.json|*/package-lock.json|*.png|*.jpg|*.jpeg|*.gif|*.webp|*.ico|*.woff|*.woff2|*.pdf|*.zip|*.jar)
@@ -130,7 +130,7 @@ while IFS= read -r f; do
   if [ -n "${m_cs}" ]; then
     BHITS="${BHITS}${f}:\n${m_cs}\n"
   fi
-done < <(find . -maxdepth 4 -type f -not -name '.git' -not -path './.git/*' -not -path './graphify-out/*' -not -path '*/__pycache__/*' -not -name '*.pyc' | sed 's|^\./||' | sort)
+done < <(git ls-files -z)
 
 if [ -n "${BHITS}" ]; then
   fail "Forbidden brand/company name reference(s) detected:\n${BHITS}"
@@ -141,8 +141,9 @@ fi
 # 7. Self-explanatory folder and filename naming hygiene (zero tracking/phase/wave/patch-version prefixes)
 FOLDER_BAD_RX='(^|[-_])((phase|wave)[-_]?[0-9]+|ab[-_]?hr[-_]?[0-9]+|(gl|rl|ak|up)[-_]?[0-9]{2,}|(jira|eng|lin|pin)[-_]?[0-9]+|v0[0-9]{2,}|v[0-9]+\.[0-9]+(\.[0-9]+)?)($|[-_])'
 FILE_BAD_RX='(^|[-_.])((phase|wave)[-_]?[0-9]+|ab[-_]?hr[-_]?[0-9]+|(gl|rl|ak|up)[-_]?[0-9]{2,}|(jira|eng|lin|pin)[-_]?[0-9]+|v0[0-9]{2,}|v[0-9]+\.[0-9]+(\.[0-9]+)?)($|[-_.])'
+CAMEL_BAD_RX='(^|[-_.a-z])((Phase|Wave|PHASE|WAVE)[-_]?[0-9]+|(AB|Ab)[-_]?(HR|Hr)[-_]?[0-9]+|(GL|RL|AK|UP|Gl|Rl|Ak|Up)[-_]?[0-9]{2,}|(JIRA|ENG|LIN|PIN|Jira|Eng|Lin|Pin)[-_]?[0-9]+|[Vv]0[0-9]{2,})($|[-_.A-Z])|(^|[-_.])((phase|wave)[-_]?[0-9]+|ab[-_]?hr[-_]?[0-9]+|(gl|rl|ak|up)[-_]?[0-9]{2,}|(jira|eng|lin|pin)[-_]?[0-9]+)($|[-_.A-Z])'
 NHITS=""
-while IFS= read -r f; do
+while IFS= read -r -d '' f; do
   [ -f "${f}" ] || continue
   case "${f}" in
     .git|.git/*|graphify-out/*)
@@ -166,7 +167,7 @@ while IFS= read -r f; do
       case "${seg}" in
         ""|.*) continue ;;
       esac
-      if printf '%s\n' "${seg}" | grep -Eqi "${FOLDER_BAD_RX}"; then
+      if printf '%s\n' "${seg}" | grep -Eqi "${FOLDER_BAD_RX}" || printf '%s\n' "${seg}" | grep -Eq "${CAMEL_BAD_RX}"; then
         NHITS="${NHITS}${f} (folder segment '${seg}')\n"
       fi
     done
@@ -176,10 +177,10 @@ while IFS= read -r f; do
     CHANGELOG.md|changelog.md) continue ;;
   esac
   base="$(printf '%s\n' "${fname}" | sed -E 's/\.(test|spec|stories)\.[A-Za-z0-9]+$//; s/\.[A-Za-z0-9]+$//')"
-  if printf '%s\n' "${base}" | grep -Eqi "${FILE_BAD_RX}"; then
+  if printf '%s\n' "${base}" | grep -Eqi "${FILE_BAD_RX}" || printf '%s\n' "${base}" | grep -Eq "${CAMEL_BAD_RX}"; then
     NHITS="${NHITS}${f} (filename '${fname}')\n"
   fi
-done < <(git ls-files | sort)
+done < <(git ls-files -z)
 
 if [ -n "${NHITS}" ]; then
   fail "Non-descriptive folder/filename naming violation(s) detected:\n${NHITS}"

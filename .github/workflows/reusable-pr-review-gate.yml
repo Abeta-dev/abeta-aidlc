@@ -1,0 +1,70 @@
+name: Reusable Anti-Rubber-Stamp PR Review Integrity Gate
+
+on:
+  workflow_call:
+    inputs:
+      pr_number:
+        description: "Pull request number to verify for unresolved threads, active CHANGES_REQUESTED, and blocking HEAD reviews"
+        type: string
+        required: true
+      fail_on_outdated:
+        description: "Also fail when unresolved-but-outdated review threads exist"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pull-requests: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  pr-review-integrity-gate:
+    name: Anti-Rubber-Stamp PR Review Integrity Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout Abeta-dev/abeta-aidlc harness
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Abeta-dev/abeta-aidlc
+          ref: main
+          path: .aidlc-harness
+          persist-credentials: false
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Run deterministic anti-rubber-stamp PR review gate
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          FAIL_ON_OUTDATED: ${{ inputs.fail_on_outdated }}
+        run: |
+          set -euo pipefail
+          if [[ ! "${PR_NUMBER}" =~ ^[0-9]+$ ]]; then
+            echo "Invalid PR_NUMBER: must be a positive integer." >&2
+            exit 1
+          fi
+          STATUS=0
+          if [ "${FAIL_ON_OUTDATED}" = "true" ]; then
+            python3 .aidlc-harness/harness/check_pr_review_gate.py \
+              --repo "${GITHUB_REPOSITORY}" \
+              --pr "${PR_NUMBER}" \
+              --format markdown \
+              --fail-on-outdated > /tmp/pr-review-gate.md || STATUS=$?
+          else
+            python3 .aidlc-harness/harness/check_pr_review_gate.py \
+              --repo "${GITHUB_REPOSITORY}" \
+              --pr "${PR_NUMBER}" \
+              --format markdown > /tmp/pr-review-gate.md || STATUS=$?
+          fi
+          cat /tmp/pr-review-gate.md
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            cat /tmp/pr-review-gate.md >> "${GITHUB_STEP_SUMMARY}"
+          fi
+          exit "${STATUS}"

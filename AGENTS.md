@@ -30,6 +30,7 @@ Every AI coding agent (Antigravity, Claude Code, Codex, Cursor, Windsurf, Copilo
 3. **Mandatory Folder, File & Symbol Naming Standard**: Every directory, filename, method, function, class, interface, type, and test MUST use a purely self-explanatory domain/behavior name — zero issue/ticket/audit/phase/wave/release-patch prefixes (`GL-01`, `RL-01`, `AK02`, `AB-HR-04`, `UP-11`, `JIRA-123`, `ENG-123`, `LIN-123`, `PIN-123`, `phase19`, `wave6`, `v029`, `V030`, `V040`, `V060`) and zero non-Abeta company names. Legitimate major API/schema versions (`v1/`, `v2/`, `push-wire-v1.json`, `HashVersionV2`) and technical protocol/crypto identifiers (`SHA256`, `P256DH`, `ES256`, `HS256`, `RS256`, `H2C`, `B2B`, `S3`, `HTTP2`) remain allowed. Enforced deterministically as `HIGH` severity by `harness/ruthless_pr_audit.py` (`naming-no-tracking-prefix-{folder,file,symbol}`), `harness/check_hygiene.sh`, and `.github/workflows/reusable-hygiene-gate.yml`.
 4. **Cross-Repo Wire Parity**: `contracts/push-wire-v1.json`, `contracts/sdui-wire-v1.json`, `contracts/india-tax-kyc-v1.json`, `contracts/impersonation-wire-v1.json`, and `contracts/http-envelope-v1.json` MUST pass `python3 ./harness/wire_parity_check.py --strict-parity`.
 5. **AI-DLC Eval Floor**: Every PR MUST pass `python3 ./evals/run_evals.py` (`Routing >= 90%`, `RAG Recall@5 >= 95%`, `MRR >= 0.85`, `Guardrails = 100%`).
+6. **Anti-Rubber-Stamp PR Review Integrity Gate**: Automated module-owner or bot checks MUST NEVER rubber-stamp a PR over open review concerns. `harness/check_pr_review_gate.py` (and `.github/workflows/reusable-pr-review-gate.yml`) deterministically fails (`exit 1`) if: (a) any non-outdated review thread is unresolved, (b) any non-bot reviewer holds active `CHANGES_REQUESTED` (not cleared by mere `COMMENTED` replies), or (c) any review on the current `headRefOid` contains blocking markers (`NEEDS FIXES`, `VERDICT: BLOCK`, `**[P0`, `**[P1`, `[BLOCKING]`) without a strictly newer non-blocking confirmation review on the exact same `headRefOid` confirming `MERGE-READY`, `LGTM`, or both `0 P0` and `0 P1`.
 
 ---
 
@@ -54,6 +55,7 @@ Every AI coding agent (Antigravity, Claude Code, Codex, Cursor, Windsurf, Copilo
 ./harness/check_hygiene.sh
 python3 ./scripts/sync_ecosystem_graph.py --mode auto --check
 python3 ./harness/wire_parity_check.py --mode auto
+python3 ./harness/check_pr_review_gate.py --repo Abeta-dev/<repo> --pr <number>
 python3 ./evals/run_evals.py
 python3 -m unittest discover -s tests -v
 ```
