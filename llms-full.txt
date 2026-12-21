@@ -21,8 +21,8 @@
 - **Abeta-dev/kmp** (`v0.12.0`, `io.github.abeta-dev:bom`): Layered Kotlin Multiplatform + Compose Multiplatform Server-Driven UI (SDUI) & Wearable Kit (12 publishable modules + BOM + Version Catalog = 14 Maven Central artifacts, 37 stateless WCAG AA Compose atoms, 23 SDUI snippets, 18 ActionTypes, 21-story Wasm Storybook, Apple XCFrameworks + Abeta-dev/kmp-spm mirror).
 
 ## Federated Artifacts, Harness & Evals
-- Context Graph JSON (`5445` symbols): `graph/ecosystem-context-graph.json`
-- RAG Corpus JSONL (`197` chunks): `graph/rag-chunks.jsonl`
+- Context Graph JSON (`5522` symbols): `graph/ecosystem-context-graph.json`
+- RAG Corpus JSONL (`198` chunks): `graph/rag-chunks.jsonl`
 - Knowledge Report: `graph/ecosystem-knowledge-report.md`
 - Canonical Wire Contracts: `contracts/http-envelope-v1.json`, `contracts/impersonation-wire-v1.json`, `contracts/india-tax-kyc-v1.json`, `contracts/push-wire-v1.json`, `contracts/sdui-wire-v1.json`
 - Cross-Repo Wire-Parity Harness: `python3 ./harness/wire_parity_check.py`
@@ -87,6 +87,7 @@
       "httpmw/tenant.go",
       "ginmw/tenant.go",
       "etag/etag.go",
+      "ratelimit/limiter.go",
       "ginmw/ratelimit.go",
       "httputil/response.go",
       "apperror/apperror.go"

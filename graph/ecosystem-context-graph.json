@@ -35,13 +35,13 @@
   ],
   "stats": {
     "repositories": 8,
-    "total_symbols": 5445,
+    "total_symbols": 5522,
     "total_skills": 55,
     "hub_skills": 11,
     "supported_ides": 8,
     "wire_contracts": 5,
     "cross_repo_bridges": 6,
-    "rag_chunks": 197,
+    "rag_chunks": 198,
     "graph_nodes": 68,
     "graph_edges": 76
   },
@@ -53,7 +53,7 @@
       "stack": "go",
       "layer": "foundation-go",
       "module": "github.com/abeta-dev/go-libs",
-      "symbols_indexed": 1549,
+      "symbols_indexed": 1543,
       "packages_indexed": 64,
       "skills_count": 5,
       "pages_url": "https://abeta-dev.github.io/go-libs/"
@@ -65,7 +65,7 @@
       "stack": "go",
       "layer": "domain-go",
       "module": "github.com/abeta-dev/go-fintech-india",
-      "symbols_indexed": 211,
+      "symbols_indexed": 215,
       "packages_indexed": 1,
       "skills_count": 4,
       "pages_url": "https://abeta-dev.github.io/go-fintech-india/"
@@ -77,8 +77,8 @@
       "stack": "go",
       "layer": "application-go",
       "module": "github.com/abeta-dev/go-app-kit",
-      "symbols_indexed": 685,
-      "packages_indexed": 15,
+      "symbols_indexed": 746,
+      "packages_indexed": 16,
       "skills_count": 13,
       "pages_url": "https://abeta-dev.github.io/go-app-kit/"
     },
@@ -125,7 +125,7 @@
       "stack": "typescript-react",
       "layer": "web-frontend",
       "module": "@abeta.dev/react-libs",
-      "symbols_indexed": 1151,
+      "symbols_indexed": 1169,
       "packages_indexed": 33,
       "skills_count": 9,
       "pages_url": "https://abeta-dev.github.io/react-libs/"
@@ -152,7 +152,7 @@
       "stack": "go",
       "layer": "foundation-go",
       "module": "github.com/abeta-dev/go-libs",
-      "symbol_count": 1549,
+      "symbol_count": 1543,
       "skills": [
         "go-libs",
         "go-libs-resilience",
@@ -214,7 +214,7 @@
       "stack": "go",
       "layer": "domain-go",
       "module": "github.com/abeta-dev/go-fintech-india",
-      "symbol_count": 211,
+      "symbol_count": 215,
       "skills": [
         "go-fintech-india",
         "go-fintech-india-money-tax",
@@ -271,7 +271,7 @@
       "stack": "go",
       "layer": "application-go",
       "module": "github.com/abeta-dev/go-app-kit",
-      "symbol_count": 685,
+      "symbol_count": 746,
       "skills": [
         "go-app-kit",
         "go-app-kit-outbox",
@@ -505,7 +505,7 @@
       "stack": "typescript-react",
       "layer": "web-frontend",
       "module": "@abeta.dev/react-libs",
-      "symbol_count": 1151,
+      "symbol_count": 1169,
       "skills": [
         "react-libs",
         "react-libs-core",
@@ -5751,8 +5751,17 @@
       "package": "ginmw",
       "name": "AuthRateLimit",
       "file": "ginmw/ratelimit.go",
-      "line": 20,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/ratelimit.go#L20"
+      "line": 22,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/ratelimit.go#L22"
+    },
+    {
+      "id": "go-libs:ginmw:AuthRateLimitWithOptions",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "AuthRateLimitWithOptions",
+      "file": "ginmw/ratelimit.go",
+      "line": 74,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/ratelimit.go#L74"
     },
     {
       "id": "go-libs:ginmw:CORS",
@@ -5940,8 +5949,17 @@
       "package": "ginmw",
       "name": "GlobalRateLimit",
       "file": "ginmw/ratelimit.go",
-      "line": 15,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/ratelimit.go#L15"
+      "line": 17,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/ratelimit.go#L17"
+    },
+    {
+      "id": "go-libs:ginmw:GlobalRateLimitWithOptions",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "GlobalRateLimitWithOptions",
+      "file": "ginmw/ratelimit.go",
+      "line": 67,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/ratelimit.go#L67"
     },
     {
       "id": "go-libs:ginmw:Idempotency",
@@ -5969,6 +5987,15 @@
       "file": "ginmw/impersonation.go",
       "line": 15,
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/impersonation.go#L15"
+    },
+    {
+      "id": "go-libs:ginmw:LegacyClientIPKeyFunc",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "LegacyClientIPKeyFunc",
+      "file": "ginmw/ratelimit.go",
+      "line": 93,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/ratelimit.go#L93"
     },
     {
       "id": "go-libs:ginmw:LimitBodyAuth",
@@ -6120,8 +6147,17 @@
       "package": "ginmw",
       "name": "RateLimitWithLimiter",
       "file": "ginmw/ratelimit.go",
-      "line": 42,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/ratelimit.go#L42"
+      "line": 49,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/ratelimit.go#L49"
+    },
+    {
+      "id": "go-libs:ginmw:RateLimitWithLimiterOptions",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "RateLimitWithLimiterOptions",
+      "file": "ginmw/ratelimit.go",
+      "line": 84,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/ratelimit.go#L84"
     },
     {
       "id": "go-libs:ginmw:Recovery",
@@ -8473,42 +8509,6 @@
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L149"
     },
     {
-      "id": "go-libs:idempotency:*PGStore.Delete",
-      "repo": "go-libs",
-      "package": "idempotency",
-      "name": "*PGStore.Delete",
-      "file": "idempotency/postgres.go",
-      "line": 289,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/postgres.go#L289"
-    },
-    {
-      "id": "go-libs:idempotency:*PGStore.Lock",
-      "repo": "go-libs",
-      "package": "idempotency",
-      "name": "*PGStore.Lock",
-      "file": "idempotency/postgres.go",
-      "line": 142,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/postgres.go#L142"
-    },
-    {
-      "id": "go-libs:idempotency:*PGStore.Save",
-      "repo": "go-libs",
-      "package": "idempotency",
-      "name": "*PGStore.Save",
-      "file": "idempotency/postgres.go",
-      "line": 255,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/postgres.go#L255"
-    },
-    {
-      "id": "go-libs:idempotency:*PGStore.Unlock",
-      "repo": "go-libs",
-      "package": "idempotency",
-      "name": "*PGStore.Unlock",
-      "file": "idempotency/postgres.go",
-      "line": 275,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/postgres.go#L275"
-    },
-    {
       "id": "go-libs:idempotency:*responseRecorder.Unwrap",
       "repo": "go-libs",
       "package": "idempotency",
@@ -8549,27 +8549,27 @@
       "repo": "go-libs",
       "package": "idempotency",
       "name": "DefaultLockTTL",
-      "file": "idempotency/postgres.go",
-      "line": 21,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/postgres.go#L21"
+      "file": "idempotency/defaults.go",
+      "line": 12,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/defaults.go#L12"
     },
     {
       "id": "go-libs:idempotency:DefaultResponseTTL",
       "repo": "go-libs",
       "package": "idempotency",
       "name": "DefaultResponseTTL",
-      "file": "idempotency/postgres.go",
-      "line": 23,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/postgres.go#L23"
+      "file": "idempotency/defaults.go",
+      "line": 14,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/defaults.go#L14"
     },
     {
       "id": "go-libs:idempotency:DefaultTableName",
       "repo": "go-libs",
       "package": "idempotency",
       "name": "DefaultTableName",
-      "file": "idempotency/postgres.go",
-      "line": 19,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/postgres.go#L19"
+      "file": "idempotency/defaults.go",
+      "line": 10,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/defaults.go#L10"
     },
     {
       "id": "go-libs:idempotency:ErrAlreadyInProgress",
@@ -8579,15 +8579,6 @@
       "file": "idempotency/store.go",
       "line": 12,
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/store.go#L12"
-    },
-    {
-      "id": "go-libs:idempotency:IdempotencySchemaDDL",
-      "repo": "go-libs",
-      "package": "idempotency",
-      "name": "IdempotencySchemaDDL",
-      "file": "idempotency/postgres.go",
-      "line": 31,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/postgres.go#L31"
     },
     {
       "id": "go-libs:idempotency:KeyScopeFunc",
@@ -8644,15 +8635,6 @@
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L56"
     },
     {
-      "id": "go-libs:idempotency:NewPGStore",
-      "repo": "go-libs",
-      "package": "idempotency",
-      "name": "NewPGStore",
-      "file": "idempotency/postgres.go",
-      "line": 106,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/postgres.go#L106"
-    },
-    {
       "id": "go-libs:idempotency:Option",
       "repo": "go-libs",
       "package": "idempotency",
@@ -8660,24 +8642,6 @@
       "file": "idempotency/memory.go",
       "line": 29,
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L29"
-    },
-    {
-      "id": "go-libs:idempotency:PGOption",
-      "repo": "go-libs",
-      "package": "idempotency",
-      "name": "PGOption",
-      "file": "idempotency/postgres.go",
-      "line": 70,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/postgres.go#L70"
-    },
-    {
-      "id": "go-libs:idempotency:PGStore",
-      "repo": "go-libs",
-      "package": "idempotency",
-      "name": "PGStore",
-      "file": "idempotency/postgres.go",
-      "line": 52,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/postgres.go#L52"
     },
     {
       "id": "go-libs:idempotency:Record",
@@ -8797,33 +8761,6 @@
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L93"
     },
     {
-      "id": "go-libs:idempotency:WithPGLockTTL",
-      "repo": "go-libs",
-      "package": "idempotency",
-      "name": "WithPGLockTTL",
-      "file": "idempotency/postgres.go",
-      "line": 75,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/postgres.go#L75"
-    },
-    {
-      "id": "go-libs:idempotency:WithPGResponseTTL",
-      "repo": "go-libs",
-      "package": "idempotency",
-      "name": "WithPGResponseTTL",
-      "file": "idempotency/postgres.go",
-      "line": 86,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/postgres.go#L86"
-    },
-    {
-      "id": "go-libs:idempotency:WithPGTableName",
-      "repo": "go-libs",
-      "package": "idempotency",
-      "name": "WithPGTableName",
-      "file": "idempotency/postgres.go",
-      "line": 97,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/postgres.go#L97"
-    },
-    {
       "id": "go-libs:idempotency:WithResponseTTL",
       "repo": "go-libs",
       "package": "idempotency",
@@ -8847,8 +8784,8 @@
       "package": "idempotency/pgstore",
       "name": "*Store.Delete",
       "file": "idempotency/pgstore/pgstore.go",
-      "line": 307,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L307"
+      "line": 317,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L317"
     },
     {
       "id": "go-libs:idempotency/pgstore:*Store.Lock",
@@ -8856,8 +8793,8 @@
       "package": "idempotency/pgstore",
       "name": "*Store.Lock",
       "file": "idempotency/pgstore/pgstore.go",
-      "line": 172,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L172"
+      "line": 182,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L182"
     },
     {
       "id": "go-libs:idempotency/pgstore:*Store.Save",
@@ -8865,8 +8802,8 @@
       "package": "idempotency/pgstore",
       "name": "*Store.Save",
       "file": "idempotency/pgstore/pgstore.go",
-      "line": 279,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L279"
+      "line": 289,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L289"
     },
     {
       "id": "go-libs:idempotency/pgstore:*Store.Unlock",
@@ -8874,8 +8811,8 @@
       "package": "idempotency/pgstore",
       "name": "*Store.Unlock",
       "file": "idempotency/pgstore/pgstore.go",
-      "line": 296,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L296"
+      "line": 306,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L306"
     },
     {
       "id": "go-libs:idempotency/pgstore:DBTX",
@@ -8883,8 +8820,8 @@
       "package": "idempotency/pgstore",
       "name": "DBTX",
       "file": "idempotency/pgstore/pgstore.go",
-      "line": 38,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L38"
+      "line": 48,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L48"
     },
     {
       "id": "go-libs:idempotency/pgstore:DefaultLockTTL",
@@ -8919,8 +8856,8 @@
       "package": "idempotency/pgstore",
       "name": "New",
       "file": "idempotency/pgstore/pgstore.go",
-      "line": 141,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L141"
+      "line": 151,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L151"
     },
     {
       "id": "go-libs:idempotency/pgstore:Option",
@@ -8928,8 +8865,8 @@
       "package": "idempotency/pgstore",
       "name": "Option",
       "file": "idempotency/pgstore/pgstore.go",
-      "line": 100,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L100"
+      "line": 110,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L110"
     },
     {
       "id": "go-libs:idempotency/pgstore:SchemaDDL",
@@ -8937,8 +8874,8 @@
       "package": "idempotency/pgstore",
       "name": "SchemaDDL",
       "file": "idempotency/pgstore/pgstore.go",
-      "line": 32,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L32"
+      "line": 30,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L30"
     },
     {
       "id": "go-libs:idempotency/pgstore:Store",
@@ -8946,8 +8883,8 @@
       "package": "idempotency/pgstore",
       "name": "Store",
       "file": "idempotency/pgstore/pgstore.go",
-      "line": 87,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L87"
+      "line": 97,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L97"
     },
     {
       "id": "go-libs:idempotency/pgstore:WithLockTTL",
@@ -8955,8 +8892,8 @@
       "package": "idempotency/pgstore",
       "name": "WithLockTTL",
       "file": "idempotency/pgstore/pgstore.go",
-      "line": 104,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L104"
+      "line": 114,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L114"
     },
     {
       "id": "go-libs:idempotency/pgstore:WithNowFunc",
@@ -8964,8 +8901,8 @@
       "package": "idempotency/pgstore",
       "name": "WithNowFunc",
       "file": "idempotency/pgstore/pgstore.go",
-      "line": 132,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L132"
+      "line": 142,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L142"
     },
     {
       "id": "go-libs:idempotency/pgstore:WithResponseTTL",
@@ -8973,8 +8910,8 @@
       "package": "idempotency/pgstore",
       "name": "WithResponseTTL",
       "file": "idempotency/pgstore/pgstore.go",
-      "line": 114,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L114"
+      "line": 124,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L124"
     },
     {
       "id": "go-libs:idempotency/pgstore:WithTableName",
@@ -8982,8 +8919,8 @@
       "package": "idempotency/pgstore",
       "name": "WithTableName",
       "file": "idempotency/pgstore/pgstore.go",
-      "line": 124,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L124"
+      "line": 134,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/pgstore/pgstore.go#L134"
     },
     {
       "id": "go-libs:idgen:*Generator.MustNew",
@@ -11097,8 +11034,8 @@
       "package": "ratelimit",
       "name": "DefaultTrustedCIDRs",
       "file": "ratelimit/realip.go",
-      "line": 12,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L12"
+      "line": 13,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L13"
     },
     {
       "id": "go-libs:ratelimit:ExtractIP",
@@ -11106,8 +11043,8 @@
       "package": "ratelimit",
       "name": "ExtractIP",
       "file": "ratelimit/realip.go",
-      "line": 192,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L192"
+      "line": 232,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L232"
     },
     {
       "id": "go-libs:ratelimit:IsTrusted",
@@ -11115,8 +11052,8 @@
       "package": "ratelimit",
       "name": "IsTrusted",
       "file": "ratelimit/realip.go",
-      "line": 182,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L182"
+      "line": 204,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L204"
     },
     {
       "id": "go-libs:ratelimit:KeyFunc",
@@ -11133,8 +11070,8 @@
       "package": "ratelimit",
       "name": "KeyFuncWithRealIPOptions",
       "file": "ratelimit/realip.go",
-      "line": 256,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L256"
+      "line": 299,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L299"
     },
     {
       "id": "go-libs:ratelimit:KeyFuncWithTrustedProxies",
@@ -11142,8 +11079,8 @@
       "package": "ratelimit",
       "name": "KeyFuncWithTrustedProxies",
       "file": "ratelimit/realip.go",
-      "line": 246,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L246"
+      "line": 289,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L289"
     },
     {
       "id": "go-libs:ratelimit:LimitReporter",
@@ -11268,8 +11205,8 @@
       "package": "ratelimit",
       "name": "ParseCIDRorIP",
       "file": "ratelimit/realip.go",
-      "line": 206,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L206"
+      "line": 249,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L249"
     },
     {
       "id": "go-libs:ratelimit:ParseTrustedProxies",
@@ -11277,8 +11214,8 @@
       "package": "ratelimit",
       "name": "ParseTrustedProxies",
       "file": "ratelimit/realip.go",
-      "line": 228,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L228"
+      "line": 271,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L271"
     },
     {
       "id": "go-libs:ratelimit:RealIP",
@@ -11286,8 +11223,8 @@
       "package": "ratelimit",
       "name": "RealIP",
       "file": "ratelimit/realip.go",
-      "line": 87,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L87"
+      "line": 105,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L105"
     },
     {
       "id": "go-libs:ratelimit:RealIPOption",
@@ -11295,8 +11232,8 @@
       "package": "ratelimit",
       "name": "RealIPOption",
       "file": "ratelimit/realip.go",
-      "line": 37,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L37"
+      "line": 38,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L38"
     },
     {
       "id": "go-libs:ratelimit:RealIPWithOptions",
@@ -11304,8 +11241,8 @@
       "package": "ratelimit",
       "name": "RealIPWithOptions",
       "file": "ratelimit/realip.go",
-      "line": 65,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L65"
+      "line": 83,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L83"
     },
     {
       "id": "go-libs:ratelimit:RealIPWithProxies",
@@ -11313,8 +11250,8 @@
       "package": "ratelimit",
       "name": "RealIPWithProxies",
       "file": "ratelimit/realip.go",
-      "line": 177,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L177"
+      "line": 199,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L199"
     },
     {
       "id": "go-libs:ratelimit:ResultLimiter",
@@ -11349,8 +11286,8 @@
       "package": "ratelimit",
       "name": "TrustedProxies",
       "file": "ratelimit/realip.go",
-      "line": 22,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L22"
+      "line": 23,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L23"
     },
     {
       "id": "go-libs:ratelimit:TrustedProxies.IPNets",
@@ -11358,8 +11295,8 @@
       "package": "ratelimit",
       "name": "TrustedProxies.IPNets",
       "file": "ratelimit/realip.go",
-      "line": 25,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L25"
+      "line": 26,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L26"
     },
     {
       "id": "go-libs:ratelimit:TrustedProxies.RealIP",
@@ -11367,8 +11304,8 @@
       "package": "ratelimit",
       "name": "TrustedProxies.RealIP",
       "file": "ratelimit/realip.go",
-      "line": 30,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L30"
+      "line": 31,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L31"
     },
     {
       "id": "go-libs:ratelimit:WithClock",
@@ -11389,13 +11326,22 @@
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L88"
     },
     {
+      "id": "go-libs:ratelimit:WithIPv6PrefixMask",
+      "repo": "go-libs",
+      "package": "ratelimit",
+      "name": "WithIPv6PrefixMask",
+      "file": "ratelimit/realip.go",
+      "line": 71,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L71"
+    },
+    {
       "id": "go-libs:ratelimit:WithIgnoreXRealIP",
       "repo": "go-libs",
       "package": "ratelimit",
       "name": "WithIgnoreXRealIP",
       "file": "ratelimit/realip.go",
-      "line": 47,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L47"
+      "line": 49,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L49"
     },
     {
       "id": "go-libs:ratelimit:WithKeyFunc",
@@ -11448,8 +11394,8 @@
       "package": "ratelimit",
       "name": "WithStrictXFFSuffix",
       "file": "ratelimit/realip.go",
-      "line": 56,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L56"
+      "line": 58,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/realip.go#L58"
     },
     {
       "id": "go-libs:ratelimit:WithTrustedIPNets",
@@ -14589,8 +14535,8 @@
       "package": "urlguard",
       "name": "Clean",
       "file": "urlguard/urlguard.go",
-      "line": 300,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/urlguard/urlguard.go#L300"
+      "line": 304,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/urlguard/urlguard.go#L304"
     },
     {
       "id": "go-libs:urlguard:DefaultMaxLength",
@@ -14706,8 +14652,8 @@
       "package": "urlguard",
       "name": "IsBlockedIP",
       "file": "urlguard/urlguard.go",
-      "line": 227,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/urlguard/urlguard.go#L227"
+      "line": 231,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/urlguard/urlguard.go#L231"
     },
     {
       "id": "go-libs:urlguard:Option",
@@ -14724,8 +14670,8 @@
       "package": "urlguard",
       "name": "ResolveAndValidateIPs",
       "file": "urlguard/urlguard.go",
-      "line": 436,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/urlguard/urlguard.go#L436"
+      "line": 445,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/urlguard/urlguard.go#L445"
     },
     {
       "id": "go-libs:urlguard:Resolver",
@@ -14742,8 +14688,8 @@
       "package": "urlguard",
       "name": "SafeCheckRedirect",
       "file": "urlguard/urlguard.go",
-      "line": 314,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/urlguard/urlguard.go#L314"
+      "line": 323,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/urlguard/urlguard.go#L323"
     },
     {
       "id": "go-libs:urlguard:SafeDialContext",
@@ -14751,8 +14697,8 @@
       "package": "urlguard",
       "name": "SafeDialContext",
       "file": "urlguard/urlguard.go",
-      "line": 376,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/urlguard/urlguard.go#L376"
+      "line": 385,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/urlguard/urlguard.go#L385"
     },
     {
       "id": "go-libs:urlguard:SafeDialFunc",
@@ -14760,8 +14706,8 @@
       "package": "urlguard",
       "name": "SafeDialFunc",
       "file": "urlguard/urlguard.go",
-      "line": 387,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/urlguard/urlguard.go#L387"
+      "line": 396,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/urlguard/urlguard.go#L396"
     },
     {
       "id": "go-libs:urlguard:Validate",
@@ -14769,8 +14715,8 @@
       "package": "urlguard",
       "name": "Validate",
       "file": "urlguard/urlguard.go",
-      "line": 251,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/urlguard/urlguard.go#L251"
+      "line": 255,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/urlguard/urlguard.go#L255"
     },
     {
       "id": "go-libs:urlguard:WithAllowHTTP",
@@ -14805,8 +14751,8 @@
       "package": "urlguard",
       "name": "WithAllowedSchemes",
       "file": "urlguard/urlguard.go",
-      "line": 172,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/urlguard/urlguard.go#L172"
+      "line": 176,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/urlguard/urlguard.go#L176"
     },
     {
       "id": "go-libs:urlguard:WithMaxLength",
@@ -14823,8 +14769,8 @@
       "package": "urlguard",
       "name": "WithMaxRedirects",
       "file": "urlguard/urlguard.go",
-      "line": 162,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/urlguard/urlguard.go#L162"
+      "line": 166,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/urlguard/urlguard.go#L166"
     },
     {
       "id": "go-libs:urlguard:WithResolver",
@@ -14832,8 +14778,8 @@
       "package": "urlguard",
       "name": "WithResolver",
       "file": "urlguard/urlguard.go",
-      "line": 189,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/urlguard/urlguard.go#L189"
+      "line": 193,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/urlguard/urlguard.go#L193"
     },
     {
       "id": "go-libs:urlguard:WithStripSensitiveHeadersOnRedirect",
@@ -15111,8 +15057,8 @@
       "package": ".",
       "name": "ActiveTaxAct",
       "file": "taxref.go",
-      "line": 211,
-      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/taxref.go#L211"
+      "line": 222,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/taxref.go#L222"
     },
     {
       "id": "go-fintech-india:.:Add",
@@ -15309,8 +15255,8 @@
       "package": ".",
       "name": "CalculateBaseTDS",
       "file": "tds.go",
-      "line": 276,
-      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tds.go#L276"
+      "line": 278,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tds.go#L278"
     },
     {
       "id": "go-fintech-india:.:CalculateCashRunway",
@@ -15444,8 +15390,8 @@
       "package": ".",
       "name": "CalculateTDS",
       "file": "tds.go",
-      "line": 332,
-      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tds.go#L332"
+      "line": 334,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tds.go#L334"
     },
     {
       "id": "go-fintech-india:.:CalculateTDS201Interest",
@@ -15480,8 +15426,8 @@
       "package": ".",
       "name": "CalculateTDSWithThreshold",
       "file": "tds.go",
-      "line": 418,
-      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tds.go#L418"
+      "line": 420,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tds.go#L420"
     },
     {
       "id": "go-fintech-india:.:CalculateTaxableFromInclusive",
@@ -15581,6 +15527,24 @@
       "file": "fy.go",
       "line": 84,
       "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/fy.go#L84"
+    },
+    {
+      "id": "go-fintech-india:.:DeducteeKind",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "DeducteeKind",
+      "file": "tds.go",
+      "line": 498,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tds.go#L498"
+    },
+    {
+      "id": "go-fintech-india:.:DeducteeKindFromPAN",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "DeducteeKindFromPAN",
+      "file": "tds.go",
+      "line": 661,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tds.go#L661"
     },
     {
       "id": "go-fintech-india:.:Donation80GInput",
@@ -15687,8 +15651,8 @@
       "package": ".",
       "name": "ErrUnknownTaxRefKey",
       "file": "taxref.go",
-      "line": 91,
-      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/taxref.go#L91"
+      "line": 96,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/taxref.go#L96"
     },
     {
       "id": "go-fintech-india:.:EvaluateDonation80G",
@@ -16011,8 +15975,8 @@
       "package": ".",
       "name": "ListTaxReferences",
       "file": "taxref.go",
-      "line": 255,
-      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/taxref.go#L255"
+      "line": 266,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/taxref.go#L266"
     },
     {
       "id": "go-fintech-india:.:MICRBankCode",
@@ -16416,8 +16380,8 @@
       "package": ".",
       "name": "ResolveTaxReference",
       "file": "taxref.go",
-      "line": 223,
-      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/taxref.go#L223"
+      "line": 234,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/taxref.go#L234"
     },
     {
       "id": "go-fintech-india:.:RoundToNearestRupee",
@@ -16596,8 +16560,26 @@
       "package": ".",
       "name": "TDSBreakdown",
       "file": "tds.go",
-      "line": 64,
-      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tds.go#L64"
+      "line": 66,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tds.go#L66"
+    },
+    {
+      "id": "go-fintech-india:.:TDSPaymentCode",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "TDSPaymentCode",
+      "file": "tds.go",
+      "line": 698,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tds.go#L698"
+    },
+    {
+      "id": "go-fintech-india:.:TDSPaymentCodeResult",
+      "repo": "go-fintech-india",
+      "package": ".",
+      "name": "TDSPaymentCodeResult",
+      "file": "tds.go",
+      "line": 532,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tds.go#L532"
     },
     {
       "id": "go-fintech-india:.:TDSRateBps",
@@ -16605,8 +16587,8 @@
       "package": ".",
       "name": "TDSRateBps",
       "file": "tds.go",
-      "line": 289,
-      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tds.go#L289"
+      "line": 291,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tds.go#L291"
     },
     {
       "id": "go-fintech-india:.:TDSSection",
@@ -16614,8 +16596,8 @@
       "package": ".",
       "name": "TDSSection",
       "file": "tds.go",
-      "line": 9,
-      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tds.go#L9"
+      "line": 11,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tds.go#L11"
     },
     {
       "id": "go-fintech-india:.:TDSThreshold",
@@ -16623,8 +16605,8 @@
       "package": ".",
       "name": "TDSThreshold",
       "file": "tds.go",
-      "line": 315,
-      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tds.go#L315"
+      "line": 317,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tds.go#L317"
     },
     {
       "id": "go-fintech-india:.:TDSThresholdBreakdown",
@@ -16632,8 +16614,8 @@
       "package": ".",
       "name": "TDSThresholdBreakdown",
       "file": "tds.go",
-      "line": 91,
-      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tds.go#L91"
+      "line": 93,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tds.go#L93"
     },
     {
       "id": "go-fintech-india:.:TDSThresholdRule",
@@ -16641,8 +16623,8 @@
       "package": ".",
       "name": "TDSThresholdRule",
       "file": "tds.go",
-      "line": 81,
-      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tds.go#L81"
+      "line": 83,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/tds.go#L83"
     },
     {
       "id": "go-fintech-india:.:TallyLedgerEntry",
@@ -16695,8 +16677,8 @@
       "package": ".",
       "name": "TaxReference",
       "file": "taxref.go",
-      "line": 77,
-      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/taxref.go#L77"
+      "line": 82,
+      "url": "https://github.com/Abeta-dev/go-fintech-india/blob/main/taxref.go#L82"
     },
     {
       "id": "go-fintech-india:.:TaxRegime",
@@ -19082,6 +19064,555 @@
       "file": "linkpreview/linkpreview.go",
       "line": 145,
       "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/linkpreview/linkpreview.go#L145"
+    },
+    {
+      "id": "go-app-kit:mongo:*AuditStore.Append",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "*AuditStore.Append",
+      "file": "mongo/audit.go",
+      "line": 87,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/audit.go#L87"
+    },
+    {
+      "id": "go-app-kit:mongo:*AuditStore.LastHash",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "*AuditStore.LastHash",
+      "file": "mongo/audit.go",
+      "line": 128,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/audit.go#L128"
+    },
+    {
+      "id": "go-app-kit:mongo:*AuditStore.ListByTenant",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "*AuditStore.ListByTenant",
+      "file": "mongo/audit.go",
+      "line": 170,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/audit.go#L170"
+    },
+    {
+      "id": "go-app-kit:mongo:*AuditStore.ListByTenantAfter",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "*AuditStore.ListByTenantAfter",
+      "file": "mongo/audit.go",
+      "line": 178,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/audit.go#L178"
+    },
+    {
+      "id": "go-app-kit:mongo:*FeatureFlagStore.DeleteOverride",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "*FeatureFlagStore.DeleteOverride",
+      "file": "mongo/featureflag.go",
+      "line": 211,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/featureflag.go#L211"
+    },
+    {
+      "id": "go-app-kit:mongo:*FeatureFlagStore.LoadFlags",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "*FeatureFlagStore.LoadFlags",
+      "file": "mongo/featureflag.go",
+      "line": 92,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/featureflag.go#L92"
+    },
+    {
+      "id": "go-app-kit:mongo:*FeatureFlagStore.LoadOverrides",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "*FeatureFlagStore.LoadOverrides",
+      "file": "mongo/featureflag.go",
+      "line": 112,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/featureflag.go#L112"
+    },
+    {
+      "id": "go-app-kit:mongo:*FeatureFlagStore.SetOverride",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "*FeatureFlagStore.SetOverride",
+      "file": "mongo/featureflag.go",
+      "line": 178,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/featureflag.go#L178"
+    },
+    {
+      "id": "go-app-kit:mongo:*FeatureFlagStore.UpsertFlag",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "*FeatureFlagStore.UpsertFlag",
+      "file": "mongo/featureflag.go",
+      "line": 146,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/featureflag.go#L146"
+    },
+    {
+      "id": "go-app-kit:mongo:*IdempotencyStore.Delete",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "*IdempotencyStore.Delete",
+      "file": "mongo/idempotency.go",
+      "line": 370,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/idempotency.go#L370"
+    },
+    {
+      "id": "go-app-kit:mongo:*IdempotencyStore.Lock",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "*IdempotencyStore.Lock",
+      "file": "mongo/idempotency.go",
+      "line": 213,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/idempotency.go#L213"
+    },
+    {
+      "id": "go-app-kit:mongo:*IdempotencyStore.Save",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "*IdempotencyStore.Save",
+      "file": "mongo/idempotency.go",
+      "line": 313,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/idempotency.go#L313"
+    },
+    {
+      "id": "go-app-kit:mongo:*IdempotencyStore.Unlock",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "*IdempotencyStore.Unlock",
+      "file": "mongo/idempotency.go",
+      "line": 354,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/idempotency.go#L354"
+    },
+    {
+      "id": "go-app-kit:mongo:*LeaseStore.Release",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "*LeaseStore.Release",
+      "file": "mongo/lease.go",
+      "line": 193,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/lease.go#L193"
+    },
+    {
+      "id": "go-app-kit:mongo:*LeaseStore.Renew",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "*LeaseStore.Renew",
+      "file": "mongo/lease.go",
+      "line": 162,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/lease.go#L162"
+    },
+    {
+      "id": "go-app-kit:mongo:*LeaseStore.TryAcquire",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "*LeaseStore.TryAcquire",
+      "file": "mongo/lease.go",
+      "line": 89,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/lease.go#L89"
+    },
+    {
+      "id": "go-app-kit:mongo:*OutboxStore.Enqueue",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "*OutboxStore.Enqueue",
+      "file": "mongo/outbox.go",
+      "line": 172,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/outbox.go#L172"
+    },
+    {
+      "id": "go-app-kit:mongo:*OutboxStore.FetchPendingBatch",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "*OutboxStore.FetchPendingBatch",
+      "file": "mongo/outbox.go",
+      "line": 257,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/outbox.go#L257"
+    },
+    {
+      "id": "go-app-kit:mongo:*OutboxStore.MarkFailed",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "*OutboxStore.MarkFailed",
+      "file": "mongo/outbox.go",
+      "line": 394,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/outbox.go#L394"
+    },
+    {
+      "id": "go-app-kit:mongo:*OutboxStore.MarkPublished",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "*OutboxStore.MarkPublished",
+      "file": "mongo/outbox.go",
+      "line": 371,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/outbox.go#L371"
+    },
+    {
+      "id": "go-app-kit:mongo:*OutboxStore.Reschedule",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "*OutboxStore.Reschedule",
+      "file": "mongo/outbox.go",
+      "line": 410,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/outbox.go#L410"
+    },
+    {
+      "id": "go-app-kit:mongo:AuditStore",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "AuditStore",
+      "file": "mongo/audit.go",
+      "line": 34,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/audit.go#L34"
+    },
+    {
+      "id": "go-app-kit:mongo:DefaultAuditCollection",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "DefaultAuditCollection",
+      "file": "mongo/audit.go",
+      "line": 18,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/audit.go#L18"
+    },
+    {
+      "id": "go-app-kit:mongo:DefaultAuditListLimit",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "DefaultAuditListLimit",
+      "file": "mongo/audit.go",
+      "line": 21,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/audit.go#L21"
+    },
+    {
+      "id": "go-app-kit:mongo:DefaultFlagCollection",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "DefaultFlagCollection",
+      "file": "mongo/featureflag.go",
+      "line": 17,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/featureflag.go#L17"
+    },
+    {
+      "id": "go-app-kit:mongo:DefaultIdempotencyCollection",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "DefaultIdempotencyCollection",
+      "file": "mongo/idempotency.go",
+      "line": 18,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/idempotency.go#L18"
+    },
+    {
+      "id": "go-app-kit:mongo:DefaultLeaseCollection",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "DefaultLeaseCollection",
+      "file": "mongo/lease.go",
+      "line": 14,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/lease.go#L14"
+    },
+    {
+      "id": "go-app-kit:mongo:DefaultLockTTL",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "DefaultLockTTL",
+      "file": "mongo/idempotency.go",
+      "line": 20,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/idempotency.go#L20"
+    },
+    {
+      "id": "go-app-kit:mongo:DefaultOutboxCollection",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "DefaultOutboxCollection",
+      "file": "mongo/outbox.go",
+      "line": 15,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/outbox.go#L15"
+    },
+    {
+      "id": "go-app-kit:mongo:DefaultOverrideCollection",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "DefaultOverrideCollection",
+      "file": "mongo/featureflag.go",
+      "line": 18,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/featureflag.go#L18"
+    },
+    {
+      "id": "go-app-kit:mongo:DefaultResponseTTL",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "DefaultResponseTTL",
+      "file": "mongo/idempotency.go",
+      "line": 22,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/idempotency.go#L22"
+    },
+    {
+      "id": "go-app-kit:mongo:EnsureAuditIndexes",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "EnsureAuditIndexes",
+      "file": "mongo/audit.go",
+      "line": 67,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/audit.go#L67"
+    },
+    {
+      "id": "go-app-kit:mongo:EnsureFeatureFlagIndexes",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "EnsureFeatureFlagIndexes",
+      "file": "mongo/featureflag.go",
+      "line": 67,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/featureflag.go#L67"
+    },
+    {
+      "id": "go-app-kit:mongo:EnsureIdempotencyIndexes",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "EnsureIdempotencyIndexes",
+      "file": "mongo/idempotency.go",
+      "line": 126,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/idempotency.go#L126"
+    },
+    {
+      "id": "go-app-kit:mongo:EnsureLeaseIndexes",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "EnsureLeaseIndexes",
+      "file": "mongo/lease.go",
+      "line": 61,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/lease.go#L61"
+    },
+    {
+      "id": "go-app-kit:mongo:EnsureOutboxIndexes",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "EnsureOutboxIndexes",
+      "file": "mongo/outbox.go",
+      "line": 114,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/outbox.go#L114"
+    },
+    {
+      "id": "go-app-kit:mongo:ErrEmptyKey",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "ErrEmptyKey",
+      "file": "mongo/idempotency.go",
+      "line": 32,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/idempotency.go#L32"
+    },
+    {
+      "id": "go-app-kit:mongo:ErrIdempotencyContended",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "ErrIdempotencyContended",
+      "file": "mongo/idempotency.go",
+      "line": 40,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/idempotency.go#L40"
+    },
+    {
+      "id": "go-app-kit:mongo:ErrIdempotencyLockLost",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "ErrIdempotencyLockLost",
+      "file": "mongo/idempotency.go",
+      "line": 37,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/idempotency.go#L37"
+    },
+    {
+      "id": "go-app-kit:mongo:ErrInvalidTTL",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "ErrInvalidTTL",
+      "file": "mongo/idempotency.go",
+      "line": 34,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/idempotency.go#L34"
+    },
+    {
+      "id": "go-app-kit:mongo:ErrNilCollection",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "ErrNilCollection",
+      "file": "mongo/collection.go",
+      "line": 15,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/collection.go#L15"
+    },
+    {
+      "id": "go-app-kit:mongo:FeatureFlagOption",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "FeatureFlagOption",
+      "file": "mongo/featureflag.go",
+      "line": 32,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/featureflag.go#L32"
+    },
+    {
+      "id": "go-app-kit:mongo:FeatureFlagStore",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "FeatureFlagStore",
+      "file": "mongo/featureflag.go",
+      "line": 23,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/featureflag.go#L23"
+    },
+    {
+      "id": "go-app-kit:mongo:IdempotencyOption",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "IdempotencyOption",
+      "file": "mongo/idempotency.go",
+      "line": 60,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/idempotency.go#L60"
+    },
+    {
+      "id": "go-app-kit:mongo:IdempotencyStore",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "IdempotencyStore",
+      "file": "mongo/idempotency.go",
+      "line": 49,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/idempotency.go#L49"
+    },
+    {
+      "id": "go-app-kit:mongo:LeaseOption",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "LeaseOption",
+      "file": "mongo/lease.go",
+      "line": 30,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/lease.go#L30"
+    },
+    {
+      "id": "go-app-kit:mongo:LeaseStore",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "LeaseStore",
+      "file": "mongo/lease.go",
+      "line": 19,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/lease.go#L19"
+    },
+    {
+      "id": "go-app-kit:mongo:NewAuditStore",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "NewAuditStore",
+      "file": "mongo/audit.go",
+      "line": 41,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/audit.go#L41"
+    },
+    {
+      "id": "go-app-kit:mongo:NewFeatureFlagStore",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "NewFeatureFlagStore",
+      "file": "mongo/featureflag.go",
+      "line": 44,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/featureflag.go#L44"
+    },
+    {
+      "id": "go-app-kit:mongo:NewIdempotencyStore",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "NewIdempotencyStore",
+      "file": "mongo/idempotency.go",
+      "line": 100,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/idempotency.go#L100"
+    },
+    {
+      "id": "go-app-kit:mongo:NewLeaseStore",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "NewLeaseStore",
+      "file": "mongo/lease.go",
+      "line": 42,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/lease.go#L42"
+    },
+    {
+      "id": "go-app-kit:mongo:NewOutboxStore",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "NewOutboxStore",
+      "file": "mongo/outbox.go",
+      "line": 65,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/outbox.go#L65"
+    },
+    {
+      "id": "go-app-kit:mongo:OutboxOption",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "OutboxOption",
+      "file": "mongo/outbox.go",
+      "line": 41,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/outbox.go#L41"
+    },
+    {
+      "id": "go-app-kit:mongo:OutboxStore",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "OutboxStore",
+      "file": "mongo/outbox.go",
+      "line": 28,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/outbox.go#L28"
+    },
+    {
+      "id": "go-app-kit:mongo:WithFeatureFlagClock",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "WithFeatureFlagClock",
+      "file": "mongo/featureflag.go",
+      "line": 35,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/featureflag.go#L35"
+    },
+    {
+      "id": "go-app-kit:mongo:WithIdempotencyClock",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "WithIdempotencyClock",
+      "file": "mongo/idempotency.go",
+      "line": 91,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/idempotency.go#L91"
+    },
+    {
+      "id": "go-app-kit:mongo:WithIdempotencyLockTTL",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "WithIdempotencyLockTTL",
+      "file": "mongo/idempotency.go",
+      "line": 64,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/idempotency.go#L64"
+    },
+    {
+      "id": "go-app-kit:mongo:WithIdempotencyResponseTTL",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "WithIdempotencyResponseTTL",
+      "file": "mongo/idempotency.go",
+      "line": 78,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/idempotency.go#L78"
+    },
+    {
+      "id": "go-app-kit:mongo:WithLeaseClock",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "WithLeaseClock",
+      "file": "mongo/lease.go",
+      "line": 33,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/lease.go#L33"
+    },
+    {
+      "id": "go-app-kit:mongo:WithOutboxClock",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "WithOutboxClock",
+      "file": "mongo/outbox.go",
+      "line": 56,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/outbox.go#L56"
+    },
+    {
+      "id": "go-app-kit:mongo:WithOutboxLeaseDuration",
+      "repo": "go-app-kit",
+      "package": "mongo",
+      "name": "WithOutboxLeaseDuration",
+      "file": "mongo/outbox.go",
+      "line": 44,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/mongo/outbox.go#L44"
     },
     {
       "id": "go-app-kit:notifications:*APNSSender.Channel",
@@ -36157,6 +36688,24 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/ui/data-sheet:DataSheetRowTone",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/data-sheet",
+      "name": "DataSheetRowTone",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/ui/data-sheet:DataSheetSelection",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/data-sheet",
+      "name": "DataSheetSelection",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/ui/data-sheet:EditableCodeCell",
       "repo": "react-libs",
       "package": "@abeta.dev/ui/data-sheet",
@@ -36202,10 +36751,46 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/ui/data-sheet:LegacyPrefsAdapter",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/data-sheet",
+      "name": "LegacyPrefsAdapter",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/ui/data-sheet:MigrateLegacyPrefsStatus",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/data-sheet",
+      "name": "MigrateLegacyPrefsStatus",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/ui/data-sheet:ParsedSheetPrefs",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/data-sheet",
+      "name": "ParsedSheetPrefs",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/ui/data-sheet:ResolvedDataSheetLabels",
       "repo": "react-libs",
       "package": "@abeta.dev/ui/data-sheet",
       "name": "ResolvedDataSheetLabels",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/ui/data-sheet:SHEET_PREFS_VERSION",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/data-sheet",
+      "name": "SHEET_PREFS_VERSION",
       "file": "packages/ui/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
@@ -36224,6 +36809,15 @@
       "repo": "react-libs",
       "package": "@abeta.dev/ui/data-sheet",
       "name": "SheetCheckbox",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/ui/data-sheet:SheetColumn",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/data-sheet",
+      "name": "SheetColumn",
       "file": "packages/ui/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
@@ -36256,10 +36850,37 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/ui/data-sheet:SheetLoadMoreFooter",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/data-sheet",
+      "name": "SheetLoadMoreFooter",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/ui/data-sheet:SheetLoadMoreStatus",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/data-sheet",
+      "name": "SheetLoadMoreStatus",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/ui/data-sheet:SheetPersistedState",
       "repo": "react-libs",
       "package": "@abeta.dev/ui/data-sheet",
       "name": "SheetPersistedState",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/ui/data-sheet:SheetPrefs",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/data-sheet",
+      "name": "SheetPrefs",
       "file": "packages/ui/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
@@ -36301,6 +36922,24 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/ui/data-sheet:createSheetColumns",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/data-sheet",
+      "name": "createSheetColumns",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/ui/data-sheet:defineSheetColumn",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/data-sheet",
+      "name": "defineSheetColumn",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/ui/data-sheet:exportSheetCsv",
       "repo": "react-libs",
       "package": "@abeta.dev/ui/data-sheet",
@@ -36337,6 +36976,15 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/ui/data-sheet:migrateLegacyPrefs",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/data-sheet",
+      "name": "migrateLegacyPrefs",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/ui/data-sheet:normalizeSelectionRange",
       "repo": "react-libs",
       "package": "@abeta.dev/ui/data-sheet",
@@ -36346,10 +36994,55 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/ui/data-sheet:normalizeSheetPrefs",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/data-sheet",
+      "name": "normalizeSheetPrefs",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/ui/data-sheet:parseSheetPrefs",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/data-sheet",
+      "name": "parseSheetPrefs",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/ui/data-sheet:parseSheetPrefsDetailed",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/data-sheet",
+      "name": "parseSheetPrefsDetailed",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/ui/data-sheet:serializeSheetPrefs",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/data-sheet",
+      "name": "serializeSheetPrefs",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/ui/data-sheet:useSheetKeyboard",
       "repo": "react-libs",
       "package": "@abeta.dev/ui/data-sheet",
       "name": "useSheetKeyboard",
+      "file": "packages/ui/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/ui/data-sheet:useSheetLoadMore",
+      "repo": "react-libs",
+      "package": "@abeta.dev/ui/data-sheet",
+      "name": "useSheetLoadMore",
       "file": "packages/ui/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/ui/src/index.ts"
