@@ -57,7 +57,7 @@ SECRET_RX = re.compile(
 GO_FUNC_RX = re.compile(r"^func\s+(?:\([^)]+\)\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*(?:\[[^\]]+\])?\(")
 KT_FUNC_RX = re.compile(
     r"^\s*(?:(?:public|private|internal|protected|override|suspend|inline|operator|infix|open|final|expect|actual)\s+)*"
-    r"fun\s+(?:<[^>]+>\s+)?(?:[A-Za-z0-9_<>?.,\s]+\.)?([A-Za-z_][A-Za-z0-9_]*)\s*\("
+    r"fun\s+(?:<[^>]+>\s+)?(?:[A-Za-z0-9_<>?.,]+\.)?([A-Za-z_][A-Za-z0-9_]*)\s*\("
 )
 KT_BACKTICK_FUNC_RX = re.compile(
     r"^\s*(?:(?:public|private|internal|protected|override|suspend|inline|operator|infix|open|final|expect|actual)\s+)*"
@@ -140,9 +140,33 @@ TS_TYPE_RX = re.compile(
     r"^\s*(?:export\s+)?(?:declare\s+)?(?:abstract\s+)?(?:class|interface|type|enum)\s+([A-Za-z_][A-Za-z0-9_]*)\b"
 )
 TS_EXPORT_CONST_RX = re.compile(r"^\s*export\s+const\s+([A-Za-z_][A-Za-z0-9_]*)\b")
-TS_TEST_CALL_RX = re.compile(
-    r"""^\s*(?:describe|it|test)(?:\.(?:only|skip|concurrent|each))?\s*\(\s*(['"`])((?:\\.|(?!\1).)+)\1"""
+TS_TEST_CALL_PREFIX_RX = re.compile(
+    r"""^\s*(?:describe|it|test)(?:\.(?:only|skip|concurrent|each))?\s*\(\s*(['"`])"""
 )
+
+
+def _extract_ts_test_title(line: str) -> str | None:
+    """Linear-time extractor for JS/TS describe/it/test quoted or template-literal titles."""
+    m = TS_TEST_CALL_PREFIX_RX.match(line)
+    if not m:
+        return None
+    quote = m.group(1)
+    idx = m.end()
+    chars: list[str] = []
+    escaped = False
+    while idx < len(line):
+        ch = line[idx]
+        if escaped:
+            chars.append(ch)
+            escaped = False
+        elif ch == "\\":
+            escaped = True
+        elif ch == quote:
+            return "".join(chars)
+        else:
+            chars.append(ch)
+        idx += 1
+    return None
 
 
 @dataclass(frozen=True)
@@ -678,9 +702,9 @@ def _iter_declared_symbols(rel: str, lines: list[str]) -> list[tuple[int, str, b
             m = TS_FUNC_RX.match(code) or TS_TYPE_RX.match(code) or TS_EXPORT_CONST_RX.match(code)
             if m:
                 declared.append((idx, m.group(1), False))
-            tm = TS_TEST_CALL_RX.match(line)
-            if tm:
-                declared.append((idx, tm.group(2), True))
+            title = _extract_ts_test_title(line)
+            if title is not None:
+                declared.append((idx, title, True))
     return declared
 
 
