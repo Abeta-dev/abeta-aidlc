@@ -4,13 +4,17 @@ on:
   workflow_call:
     inputs:
       pr_number:
-        description: "Pull request number to verify for unresolved threads, active CHANGES_REQUESTED, and blocking HEAD reviews"
+        description: "Pull request number to verify (no-op when empty, e.g. on push to main)"
         type: string
-        required: true
+        default: ""
       fail_on_outdated:
         description: "Also fail when unresolved-but-outdated review threads exist"
         type: boolean
         default: false
+      harness_ref:
+        description: "Optional Abeta-dev/abeta-aidlc git ref or 40-char SHA to check out (defaults to main)"
+        type: string
+        default: main
 
 permissions:
   contents: read
@@ -32,7 +36,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Abeta-dev/abeta-aidlc
-          ref: main
+          ref: ${{ inputs.harness_ref }}
           path: .aidlc-harness
           persist-credentials: false
       - name: Set up Python 3.12
@@ -42,10 +46,14 @@ jobs:
       - name: Run deterministic anti-rubber-stamp PR review gate
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ inputs.pr_number }}
+          PR_NUMBER: ${{ inputs.pr_number || github.event.pull_request.number }}
           FAIL_ON_OUTDATED: ${{ inputs.fail_on_outdated }}
         run: |
           set -euo pipefail
+          if [ -z "${PR_NUMBER}" ]; then
+            echo "No PR context (e.g. push to default branch); skipping PR review integrity gate."
+            exit 0
+          fi
           if [[ ! "${PR_NUMBER}" =~ ^[0-9]+$ ]]; then
             echo "Invalid PR_NUMBER: must be a positive integer." >&2
             exit 1

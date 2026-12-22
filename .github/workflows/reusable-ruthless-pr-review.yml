@@ -15,6 +15,14 @@ on:
         description: "Minimum deterministic finding severity that fails the gate (none, blocking, high, medium, low)"
         type: string
         default: high
+      pr_title:
+        description: "Optional PR title to audit for non-descriptive tracking/phase/wave prefixes"
+        type: string
+        default: ""
+      harness_ref:
+        description: "Optional Abeta-dev/abeta-aidlc git ref or 40-char SHA to check out (defaults to main)"
+        type: string
+        default: main
 
 permissions:
   contents: read
@@ -24,7 +32,7 @@ env:
 
 jobs:
   ruthless-static-audit:
-    name: Ruthless Static PR Audit (SOLID, DRY, Cohesion, Footprint & Perf)
+    name: Ruthless Static PR Audit (SOLID, DRY, Cohesion, Security, Naming & Perf)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -39,7 +47,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Abeta-dev/abeta-aidlc
-          ref: main
+          ref: ${{ inputs.harness_ref }}
           path: .aidlc-harness
           persist-credentials: false
       - name: Set up Python 3.12
@@ -52,6 +60,7 @@ jobs:
           PR_BASE_REF: ${{ github.base_ref }}
           FAIL_ON: ${{ inputs.fail_on }}
           STACK: ${{ inputs.stack }}
+          PR_TITLE: ${{ inputs.pr_title || github.event.pull_request.title }}
         run: |
           set -euo pipefail
           if [ -n "${INPUT_BASE_REF}" ] && [ "${INPUT_BASE_REF}" != "origin/main" ]; then
@@ -79,6 +88,7 @@ jobs:
           python3 .aidlc-harness/harness/ruthless_pr_audit.py \
             --root . \
             --base-ref "${EFFECTIVE_BASE_REF}" \
+            --pr-title "${PR_TITLE}" \
             --fail-on "${FAIL_ON}" \
             --format markdown | tee /tmp/ruthless-audit.md
           if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then

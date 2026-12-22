@@ -1,4 +1,4 @@
-# Abeta-dev AI-DLC Control Plane (`abeta-aidlc` · `v0.5.0`)
+# Abeta-dev AI-DLC Control Plane (`abeta-aidlc` · `v0.6.0`)
 
 **Federated Context Graph, Knowledge Graph, Cross-Repo Wire-Parity Harness (5 frozen contracts), Reusable Guardrails, Deterministic AI-DLC Evals, 11 Portable Cross-Repo Skills, Multi-IDE Support (8 AI IDEs/CLIs), and Zero-Dependency MCP Server** unifying all **8 active `Abeta-dev` open-source repositories**.
 
@@ -82,7 +82,9 @@ abeta-aidlc/
 ├── harness/
 │   ├── wire_parity_check.py            # Automated Go <-> TypeScript <-> Kotlin contract verifier
 │   ├── check_ecosystem_drift.py        # Live GitHub Release & public registry drift detector
-│   ├── ruthless_pr_audit.py            # Deterministic static SOLID/DRY/perf/brand/naming PR auditor
+│   ├── ruthless_pr_audit.py            # Deterministic static SOLID/DRY/security/perf/brand/naming PR auditor
+│   ├── ruthless_security_rules.py      # Extended Go, React/TS, Push, Docker, K8s & OTel security rules
+│   ├── ruthless_ai_review.py           # Centralized fork-safe brutal multi-chunk AI PR reviewer (GitHub Models + BYOK)
 │   ├── check_pr_review_gate.py         # Anti-rubber-stamp PR review & unresolved-thread integrity gate
 │   └── check_hygiene.sh                # Local-path, secret, brand, naming, llms.txt & version lock-step gate
 ├── evals/

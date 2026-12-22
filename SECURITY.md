@@ -4,8 +4,9 @@
 
 | Version Series | Security Updates | Status |
 | :--- | :---: | :--- |
-| `0.5.x` | Yes | **Active / Current** (currently `v0.5.0`) |
-| `0.4.x` | Yes | Maintenance |
+| `0.6.x` | Yes | **Active / Current** (currently `v0.6.0`) |
+| `0.5.x` | Yes | Maintenance |
+| `0.4.x` | No | End of Life |
 | `0.3.x` | No | End of Life |
 | `0.2.x` | No | End of Life |
 | `0.1.x` | No | End of Life |
