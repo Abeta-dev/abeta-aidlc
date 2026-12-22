@@ -50,7 +50,7 @@ def fetch_text(repo: dict[str, Any], rel_path: str, mode: str) -> str | None:
         if mode == "local":
             return None
     raw_url = f"https://raw.githubusercontent.com/{repo['repo']}/main/{rel_path}"
-    req = urllib.request.Request(raw_url, headers={"User-Agent": "abeta-aidlc-sync/0.6.1"})
+    req = urllib.request.Request(raw_url, headers={"User-Agent": "abeta-aidlc-sync/0.6.2"})
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
             return resp.read().decode("utf-8", errors="ignore")
@@ -187,7 +187,7 @@ def extract_go_ast_fallback(repo: dict[str, Any], mode: str) -> list[dict[str, A
             return []
 
     tar_url = f"https://codeload.github.com/{repo_slug}/tar.gz/refs/heads/main"
-    req = urllib.request.Request(tar_url, headers={"User-Agent": "abeta-aidlc-sync/0.6.1"})
+    req = urllib.request.Request(tar_url, headers={"User-Agent": "abeta-aidlc-sync/0.6.2"})
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             raw_bytes = resp.read()
