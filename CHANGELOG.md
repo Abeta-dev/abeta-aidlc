@@ -4,6 +4,27 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-12-22
+
+### Added
+- **Centralized Brutal Multi-Chunk AI PR Reviewer (`harness/ruthless_ai_review.py` + `tests/test_ruthless_ai_review.py` + upgraded `.github/workflows/reusable-ruthless-ai-review.yml`)**:
+  - Replaces 400+ lines of copy-pasted inline YAML scripts across consuming repositories with one zero-dependency, unit-tested, 100% fork-safe Python engine.
+  - Filters generated/lockfile noise from LLM token budgets, prioritizes production code → infra/Docker/K8s/alerts → tests → docs, and reviews up to **4 chunks (`~96 KiB`)** before synthesizing one deduplicated verdict (`VERDICT: MERGE-READY` or `VERDICT: NEEDS FIXES` with `**[P0/BLOCKING]**`/`**[P1/HIGH]**` citations and `Reviewed commit: <sha>`).
+  - Injects full 6-step grounded context (`abeta-ruthless-pr-review` + stack addon skill, repo `pr-reviewer.agent.md`, `AGENTS.md`, Architecture/Flow/Pattern docs, and domain skills index).
+  - Supports BYOK auto-upgrade (`ANTHROPIC_API_KEY` → `claude-sonnet-4-6`, `GEMINI_API_KEY` → `gemini-2.5-pro`, `OPENAI_API_KEY` → `gpt-4.1`) and zero-secret GitHub Models defaulting to `openai/gpt-4.1` with automatic graceful fallback to `openai/gpt-4.1-mini`.
+  - Upserts sticky summary comment AND posts a real commit-anchored Pull Request `COMMENT` review (`--post-pr-review`) so `reusable-pr-review-gate.yml` (`check_pr_review_gate.py`) mechanically blocks merge whenever `P0`/`P1` findings remain unaddressed.
+- **13 New Real-World Deterministic Security, Concurrency, Reliability & Observability Rules (`harness/ruthless_security_rules.py`, wired into `harness/ruthless_pr_audit.py`)**:
+  - **Go**: `go-xml-attr-scalar-overwrite` (`BLOCKING`), `go-mongo-raw-bson-without-validate` (`HIGH`), `go-s3-double-trim-amz-meta` (`HIGH`), `go-netip-isloopback-zone-check` (`MEDIUM`), `go-excessive-positional-primitives` (`MEDIUM`).
+  - **React / TypeScript / Push**: `react-no-render-ref-mutation` (`HIGH`), `push-fcm-gettoken-without-subscription-check` (`HIGH`), `ts-parsefloat-validator-trailing-garbage` (`MEDIUM`).
+  - **Docker / Kubernetes / OTel**: `dockerfile-require-non-root-user` (`HIGH`), `k8s-netpol-wildcard-internal-ports` (`HIGH`), `otel-deprecated-telemetry-address` (`HIGH`), `otel-tail-sampling-exact-path-match` (`HIGH`).
+  - **PR Title Hygiene**: `naming-no-tracking-prefix-pr-title` (`HIGH`, via `--pr-title`).
+
+### Changed
+- **Hardened Reusable Workflows (`.github/workflows/reusable-{ruthless-pr-review,ruthless-ai-review,wire-parity,pr-review-gate}.yml`)**:
+  - Added optional `harness_ref` input across all 4 reusable workflows so callers can pin both the workflow YAML and checked-out harness scripts to the exact same immutable 40-char commit SHA.
+  - Enabled `strict_parity: true` by default in `reusable-wire-parity.yml` (`--strict-parity`), passed `--pr-title` in `reusable-ruthless-pr-review.yml`, and made `reusable-pr-review-gate.yml` safely skip on non-PR `push` events so callers can run all 4 AI-DLC gates in one unified `aidlc-gates.yml` workflow.
+- Synchronized `v0.6.0`, `SECURITY.md` (`0.6.x` Active / `0.5.x` Maintenance), `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `docs/*`, `docs/site/index.html`, all 8 AI IDE configs, `llms*.txt`, `graph/*`, and `evals/reports/*`.
+
 ## [0.5.0] - 2026-12-21
 
 ### Added

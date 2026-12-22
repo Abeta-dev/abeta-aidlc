@@ -23,6 +23,25 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Iterable
 
+try:
+    from ruthless_security_rules import (
+        audit_dockerfile_patterns,
+        audit_go_security_rules,
+        audit_observability_security_rules,
+        audit_pr_title,
+        audit_react_ts_security_rules,
+        is_dockerfile_path,
+    )
+except ImportError:  # pragma: no cover - package import path
+    from harness.ruthless_security_rules import (
+        audit_dockerfile_patterns,
+        audit_go_security_rules,
+        audit_observability_security_rules,
+        audit_pr_title,
+        audit_react_ts_security_rules,
+        is_dockerfile_path,
+    )
+
 SEVERITY_RANK = {"BLOCKING": 4, "HIGH": 3, "MEDIUM": 2, "LOW": 1}
 
 CODE_EXTENSIONS = {".go", ".ts", ".tsx", ".kt", ".kts", ".yml", ".yaml"}
@@ -430,6 +449,7 @@ def audit_go_patterns(rel: str, lines: list[str]) -> list[Finding]:
                     remediation="Replace `sort.Slice` with `slices.SortFunc` and `cmp.Compare`.",
                 )
             )
+    findings.extend(audit_go_security_rules(rel, lines, func_ranges, Finding))
     return findings
 
 
@@ -491,6 +511,7 @@ def audit_react_ts_patterns(rel: str, lines: list[str]) -> list[Finding]:
                         ),
                     )
                 )
+    findings.extend(audit_react_ts_security_rules(rel, lines, Finding))
     return findings
 
 
@@ -529,6 +550,7 @@ def audit_kotlin_kmp_patterns(rel: str, lines: list[str]) -> list[Finding]:
 
 def audit_observability_patterns(rel: str, lines: list[str]) -> list[Finding]:
     findings: list[Finding] = []
+    findings.extend(audit_observability_security_rules(rel, lines, Finding))
     text = "\n".join(lines)
     if "groups:" not in text or "rules:" not in text:
         return findings
@@ -780,8 +802,16 @@ def discover_files(root: Path, base_ref: str | None, explicit_paths: list[str]) 
     return [root / p.strip() for p in out.splitlines() if p.strip() and (root / p.strip()).is_file()]
 
 
-def audit_paths(root: Path, paths: Iterable[Path], clone_window: int = 10) -> list[Finding]:
+def audit_paths(
+    root: Path,
+    paths: Iterable[Path],
+    clone_window: int = 10,
+    *,
+    pr_title: str = "",
+) -> list[Finding]:
     findings: list[Finding] = []
+    if pr_title:
+        findings.extend(audit_pr_title(pr_title, Finding))
     file_lines: dict[str, list[str]] = {}
 
     for p in paths:
@@ -802,6 +832,15 @@ def audit_paths(root: Path, paths: Iterable[Path], clone_window: int = 10) -> li
                 lines = None
             if lines is not None:
                 findings.extend(audit_symbol_naming(rel, lines))
+
+        if is_dockerfile_path(rel):
+            try:
+                dlines = p.read_text(encoding="utf-8").splitlines()
+            except (OSError, UnicodeDecodeError):
+                continue
+            findings.extend(audit_hygiene(rel, dlines))
+            findings.extend(audit_dockerfile_patterns(rel, dlines, Finding))
+            continue
 
         if ext not in CODE_EXTENSIONS or is_ignored_path(rel):
             continue
@@ -853,6 +892,7 @@ def main() -> int:
     parser.add_argument("--base-ref", default=None, help="Git base ref to diff against (e.g. origin/main).")
     parser.add_argument("--paths", nargs="*", default=[], help="Explicit repo-relative file paths to audit.")
     parser.add_argument("--clone-window", type=int, default=10, help="Meaningful lines per DRY clone window.")
+    parser.add_argument("--pr-title", default="", help="Optional pull request title to audit for naming hygiene.")
     parser.add_argument("--format", choices=("markdown", "json"), default="markdown")
     parser.add_argument(
         "--fail-on",
@@ -872,7 +912,7 @@ def main() -> int:
             rel = p.as_posix()
         if not is_build_ignored_path(rel):
             audit_targets.append(p)
-    findings = audit_paths(root, audit_targets, clone_window=args.clone_window)
+    findings = audit_paths(root, audit_targets, clone_window=args.clone_window, pr_title=args.pr_title)
 
     if args.format == "json":
         print(

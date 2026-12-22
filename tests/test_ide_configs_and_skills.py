@@ -86,6 +86,8 @@ class TestSkillsAndMultiIDEConfigs(unittest.TestCase):
             "docs/IDE_AND_AI_SETUP.md",
             "docs/LINTER_STANDARDS.md",
             "harness/ruthless_pr_audit.py",
+            "harness/ruthless_security_rules.py",
+            "harness/ruthless_ai_review.py",
             "harness/check_pr_review_gate.py",
             "scripts/install_skills.sh",
         ]
@@ -176,8 +178,8 @@ class TestSkillsAndMultiIDEConfigs(unittest.TestCase):
         self.assertIn('interval: "weekly"', dep)
 
         sec = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
-        self.assertIn("| `0.5.x` | Yes | **Active / Current**", sec)
-        self.assertIn("| `0.4.x` | Yes | Maintenance |", sec)
+        self.assertIn("| `0.6.x` | Yes | **Active / Current**", sec)
+        self.assertIn("| `0.5.x` | Yes | Maintenance |", sec)
 
     def test_ecosystem_skills_versions_match_registry(self) -> None:
         reg = json.loads((ROOT / "registry" / "repos.json").read_text(encoding="utf-8"))

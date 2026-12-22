@@ -1,5 +1,5 @@
 {
-  "hub_version": "v0.5.0",
+  "hub_version": "v0.6.0",
   "status": "PASS",
   "suites": {
     "routing": {

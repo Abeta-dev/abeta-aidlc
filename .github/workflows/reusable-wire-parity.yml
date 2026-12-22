@@ -7,6 +7,14 @@ on:
         description: "Abeta-dev repository id being validated (go-libs, go-fintech-india, go-app-kit, sdui-bff, react-libs, or kmp)"
         type: string
         required: true
+      strict_parity:
+        description: "Enforce strict wire parity across all 5 frozen contracts including India golden-vector SHA-256 identity"
+        type: boolean
+        default: true
+      harness_ref:
+        description: "Optional Abeta-dev/abeta-aidlc git ref or 40-char SHA to check out (defaults to main)"
+        type: string
+        default: main
 
 permissions:
   contents: read
@@ -29,7 +37,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Abeta-dev/abeta-aidlc
-          ref: main
+          ref: ${{ inputs.harness_ref }}
           path: aidlc
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -38,5 +46,14 @@ jobs:
       - name: Verify cross-repo wire-contract parity against caller PR checkout
         env:
           REPO_ID: ${{ inputs.repo_id }}
+          STRICT_PARITY: ${{ inputs.strict_parity }}
         run: |
-          python3 ./aidlc/harness/wire_parity_check.py --mode remote --override-repo "${REPO_ID}=./caller-repo"
+          set -euo pipefail
+          EXTRA_ARGS=()
+          if [ "${STRICT_PARITY}" = "true" ]; then
+            EXTRA_ARGS+=(--strict-parity)
+          fi
+          python3 ./aidlc/harness/wire_parity_check.py \
+            --mode remote \
+            --override-repo "${REPO_ID}=./caller-repo" \
+            "${EXTRA_ARGS[@]}"

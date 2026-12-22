@@ -375,6 +375,166 @@ internal object SampleHelpers {{
         cohesion = [f for f in findings if f.rule == "max-function-loc"]
         self.assertEqual(cohesion, [])
 
+    def test_detects_go_security_and_solid_rules_with_clean_negatives(self) -> None:
+        bad = self._write_and_audit(
+            {
+                "fileguard/bad_xml.go": """package fileguard
+func checkRelAttrs(start xml.StartElement) {
+    var relType string
+    for _, attr := range start.Attr {
+        switch attr.Name.Local {
+        case "Type":
+            relType = attr.Value
+        }
+    }
+    _ = relType
+}
+""",
+                "mongo/bad_filter.go": """package mongo
+func validateFilterDoc(raw bson.Raw) error {
+    _, err := raw.Elements()
+    return err
+}
+""",
+                "storage/s3/bad_meta.go": """package s3
+func extractMeta(info ObjectInfo) map[string]string {
+    out := map[string]string{}
+    for k, v := range info.UserMetadata {
+        k = strings.TrimPrefix(strings.ToLower(k), "x-amz-meta-")
+        out[k] = v
+    }
+    return out
+}
+""",
+                "telemetry/otlp/bad_loopback.go": """package otlp
+func isLoopbackHost(host string) bool {
+    ip, err := netip.ParseAddr(host)
+    return err == nil && ip.Unmap().IsLoopback()
+}
+""",
+                "tds/bad_params.go": """package tds
+func evalThresholds(gross, priorFY, priorMonth, fyCap, monthCap int64, strict bool) int64 {
+    return gross + priorFY + priorMonth + fyCap + monthCap
+}
+""",
+            }
+        )
+        rules = {f.rule for f in bad}
+        self.assertIn("go-xml-attr-scalar-overwrite", rules)
+        self.assertIn("go-mongo-raw-bson-without-validate", rules)
+        self.assertIn("go-s3-double-trim-amz-meta", rules)
+        self.assertIn("go-netip-isloopback-zone-check", rules)
+        self.assertIn("go-excessive-positional-primitives", rules)
+
+        clean = self._write_and_audit(
+            {
+                "fileguard/good_xml.go": """package fileguard
+func checkRelAttrs(start xml.StartElement) error {
+    for _, attr := range start.Attr {
+        if attr.Name.Space != "" {
+            return ErrUnsafe
+        }
+        _ = attr.Name.Local
+    }
+    return nil
+}
+""",
+                "mongo/good_filter.go": """package mongo
+func validateFilterDoc(raw bson.Raw) error {
+    if err := raw.Validate(); err != nil {
+        return err
+    }
+    _, err := raw.Elements()
+    return err
+}
+""",
+                "telemetry/otlp/good_loopback.go": """package otlp
+func isLoopbackHost(host string) bool {
+    ip, err := netip.ParseAddr(host)
+    return err == nil && ip.Zone() == "" && ip.Unmap().IsLoopback()
+}
+""",
+            }
+        )
+        self.assertEqual(clean, [])
+
+    def test_detects_react_ts_push_dockerfile_k8s_otel_and_pr_title_rules(self) -> None:
+        bad = self._write_and_audit(
+            {
+                "packages/auth/src/context/bad-flags.tsx": """export function FlagProvider({ fetcher }: { fetcher: () => void }) {
+  const fetcherRef = useRef(fetcher);
+  fetcherRef.current = fetcher;
+  return null;
+}
+""",
+                "packages/push/src/fcm/bad-fcm.ts": """export class BadFcmAdapter {
+  async getExistingSubscription() {
+    return await this.sdk.getToken(messaging, { vapidKey: "k" });
+  }
+}
+""",
+                "packages/core/src/utils/validators.ts": """export function validatePositive(raw: string): boolean {
+  return Number.parseFloat(raw) > 0;
+}
+""",
+                "deploy/demo/Dockerfile": """FROM golang:1.26-alpine3.23 AS builder
+WORKDIR /src
+FROM alpine:3.21
+WORKDIR /root/
+ENTRYPOINT ["/app/demo"]
+""",
+                "deploy/k8s/netpol.yaml": """apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+spec:
+  ingress:
+    - from:
+        - namespaceSelector: {}
+      ports:
+        - protocol: TCP
+          port: 8888
+""",
+                "deploy/otel/otel-collector-config.yml": """service:
+  telemetry:
+    metrics:
+      address: 0.0.0.0:8888
+processors:
+  tail_sampling:
+    policies:
+      - name: critical
+        type: string_attribute
+        string_attribute:
+          key: url.path
+          values: ["/api/v1/checkout"]
+          enabled_regex_matching: false
+""",
+            }
+        )
+        rules = {f.rule for f in bad}
+        self.assertIn("react-no-render-ref-mutation", rules)
+        self.assertIn("push-fcm-gettoken-without-subscription-check", rules)
+        self.assertIn("ts-parsefloat-validator-trailing-garbage", rules)
+        self.assertIn("dockerfile-pin-patch-tag", rules)
+        self.assertIn("dockerfile-require-non-root-user", rules)
+        self.assertIn("k8s-netpol-wildcard-internal-ports", rules)
+        self.assertIn("otel-deprecated-telemetry-address", rules)
+        self.assertIn("otel-tail-sampling-exact-path-match", rules)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            p = root / "deploy/demo/Dockerfile"
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(
+                "FROM golang:1.26.0-alpine3.23 AS builder\n"
+                "FROM alpine:3.21\n"
+                "WORKDIR /app\n"
+                "USER app\n",
+                encoding="utf-8",
+            )
+            title_bad = audit_paths(root, [p], pr_title="fix(ui): crash fix & Phase 1 hardening")
+            self.assertEqual([f.rule for f in title_bad], ["naming-no-tracking-prefix-pr-title"])
+            title_clean = audit_paths(root, [p], pr_title="fix(ui): resolve pdfjs-dist v5 crash & a11y hardening")
+            self.assertEqual(title_clean, [])
+
 
 if __name__ == "__main__":
     unittest.main()
