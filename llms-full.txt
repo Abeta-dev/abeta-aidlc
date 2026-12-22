@@ -1,4 +1,4 @@
-# Abeta-dev AI-DLC Ecosystem Control Plane (Abeta-dev/abeta-aidlc@v0.6.0)
+# Abeta-dev AI-DLC Ecosystem Control Plane (Abeta-dev/abeta-aidlc@v0.6.1)
 
 > Single federated entrypoint for AI coding agents (Codex, Claude Code, Antigravity & Gemini CLI, Cursor, Windsurf, GitHub Copilot, JetBrains Junie, OpenCode) spanning all 8 active Abeta-dev repositories (Go 1.26, Indian FinTech, Push/Outbox/PDF, SDUI BFF, Layout Engine, React 19, Kotlin Multiplatform/Compose, and LGTM Observability).
 

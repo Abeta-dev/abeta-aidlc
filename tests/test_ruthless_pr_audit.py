@@ -438,6 +438,15 @@ func checkRelAttrs(start xml.StartElement) error {
     }
     return nil
 }
+
+func checkImmediateReturnXML(start xml.StartElement) error {
+    for _, attr := range start.Attr {
+        if strings.EqualFold(attr.Name.Local, "ContentType") && strings.Contains(attr.Value, "macro") {
+            return ErrMacro
+        }
+    }
+    return nil
+}
 """,
                 "mongo/good_filter.go": """package mongo
 func validateFilterDoc(raw bson.Raw) error {

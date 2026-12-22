@@ -77,7 +77,7 @@ def fetch_repo_bytes(
         if mode == "local":
             raise FileNotFoundError(f"Missing local file: {candidate}")
     raw_url = f"https://raw.githubusercontent.com/{repo_entry['repo']}/main/{rel_path}"
-    req = urllib.request.Request(raw_url, headers={"User-Agent": "abeta-aidlc-harness/0.6.0"})
+    req = urllib.request.Request(raw_url, headers={"User-Agent": "abeta-aidlc-harness/0.6.1"})
     with urllib.request.urlopen(req, timeout=20) as resp:
         return resp.read()
 

@@ -269,19 +269,31 @@ def select_provider(provider_req: str, env: dict[str, str]) -> str:
 
 
 def http_post_json(url: str, headers: dict[str, str], body: dict[str, Any], provider_name: str) -> dict[str, Any]:
+    merged_headers = {
+        "Accept": "application/json",
+        "User-Agent": "abeta-aidlc-ai-review/0.6.1",
+        **headers,
+    }
     req = urllib.request.Request(
         url,
         data=json.dumps(body).encode("utf-8"),
-        headers=headers,
+        headers=merged_headers,
         method="POST",
     )
     try:
         with urllib.request.urlopen(req, timeout=110) as resp:
-            return json.loads(resp.read().decode("utf-8"))
+            raw = resp.read().decode("utf-8", errors="ignore").strip()
+            if not raw:
+                raise RuntimeError(f"{provider_name} API returned empty body (HTTP {resp.status})")
+            return json.loads(raw)
     except urllib.error.HTTPError as exc:
         raise RuntimeError(f"{provider_name} API returned HTTP {exc.code}") from None
     except urllib.error.URLError:
         raise RuntimeError(f"{provider_name} API network error") from None
+    except (json.JSONDecodeError, ValueError):
+        raise RuntimeError(f"{provider_name} API returned non-JSON payload") from None
+    except (TimeoutError, OSError):
+        raise RuntimeError(f"{provider_name} API request timed out") from None
 
 
 def invoke_llm(
