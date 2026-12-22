@@ -4,6 +4,18 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.2] - 2026-12-22
+
+### Changed
+- **Post-Release Federated Context Graph & Ecosystem Registry Sync (`5,970` symbols, `201` RAG chunks, `70` nodes, `78` edges, `57` total skills)**:
+  - Updated `registry/repos.json`, `graph/ecosystem-context-graph.json`, `graph/rag-chunks.jsonl`, `graph/ecosystem-knowledge-report.md`, `llms.txt`, `docs/llms.txt`, and `llms-full.txt` against live published `main` branches and public registries (`proxy.golang.org` & `registry.npmjs.org`):
+    - `Abeta-dev/go-libs`: `v0.18.0` → **`v0.19.0`** (and `telemetry/otlp/v0.19.0`; `64` root packages, `1,610` indexed symbols — `tokenmgr` `Seed`/`ForceRefresh`, `sse` isolated silent-subscriber pools & `PublishToKeys`, `fileguard` OOXML/OLE2/CSV & Unicode ZIP canonicalization, `ratelimit` serverless platform header & `MaxKeysSetter`, `impersonation` `BlockedMethodPathMatcher`, `piimask` contact links & category placeholders, `stringutil` `MaskEmail`/`MaskPhone`, `loopbackguard` path normalization, `telemetry/otlp` cleartext guard).
+    - `Abeta-dev/go-fintech-india`: `v0.13.0` → **`v0.14.0`** (`27` domain files, `405` exported symbols, `127` golden vectors [`110` frozen shared + `17` `tds_aggregates`], `220` CodeGraph-indexed top-level entries — Section `194I` monthly aggregate rent withholding `CalculateTDSWithAggregates` & `TDSThresholdInput`).
+    - `Abeta-dev/go-app-kit`: `v0.19.0` → **`v0.20.0`** (and `mongo/v0.20.0`, `storage/s3/v0.20.0`; `16` root packages + `2` submodules, `15` domain skills incl. `go-app-kit-mongo` & `go-app-kit-storage-s3`, `964` indexed symbols — `mongo` `RevocationStore`/`AuditStore.ListFiltered`/`LastTail`/`Connect`/`Ping`/`MetricsMonitor`, `storage` & `storage/s3` presigning interfaces + `WithPresignURLRewriter` + R2 detection + `OptionCopier`, `linkpreview` `CachedFetcher`/`WithSkipHosts`/`ExtractFirstURL`, `outbox` `BackoffFunc` & savepoint-safe `pgstore`, `notifications` `ResendSender` headers & Resend inbound webhook parser).
+    - `Abeta-dev/cloud-native-observability`: `v0.7.1` → **`v0.7.2`** (`9` Grafana `11.6` dashboards, OTel Collector `0.119.0` `service.telemetry.metrics.readers`, anchored `url.path` tail sampling, K8s `podMonitor`/`serviceMonitor` + `NetworkPolicy`, volume-gated `FrontendAPIFiveXXSurge`, non-root `demo-app` on `alpine:3.23.8`, Loki `3.4.2`, Tempo `2.7.2`).
+    - `Abeta-dev/react-libs`: `v0.34.0` → **`v0.35.0`** (`9` npm packages, `1,326` indexed symbols — `@abeta.dev/core` offline retry queue FSM, ephemeral blob registry & pure universal validators, `@abeta.dev/ui` `RangeSlider`, `AppSplashScreen`, `DataSheet` enhancements & `27` zero-Radix leaves / `50` micro-bundles, `@abeta.dev/auth/impersonation-banner` zero-Radix leaf & PKCE `@abeta.dev/auth/core`, `@abeta.dev/push` authenticated SSE streaming with watchdog & cross-tab leader election).
+  - Synchronized `v0.6.2`, `SECURITY.md` (`0.6.x` Active / Current `v0.6.2`), `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `docs/*`, `docs/site/index.html`, `skills/abeta-ecosystem/SKILL.md`, `skills/abeta-aidlc-push-fullstack/SKILL.md`, all 8 AI IDE/CLI configs, `scripts/install_skills.sh`, `scripts/sync_ecosystem_graph.py`, `harness/{check_ecosystem_drift,wire_parity_check,ruthless_ai_review}.py`, and `evals/reports/*`.
+
 ## [0.6.1] - 2026-12-22
 
 ### Fixed
