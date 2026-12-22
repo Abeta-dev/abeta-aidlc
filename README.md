@@ -1,4 +1,4 @@
-# Abeta-dev AI-DLC Control Plane (`abeta-aidlc` · `v0.6.2`)
+# Abeta-dev AI-DLC Control Plane (`abeta-aidlc` · `v0.6.3`)
 
 **Federated Context Graph, Knowledge Graph, Cross-Repo Wire-Parity Harness (5 frozen contracts), Reusable Guardrails, Deterministic AI-DLC Evals, 11 Portable Cross-Repo Skills, Multi-IDE Support (8 AI IDEs/CLIs), and Zero-Dependency MCP Server** unifying all **8 active `Abeta-dev` open-source repositories**.
 
@@ -25,13 +25,13 @@ When an engineering ecosystem spans **Go 1.26 backend libraries**, **Indian FinT
 
 | Repository | Canonical Release | Stack / Registry | Scope |
 | :--- | :---: | :--- | :--- |
-| [`Abeta-dev/go-libs`](https://github.com/Abeta-dev/go-libs) | **`v0.19.0`** | Go 1.26 (`proxy.golang.org`) | 64 zero-business-logic foundational Go packages + `telemetry/otlp` submodule (`100.0%` coverage) |
-| [`Abeta-dev/go-fintech-india`](https://github.com/Abeta-dev/go-fintech-india) | **`v0.14.0`** | Go 1.26 (`proxy.golang.org`) | 27 Indian statutory & FinTech domain files (`405` symbols, `127` golden vectors, `CalculateTDSWithAggregates`, `0 allocs/op` `TDSPaymentCode`, `100.0%` coverage) |
-| [`Abeta-dev/go-app-kit`](https://github.com/Abeta-dev/go-app-kit) | **`v0.20.0`** | Go 1.26 (`proxy.golang.org`) | 16 root enterprise Go packages + `mongo` & `storage/s3` submodules (`RevocationStore`, `MetricsMonitor`, `CachedFetcher`, `WithPresignURLRewriter`, `HashVersionV2` UUIDv7 audit, Web Push/FCM/APNs, `dataport`, `avscan`, `linkpreview`, `100.0%` coverage) |
+| [`Abeta-dev/go-libs`](https://github.com/Abeta-dev/go-libs) | **`v0.20.0`** | Go 1.26 (`proxy.golang.org`) | 69 zero-business-logic foundational Go packages (56 Depth-0 leaves) + `telemetry/otlp` submodule (incl. OTLP `/v1/logs` `LogExporter`, `cache` SWR, `budgetguard`, `admintoken`, `forwardauth`, `obsring`, `cacheepoch`, `100.0%` coverage) |
+| [`Abeta-dev/go-fintech-india`](https://github.com/Abeta-dev/go-fintech-india) | **`v0.15.0`** | Go 1.26 (`proxy.golang.org`) | 27 Indian statutory & FinTech domain files (`406` symbols, `127` golden vectors, `FinancialYear.BoundsUTCIST`, `CalculateTDSWithAggregates`, `0 allocs/op` `TDSPaymentCode`, `100.0%` coverage) |
+| [`Abeta-dev/go-app-kit`](https://github.com/Abeta-dev/go-app-kit) | **`v0.21.0`** | Go 1.26 (`proxy.golang.org`) | 19 root enterprise Go packages (15 core engines + pgstore/storagetest/example) + `mongo` & `storage/s3` submodules (`privacy`, `upload`, `lgtmclient`, `mongo` `RuntimeSettingsStore`/`OAuthStateStore`/`CacheEpochStore`, `HashVersionV2` UUIDv7 audit, Web Push/FCM/APNs, `dataport`, `avscan`, `linkpreview`, `100.0%` coverage) |
 | [`Abeta-dev/cloud-native-observability`](https://github.com/Abeta-dev/cloud-native-observability) | **`v0.7.2`** | OTel + LGTM + Terraform | OTel `0.119.0` PII redaction & `url.path` tail sampling, Single-Node VPS LGTM, 9 Grafana dashboards, SRE burn-rate, volume-gated RUM & serverless DB pool SLO alerts |
 | [`Abeta-dev/sdui-bff`](https://github.com/Abeta-dev/sdui-bff) | **`v0.7.1`** | Go 1.26 (`proxy.golang.org`) | Clean Architecture SDUI Domain BFF (7 verticals) + Postgres `pgx`/`fieldcrypto`/`consent`/`outbox` Push & SSE Inbox |
 | [`Abeta-dev/layout-engine`](https://github.com/Abeta-dev/layout-engine) | **`v0.5.3`** | Go 1.26 (`proxy.golang.org`) | Dynamic SDUI CMS, targeting rules, slotting & schedule hydration |
-| [`Abeta-dev/react-libs`](https://github.com/Abeta-dev/react-libs) | **`v0.35.0`** | React 19 + TS (`npm`, 9 pkgs) | `@abeta.dev/{core,ui,india,talent,auth,analytics,push,mcp,react-libs}` (`27` zero-Radix leaves / `50` micro-bundles, offline retry queue, `RangeSlider`, `DataSheet`, `110` India golden vectors, authenticated SSE + leader election, Sigstore provenance) |
+| [`Abeta-dev/react-libs`](https://github.com/Abeta-dev/react-libs) | **`v0.36.0`** | React 19 + TS (`npm`, 9 pkgs) | `@abeta.dev/{core,ui,india,talent,auth,analytics,push,mcp,react-libs}` (`37` zero-Radix leaves / `60` micro-bundles, `./media` EXIF compressor & ThumbHash, `createDualTransportClient`, `uploadBlobToSlot`, `parseCacheEpochHeader`, `110` India golden vectors, authenticated SSE + leader election, Sigstore provenance) |
 | [`Abeta-dev/kmp`](https://github.com/Abeta-dev/kmp) | **`v0.12.0`** | KMP + Compose (`Maven Central`, 14 arts + `kmp-spm@0.12.0`) | 12 publishable KMP modules (incl. `:push`), 37 WCAG AA Compose atoms, 21-story Wasm Storybook, Apple XCFrameworks |
 
 ---

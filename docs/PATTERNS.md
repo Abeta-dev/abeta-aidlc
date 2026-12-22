@@ -1,4 +1,4 @@
-# Cross-Repo Patterns & Guardrail Standards — `Abeta-dev/abeta-aidlc` (`v0.6.2`)
+# Cross-Repo Patterns & Guardrail Standards — `Abeta-dev/abeta-aidlc` (`v0.6.3`)
 
 1. **Contract-First Cross-Language Evolution**: Freeze JSON wire contracts in `contracts/*.json` before editing Go, TypeScript, or Kotlin implementations; enforce parity mechanically in `harness/wire_parity_check.py`.
 2. **Leaf-Import Isolation Everywhere**:
