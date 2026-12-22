@@ -1,4 +1,4 @@
-# Abeta-dev Federated Ecosystem Knowledge Report (`v0.6.0`)
+# Abeta-dev Federated Ecosystem Knowledge Report (`v0.6.1`)
 
 Deterministic, 100% local-path-agnostic cross-repository Context Graph & Knowledge Graph spanning all **8 active `Abeta-dev` open-source repositories**.
 

@@ -4,6 +4,12 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.1] - 2026-12-22
+
+### Fixed
+- **Resilient AI Review HTTP Parsing (`harness/ruthless_ai_review.py`)**: Added explicit `Accept: application/json` + `User-Agent` headers and converted empty, non-JSON (`json.JSONDecodeError`), and timed-out HTTP responses in `http_post_json` into `RuntimeError` so `openai/gpt-4.1` cleanly falls back to `openai/gpt-4.1-mini` (or graceful fallback comment) instead of crashing on transient empty gateway bodies.
+- **Exact XML Scalar-Overwrite Rule Precision (`harness/ruthless_security_rules.py`)**: Scoped `go-xml-attr-scalar-overwrite` strictly to XML attribute loops that assign `= <attr>.Value` into a scalar variable without checking `<attr>.Name.Space`, eliminating false positives on immediate-return attribute inspection loops (e.g., `inspectContentTypesXML`).
+
 ## [0.6.0] - 2026-12-22
 
 ### Added

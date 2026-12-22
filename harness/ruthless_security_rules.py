@@ -174,7 +174,8 @@ def audit_go_security_rules(
             if m:
                 var = m.group(1)
                 loop_window = "\n".join(_strip_go_comment(l) for l in lines[offset - 1 : min(end, offset + 25)])
-                if f"{var}.Name.Local" in loop_window and f"{var}.Name.Space" not in loop_window:
+                assigns_scalar = bool(re.search(rf"=\s*{re.escape(var)}\.Value\b", loop_window))
+                if assigns_scalar and f"{var}.Name.Local" in loop_window and f"{var}.Name.Space" not in loop_window:
                     findings.append(
                         finding_cls(
                             severity="BLOCKING",

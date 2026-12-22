@@ -71,6 +71,17 @@ class TestRuthlessAIReview(unittest.TestCase):
         self.assertIn("gpt-4.1-mini", label)
         self.assertEqual(text, "VERDICT: MERGE-READY")
 
+    def test_http_post_json_converts_empty_or_non_json_body_to_runtime_error(self) -> None:
+        class _EmptyResp:
+            status = 200
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self): return b""
+
+        with mock.patch("urllib.request.urlopen", return_value=_EmptyResp()):
+            with self.assertRaises(RuntimeError):
+                ai_rev.http_post_json("https://models.github.ai/inference/chat/completions", {}, {}, "GitHub Models")
+
     def test_already_reviewed_head_by_bot_deduplicates_same_sha(self) -> None:
         sha = "b" * 40
         reviews = [
