@@ -1,5 +1,5 @@
 {
-  "hub_version": "v0.6.5",
+  "hub_version": "v0.6.6",
   "status": "PASS",
   "suites": {
     "routing": {
@@ -153,9 +153,9 @@
           ],
           "retrieved_top4": [
             "go-libs",
+            "go-app-kit",
             "react-libs",
-            "sdui-bff",
-            "go-fintech-india"
+            "sdui-bff"
           ]
         },
         {

@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "ecosystem": "Abeta-dev",
   "hub_repo": "Abeta-dev/abeta-aidlc",
-  "hub_version": "v0.6.5",
+  "hub_version": "v0.6.6",
   "hub_skills": [
     "abeta-ecosystem",
     "abeta-aidlc-grounding",
@@ -110,10 +110,10 @@
       "layer": "application-go",
       "stack": "go",
       "toolchain": "Go 1.26.0",
-      "version": "v0.23.0",
+      "version": "v0.24.0",
       "local_rel_path": "../go-backend-libraries/go-app-kit",
       "module": "github.com/abeta-dev/go-app-kit",
-      "summary": "20 root Go packages (15 core enterprise workflow engines + audit/pgstore, outbox/pgstore, notifications/pgstore, storage/storagetest + example) + mongo & storage/s3 submodules (100.0% coverage): transactional outbox (DeferUntil/DedupeKey/BackoffFunc, PgBouncer json.RawMessage & SAVEPOINT-safe pgstore), Chromium/pure-Go GST PDF invoices, multi-channel notifications (pure-stdlib Web Push RFC 8291/8292 VAPID with NIST P-256 ValidateWebPushSubscription, FCM HTTP v1, direct APNs HTTP/2 .p8, PushDispatcher recipient-timezone/per-call quiet-hours DispatchWithOptions, notifications/pgstore PushDeviceStore, Resend custom headers & inbound webhook parser/Brevo/SMTP/WhatsApp/DLT SMS/Slack/HMAC & Standard Webhooks-Svix/QuietHours/24h Cascade), HashVersionV2 UUIDv7 partitioned audit + VerifyChain, mongo submodule (go-libs sentinel-aligned RuntimeSettingsStore, OAuthStateStore, CacheEpochStore, RevocationStore, AuditStore.ListFiltered/LastTail, Connect/Ping, MetricsMonitor), streaming CSV export, atomic/presigned/S3/R2/OptionCopier storage + SupportsPresignPost & WithPresignURLRewriter, flock/Postgres scheduler, expirywatch, DPDP consent ledger, dataport CSV FSM, ClamAV avscan, SSRF-hardened linkpreview (CachedFetcher, WithSkipHosts, ExtractFirstURL), SSRF-hardened lgtmclient (LGTM health/PromQL/LogQL/Alertmanager/host stats), staged secure upload pipeline (Pipeline/ScanWorker/GCWorker), and DPDP/GDPR privacy data portability Exporter & legal-hold-aware ErasureOrchestrator.",
+      "summary": "20 root Go packages (15 core enterprise workflow engines + audit/pgstore, outbox/pgstore, notifications/pgstore, storage/storagetest + example) + mongo & storage/s3 submodules (100.0% coverage): transactional outbox (DeferUntil/DedupeKey/BackoffFunc, PgBouncer json.RawMessage & SAVEPOINT-safe pgstore), Chromium/pure-Go GST PDF invoices, multi-channel notifications (pure-stdlib Web Push RFC 8291/8292 VAPID with NIST P-256 ValidateWebPushSubscription, FCM HTTP v1, direct APNs HTTP/2 .p8, PushDispatcher recipient-timezone/per-call quiet-hours DispatchWithOptions, notifications/pgstore PushDeviceStore, Resend custom headers & inbound webhook parser/Brevo/SMTP/WhatsApp/DLT SMS/Slack/HMAC & Standard Webhooks-Svix/QuietHours/24h Cascade), HashVersionV2 UUIDv7 partitioned audit + VerifyChain, mongo submodule (go-libs sentinel-aligned RuntimeSettingsStore, OAuthStateStore, CacheEpochStore, RevocationStore, AuditStore.ListFiltered with UTC From/To time-range bounds & literal Query search/LastTail, Connect with WithTimeout/WithNilSliceAsEmpty/Ping, MetricsMonitor with PoolClearedTotal), streaming CSV export, atomic/presigned/S3/R2/OptionCopier storage + nil-safe ScopedStore, SupportsPresignPost & WithPresignURLRewriter, flock/Postgres scheduler, expirywatch, DPDP consent ledger, dataport CSV FSM, ClamAV avscan, SSRF-hardened linkpreview (CachedFetcher, WithSkipHosts, ExtractFirstURL), SSRF-hardened lgtmclient (LGTM health/PromQL/LogQL/Alertmanager/host stats), staged secure upload pipeline (Pipeline/ScanWorker/GCWorker), and DPDP/GDPR privacy data portability Exporter & legal-hold-aware ErasureOrchestrator.",
       "metrics": {
         "packages": 20,
         "submodules": 2,
@@ -126,9 +126,9 @@
         "pages_url": "https://abeta-dev.github.io/go-app-kit/"
       },
       "registries": [
-        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/@v/v0.23.0.info" },
-        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/mongo/@v/v0.23.0.info" },
-        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/storage/s3/@v/v0.23.0.info" }
+        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/@v/v0.24.0.info" },
+        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/mongo/@v/v0.24.0.info" },
+        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/storage/s3/@v/v0.24.0.info" }
       ],
       "skills": [
         "go-app-kit",

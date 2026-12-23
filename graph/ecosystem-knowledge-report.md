@@ -1,4 +1,4 @@
-# Abeta-dev Federated Ecosystem Knowledge Report (`v0.6.5`)
+# Abeta-dev Federated Ecosystem Knowledge Report (`v0.6.6`)
 
 Deterministic, 100% local-path-agnostic cross-repository Context Graph & Knowledge Graph spanning all **8 active `Abeta-dev` open-source repositories**.
 
@@ -7,7 +7,7 @@ Deterministic, 100% local-path-agnostic cross-repository Context Graph & Knowled
 | Metric | Measured Value |
 | :--- | ---: |
 | **Active Repositories Federated** | `8` |
-| **Indexed Exported Symbols (`file:line`)** | `6935` |
+| **Indexed Exported Symbols (`file:line`)** | `6940` |
 | **Portable Agent Skills (`SKILL.md`)** | `60` |
 | **Canonical Cross-Repo Wire Contracts** | `5` |
 | **Cross-Repo Architectural Bridges** | `6` |
@@ -19,7 +19,7 @@ Deterministic, 100% local-path-agnostic cross-repository Context Graph & Knowled
 | :--- | :---: | :--- | ---: | ---: | ---: | :--- |
 | [`Abeta-dev/go-libs`](https://github.com/Abeta-dev/go-libs) | **`v0.21.0`** | `go` (`foundation-go`) | `1958` | `70` | `5` | https://abeta-dev.github.io/go-libs/ |
 | [`Abeta-dev/go-fintech-india`](https://github.com/Abeta-dev/go-fintech-india) | **`v0.16.0`** | `go` (`domain-go`) | `275` | `1` | `4` | https://abeta-dev.github.io/go-fintech-india/ |
-| [`Abeta-dev/go-app-kit`](https://github.com/Abeta-dev/go-app-kit) | **`v0.23.0`** | `go` (`application-go`) | `1224` | `22` | `18` | https://abeta-dev.github.io/go-app-kit/ |
+| [`Abeta-dev/go-app-kit`](https://github.com/Abeta-dev/go-app-kit) | **`v0.24.0`** | `go` (`application-go`) | `1229` | `22` | `18` | https://abeta-dev.github.io/go-app-kit/ |
 | [`Abeta-dev/cloud-native-observability`](https://github.com/Abeta-dev/cloud-native-observability) | **`v0.7.2`** | `observability` (`observability-infra`) | `0` | `0` | `4` | https://abeta-dev.github.io/cloud-native-observability/ |
 | [`Abeta-dev/sdui-bff`](https://github.com/Abeta-dev/sdui-bff) | **`v0.7.1`** | `go` (`runtime-bff`) | `193` | `14` | `1` | https://github.com/Abeta-dev/sdui-bff |
 | [`Abeta-dev/layout-engine`](https://github.com/Abeta-dev/layout-engine) | **`v0.5.3`** | `go` (`sdui-cms`) | `166` | `9` | `1` | https://github.com/Abeta-dev/layout-engine |

@@ -4,6 +4,14 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.6] - 2026-12-23
+
+### Changed
+- **Post-Release Federated Context Graph & Ecosystem Registry Sync (`6,940` symbols, `212` RAG chunks, `73` nodes, `81` edges, `60` total skills)**:
+  - Updated `registry/repos.json`, `graph/ecosystem-context-graph.json`, `graph/rag-chunks.jsonl`, `graph/ecosystem-knowledge-report.md`, `llms.txt`, `docs/llms.txt`, and `llms-full.txt` against live published `main` branches and public registries (`proxy.golang.org` & GitHub Pages):
+    - `Abeta-dev/go-app-kit`: `v0.23.0` → **`v0.24.0`** (and `mongo/v0.24.0`, `storage/s3/v0.24.0`; `20` root packages / `15` Depth-0 core engines + `2` submodules, `18` domain skills, `1,229` indexed symbols [`987` root + `178` `mongo` + `64` `storage/s3`] — `mongo` `AuditFilter` UTC time-range bounds `From`/`To`/`ErrInvalidTimeRange` & safe literal substring search `Query`/`MaxAuditQueryLength`/`ErrInvalidAuditQuery`, `Connect` `WithTimeout`/`WithNilSliceAsEmpty` options, `MetricsMonitor` atomic `PoolClearedTotal` counter, fail-closed nil/uninitialized `*ScopedStore` receiver guards in `storage`, and submodule root pins updated to `v0.23.0`).
+  - Synchronized `v0.6.6`, `SECURITY.md` (`0.6.x` Active / Current `v0.6.6`), `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `docs/*`, `docs/site/index.html`, `skills/abeta-ecosystem/SKILL.md`, `skills/abeta-aidlc-push-fullstack/SKILL.md`, all 8 AI IDE/CLI configs, `scripts/install_skills.sh`, `scripts/sync_ecosystem_graph.py`, `harness/{check_ecosystem_drift,wire_parity_check,ruthless_ai_review}.py`, and `evals/reports/*`.
+
 ## [0.6.5] - 2026-12-23
 
 ### Changed
