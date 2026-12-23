@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def http_get(url: str, gh: bool = False) -> tuple[int, str]:
-    headers = {"User-Agent": "abeta-aidlc-drift-check/0.6.4"}
+    headers = {"User-Agent": "abeta-aidlc-drift-check/0.6.5"}
     if gh:
         headers["Accept"] = "application/vnd.github+json"
         token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")

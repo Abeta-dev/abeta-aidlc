@@ -4,6 +4,14 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.5] - 2026-12-23
+
+### Changed
+- **Post-Release Federated Context Graph & Ecosystem Registry Sync (`6,935` symbols, `212` RAG chunks, `73` nodes, `81` edges, `60` total skills)**:
+  - Updated `registry/repos.json`, `graph/ecosystem-context-graph.json`, `graph/rag-chunks.jsonl`, `graph/ecosystem-knowledge-report.md`, `llms.txt`, `docs/llms.txt`, and `llms-full.txt` against live published `main` branches and public registries (`registry.npmjs.org` & `proxy.golang.org`):
+    - `Abeta-dev/react-libs`: `v0.37.0` → **`v0.38.0`** (`9` npm packages with Sigstore provenance, `1,628` indexed symbols, `3,457` Vitest tests, `0` runtime + `0` type-only import cycles — eliminated all `13` remaining `@radix-ui/react-*` packages across `@abeta.dev/ui` and `@abeta.dev/talent` so `0` `@radix-ui/*` peers remain; migrated overlays/menus/select/scroll-area/slider to `1` optional `@base-ui/react` peer via backward-compatible `asChild` + `render` adapter; shipped native zero-dependency live-region `Toast` making `./toast` the `59`th zero-dependency native leaf across `74` standalone UI micro-bundles; extracted internal type-only declarations in `@abeta.dev/core` and `@abeta.dev/analytics` for zero import cycles).
+  - Synchronized `v0.6.5`, `SECURITY.md` (`0.6.x` Active / Current `v0.6.5`), `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `docs/*`, `docs/site/index.html`, `skills/abeta-ecosystem/SKILL.md`, `skills/abeta-aidlc-push-fullstack/SKILL.md`, all 8 AI IDE/CLI configs, `scripts/install_skills.sh`, `scripts/sync_ecosystem_graph.py`, `harness/{check_ecosystem_drift,wire_parity_check,ruthless_ai_review}.py`, and `evals/reports/*`.
+
 ## [0.6.4] - 2026-12-23
 
 ### Changed

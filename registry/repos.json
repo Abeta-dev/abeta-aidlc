@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "ecosystem": "Abeta-dev",
   "hub_repo": "Abeta-dev/abeta-aidlc",
-  "hub_version": "v0.6.4",
+  "hub_version": "v0.6.5",
   "hub_skills": [
     "abeta-ecosystem",
     "abeta-aidlc-grounding",
@@ -237,10 +237,10 @@
       "layer": "web-frontend",
       "stack": "typescript-react",
       "toolchain": "React 19 + TypeScript 5 + Tailwind v4",
-      "version": "v0.37.0",
+      "version": "v0.38.0",
       "local_rel_path": "../react-libs",
       "module": "@abeta.dev/react-libs",
-      "summary": "Production-grade React 19 component library & enterprise design system (9 npm packages, 3,435 Vitest tests): @abeta.dev/core (zero-Radix RSC utils, ./media EXIF-stripping canvas compressor with isCompressibleRasterMime/passthroughOnDecodeError & ThumbHash codec, createDualTransportClient, uploadBlobToSlot, parseCacheEpochHeader/createLiveCacheInvalidator, createApiVersionStore, createSignOutStateWiper with clearOpenStoresOnBlocked, createScopedHeaderStore, parseSafeMarkdown, template engine, reconcileTimeline, createDwellTracker, ISO countries, pure universal validators, offline retry queue FSM, ephemeral blob registry, safeImageUrl/safeOAuthRedirectUrl, WebView helpers & SSR-safe hooks incl. useSignedUrlCache/useLinkPreviewExtractor/useDwellReadObserver/useReverseScrollAnchor), @abeta.dev/ui (Tailwind v4 @layer components, 58 zero-Radix leaf subpaths / 74 standalone UI micro-bundles, 13 optional Radix peers after replacing 14 core Radix packages with native WCAG 2.2 AA primitives, incl. ErrorState, CountryPicker, PercentageSplitEditor, AsyncCombobox, DeltaPill, Sparkline, DeviceFrame, MarkdownInline, LinkPreviewCard, ComposerCommandMenu, SectionAnchorBar, RangeSlider minGap/summary, AppSplashScreen, DataSheet & PDF canvas controls), @abeta.dev/india (GSTIN/PAN/IFSC/UPI + CGST Rule 35 & Section 194A-194R BigInt tax + 110 go-fintech-india golden vectors + optional qrcode peer), @abeta.dev/talent, @abeta.dev/auth (FeatureFlagProvider + zero-Radix @abeta.dev/auth/impersonation-banner + PKCE/OAuth state/session hint source metadata & crossTabOnly @abeta.dev/auth/core), @abeta.dev/analytics (incl. useThrottledRoutePing), @abeta.dev/push (W3C VAPID + optional FCM + SW window-client receipt/rotation relay + preLogoutUnsubscribe + channelScope + authenticated SSE streaming with watchdog, cross-tab leader election & onReconnect REST delta reconciliation + Notification Bell Inbox), @abeta.dev/mcp, and @abeta.dev/react-libs.",
+      "summary": "Production-grade React 19 component library & enterprise design system (9 npm packages, 3,457 Vitest tests, 0 runtime & 0 type-only import cycles): @abeta.dev/core (zero-Radix RSC utils, ./media EXIF-stripping canvas compressor with isCompressibleRasterMime/passthroughOnDecodeError & ThumbHash codec, createDualTransportClient, uploadBlobToSlot, parseCacheEpochHeader/createLiveCacheInvalidator, createApiVersionStore, createSignOutStateWiper with clearOpenStoresOnBlocked, createScopedHeaderStore, parseSafeMarkdown, template engine, reconcileTimeline, createDwellTracker, ISO countries, pure universal validators, offline retry queue FSM, ephemeral blob registry, safeImageUrl/safeOAuthRedirectUrl, WebView helpers & SSR-safe hooks incl. useSignedUrlCache/useLinkPreviewExtractor/useDwellReadObserver/useReverseScrollAnchor), @abeta.dev/ui (Tailwind v4 @layer components, 0 @radix-ui/* peers, 59 zero-dep native leaf subpaths / 74 standalone UI micro-bundles, 1 optional @base-ui/react peer for floating overlays/menus/select/scroll-area/slider via backward-compatible asChild/render adapter, native zero-dep Toast ./toast, incl. ErrorState, CountryPicker, PercentageSplitEditor, AsyncCombobox, DeltaPill, Sparkline, DeviceFrame, MarkdownInline, LinkPreviewCard, ComposerCommandMenu, SectionAnchorBar, RangeSlider minGap/summary, AppSplashScreen, DataSheet & PDF canvas controls), @abeta.dev/india (GSTIN/PAN/IFSC/UPI + CGST Rule 35 & Section 194A-194R BigInt tax + 110 go-fintech-india golden vectors + optional qrcode peer), @abeta.dev/talent (zero @radix-ui/*, @base-ui/react), @abeta.dev/auth (FeatureFlagProvider + zero-dep @abeta.dev/auth/impersonation-banner + PKCE/OAuth state/session hint source metadata & crossTabOnly @abeta.dev/auth/core), @abeta.dev/analytics (incl. useThrottledRoutePing, 0 import cycles), @abeta.dev/push (W3C VAPID + optional FCM + SW window-client receipt/rotation relay + preLogoutUnsubscribe + channelScope + authenticated SSE streaming with watchdog, cross-tab leader election & onReconnect REST delta reconciliation + Notification Bell Inbox), @abeta.dev/mcp, and @abeta.dev/react-libs.",
       "metrics": {
         "packages": 9,
         "skills": 9
@@ -253,10 +253,10 @@
         "pages_url": "https://abeta-dev.github.io/react-libs/"
       },
       "registries": [
-        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/core/0.37.0" },
-        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/push/0.37.0" },
-        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/ui/0.37.0" },
-        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/mcp/0.37.0" }
+        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/core/0.38.0" },
+        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/push/0.38.0" },
+        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/ui/0.38.0" },
+        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/mcp/0.38.0" }
       ],
       "skills": [
         "react-libs",
@@ -269,7 +269,7 @@
         "react-libs-push",
         "react-libs-mcp"
       ],
-      "domains": ["react", "ui", "tailwind", "radix", "wcag", "india", "talent", "auth", "analytics", "push", "pwa", "service-worker", "inbox", "mcp"],
+      "domains": ["react", "ui", "tailwind", "base-ui", "wcag", "india", "talent", "auth", "analytics", "push", "pwa", "service-worker", "inbox", "mcp"],
       "depends_on": ["sdui-bff"]
     },
     {

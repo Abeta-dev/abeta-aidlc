@@ -271,7 +271,7 @@ def select_provider(provider_req: str, env: dict[str, str]) -> str:
 def http_post_json(url: str, headers: dict[str, str], body: dict[str, Any], provider_name: str) -> dict[str, Any]:
     merged_headers = {
         "Accept": "application/json",
-        "User-Agent": "abeta-aidlc-ai-review/0.6.4",
+        "User-Agent": "abeta-aidlc-ai-review/0.6.5",
         **headers,
     }
     req = urllib.request.Request(
