@@ -1,5 +1,5 @@
 {
-  "hub_version": "v0.6.4",
+  "hub_version": "v0.6.5",
   "status": "PASS",
   "suites": {
     "routing": {
@@ -31,8 +31,8 @@
           ],
           "retrieved_top4": [
             "go-app-kit",
-            "react-libs",
             "sdui-bff",
+            "react-libs",
             "go-libs"
           ]
         },
@@ -59,8 +59,8 @@
           ],
           "retrieved_top4": [
             "kmp",
-            "react-libs",
             "go-app-kit",
+            "react-libs",
             "sdui-bff"
           ]
         },
@@ -87,7 +87,7 @@
             "go-app-kit",
             "sdui-bff",
             "go-libs",
-            "react-libs"
+            "go-fintech-india"
           ]
         },
         {
@@ -114,7 +114,7 @@
             "cloud-native-observability",
             "go-app-kit",
             "go-libs",
-            "react-libs"
+            "sdui-bff"
           ]
         },
         {

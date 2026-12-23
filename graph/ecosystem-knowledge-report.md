@@ -1,4 +1,4 @@
-# Abeta-dev Federated Ecosystem Knowledge Report (`v0.6.4`)
+# Abeta-dev Federated Ecosystem Knowledge Report (`v0.6.5`)
 
 Deterministic, 100% local-path-agnostic cross-repository Context Graph & Knowledge Graph spanning all **8 active `Abeta-dev` open-source repositories**.
 
@@ -23,7 +23,7 @@ Deterministic, 100% local-path-agnostic cross-repository Context Graph & Knowled
 | [`Abeta-dev/cloud-native-observability`](https://github.com/Abeta-dev/cloud-native-observability) | **`v0.7.2`** | `observability` (`observability-infra`) | `0` | `0` | `4` | https://abeta-dev.github.io/cloud-native-observability/ |
 | [`Abeta-dev/sdui-bff`](https://github.com/Abeta-dev/sdui-bff) | **`v0.7.1`** | `go` (`runtime-bff`) | `193` | `14` | `1` | https://github.com/Abeta-dev/sdui-bff |
 | [`Abeta-dev/layout-engine`](https://github.com/Abeta-dev/layout-engine) | **`v0.5.3`** | `go` (`sdui-cms`) | `166` | `9` | `1` | https://github.com/Abeta-dev/layout-engine |
-| [`Abeta-dev/react-libs`](https://github.com/Abeta-dev/react-libs) | **`v0.37.0`** | `typescript-react` (`web-frontend`) | `1628` | `35` | `9` | https://abeta-dev.github.io/react-libs/ |
+| [`Abeta-dev/react-libs`](https://github.com/Abeta-dev/react-libs) | **`v0.38.0`** | `typescript-react` (`web-frontend`) | `1628` | `35` | `9` | https://abeta-dev.github.io/react-libs/ |
 | [`Abeta-dev/kmp`](https://github.com/Abeta-dev/kmp) | **`v0.12.0`** | `kotlin-kmp` (`native-multiplatform`) | `1491` | `29` | `7` | https://abeta-dev.github.io/kmp/ |
 
 ## 3. Cross-Repo Architectural & Wire-Contract Bridges

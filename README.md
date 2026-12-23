@@ -1,4 +1,4 @@
-# Abeta-dev AI-DLC Control Plane (`abeta-aidlc` · `v0.6.4`)
+# Abeta-dev AI-DLC Control Plane (`abeta-aidlc` · `v0.6.5`)
 
 **Federated Context Graph, Knowledge Graph, Cross-Repo Wire-Parity Harness (5 frozen contracts), Reusable Guardrails, Deterministic AI-DLC Evals, 11 Portable Cross-Repo Skills, Multi-IDE Support (8 AI IDEs/CLIs), and Zero-Dependency MCP Server** unifying all **8 active `Abeta-dev` open-source repositories**.
 
@@ -31,7 +31,7 @@ When an engineering ecosystem spans **Go 1.26 backend libraries**, **Indian FinT
 | [`Abeta-dev/cloud-native-observability`](https://github.com/Abeta-dev/cloud-native-observability) | **`v0.7.2`** | OTel + LGTM + Terraform | OTel `0.119.0` PII redaction & `url.path` tail sampling, Single-Node VPS LGTM, 9 Grafana dashboards, SRE burn-rate, volume-gated RUM & serverless DB pool SLO alerts |
 | [`Abeta-dev/sdui-bff`](https://github.com/Abeta-dev/sdui-bff) | **`v0.7.1`** | Go 1.26 (`proxy.golang.org`) | Clean Architecture SDUI Domain BFF (7 verticals) + Postgres `pgx`/`fieldcrypto`/`consent`/`outbox` Push & SSE Inbox |
 | [`Abeta-dev/layout-engine`](https://github.com/Abeta-dev/layout-engine) | **`v0.5.3`** | Go 1.26 (`proxy.golang.org`) | Dynamic SDUI CMS, targeting rules, slotting & schedule hydration |
-| [`Abeta-dev/react-libs`](https://github.com/Abeta-dev/react-libs) | **`v0.37.0`** | React 19 + TS (`npm`, 9 pkgs) | `@abeta.dev/{core,ui,india,talent,auth,analytics,push,mcp,react-libs}` (`58` zero-Radix leaves / `74` standalone UI micro-bundles, `13` optional Radix peers, `3,435` Vitest tests, `./media` EXIF compressor & ThumbHash, `createSignOutStateWiper` open-store fallback, `110` India golden vectors, `preLogoutUnsubscribe` & `onReconnect` SSE reconciliation, Sigstore provenance) |
+| [`Abeta-dev/react-libs`](https://github.com/Abeta-dev/react-libs) | **`v0.38.0`** | React 19 + TS (`npm`, 9 pkgs) | `@abeta.dev/{core,ui,india,talent,auth,analytics,push,mcp,react-libs}` (`0` `@radix-ui/*` peers, `59` zero-dep native leaves / `74` standalone UI micro-bundles, `1` optional `@base-ui/react` peer, native `Toast`, `3,457` Vitest tests, `0` runtime + `0` type-only import cycles, `./media` EXIF compressor & ThumbHash, `createSignOutStateWiper` open-store fallback, `110` India golden vectors, `preLogoutUnsubscribe` & `onReconnect` SSE reconciliation, Sigstore provenance) |
 | [`Abeta-dev/kmp`](https://github.com/Abeta-dev/kmp) | **`v0.12.0`** | KMP + Compose (`Maven Central`, 14 arts + `kmp-spm@0.12.0`) | 12 publishable KMP modules (incl. `:push`), 37 WCAG AA Compose atoms, 21-story Wasm Storybook, Apple XCFrameworks |
 
 ---
