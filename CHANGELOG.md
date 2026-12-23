@@ -4,6 +4,17 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.4] - 2026-12-23
+
+### Changed
+- **Post-Release Federated Context Graph & Ecosystem Registry Sync (`6,935` symbols, `212` RAG chunks, `73` nodes, `81` edges, `60` total skills)**:
+  - Updated `registry/repos.json`, `graph/ecosystem-context-graph.json`, `graph/rag-chunks.jsonl`, `graph/ecosystem-knowledge-report.md`, `llms.txt`, `docs/llms.txt`, and `llms-full.txt` against live published `main` branches and public registries (`proxy.golang.org` & `registry.npmjs.org`):
+    - `Abeta-dev/go-libs`: `v0.20.0` → **`v0.21.0`** (and `telemetry/otlp/v0.21.0`; `70` root packages / `57` Depth-0 leaves, `1,958` indexed symbols [`1,882` root + `76` `telemetry/otlp`] — zero-dependency Depth-0 `phoneutil` ITU-T E.164 normalization, strict validation, country-code splitting & DPDP/GDPR masking with zero-alloc hot paths, plus deterministic `admintoken` tamper-test fix).
+    - `Abeta-dev/go-fintech-india`: `v0.15.0` → **`v0.16.0`** (`31` domain files, `471` exported symbols, `127` golden vectors [`110` frozen shared + `17` `tds_aggregates`], `275` CodeGraph-indexed top-level entries — injectable-clock Cashfree webhook verification `ValidateCashfreeWebhookAt`/`VerifyCashfreeWebhookAt`, `0 allocs/op` `FlexPaise` JSON number/string exact paise decoder, and pure-stdlib `PaymentGatewayAdapter`/`GatewayRegistry`/`RazorpayAdapter`/`CashfreeAdapter`).
+    - `Abeta-dev/go-app-kit`: `v0.21.0` → **`v0.23.0`** (and `mongo/v0.23.0`, `storage/s3/v0.23.0`; `20` root packages / `15` Depth-0 core engines + `2` submodules, `18` domain skills, `1,224` indexed symbols [`987` root + `173` `mongo` + `64` `storage/s3`] — `notifications` recipient-timezone & per-call quiet-hours `DispatchWithOptions`, NIST P-256 `ValidateWebPushSubscription`/`ValidatePushDevice`, `notifications/pgstore` `PushDeviceStore` & PgBouncer `json.RawMessage` compatibility, `storage` `SupportsPresignPost`, and `mongo` sentinel parity with `go-libs`).
+    - `Abeta-dev/react-libs`: `v0.36.0` → **`v0.37.0`** (`9` npm packages with Sigstore provenance, `1,628` indexed symbols, `3,435` Vitest tests — `@abeta.dev/ui` zero-Radix native primitives eliminating 14 core `@radix-ui/react-*` packages down to `13` optional Radix peers across `58` zero-Radix leaves / `74` standalone UI micro-bundles plus `./error-state` leaf & `RangeSlider` `minGap`/`summary`; `@abeta.dev/core` `createSignOutStateWiper` `clearOpenStoresOnBlocked` & `./media` `isCompressibleRasterMime`/`passthroughOnDecodeError`; `@abeta.dev/auth/core` `createSessionHint` source metadata & `crossTabOnly`; `@abeta.dev/push` `preLogoutUnsubscribe`, `bindAuthLogout` `localOnly`, SW window-client receipt/rotation relay, `channelScope`, and `onReconnect` REST delta reconciliation).
+  - Synchronized `v0.6.4`, `SECURITY.md` (`0.6.x` Active / Current `v0.6.4`), `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `docs/*`, `docs/site/index.html`, `skills/abeta-ecosystem/SKILL.md`, `skills/abeta-aidlc-push-fullstack/SKILL.md`, all 8 AI IDE/CLI configs, `scripts/install_skills.sh`, `scripts/sync_ecosystem_graph.py`, `harness/{check_ecosystem_drift,wire_parity_check,ruthless_ai_review}.py`, and `evals/reports/*`.
+
 ## [0.6.3] - 2026-12-22
 
 ### Changed

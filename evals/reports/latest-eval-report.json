@@ -1,5 +1,5 @@
 {
-  "hub_version": "v0.6.3",
+  "hub_version": "v0.6.4",
   "status": "PASS",
   "suites": {
     "routing": {
@@ -60,8 +60,8 @@
           "retrieved_top4": [
             "kmp",
             "react-libs",
-            "sdui-bff",
-            "go-app-kit"
+            "go-app-kit",
+            "sdui-bff"
           ]
         },
         {
@@ -74,7 +74,7 @@
             "go-app-kit",
             "react-libs",
             "go-libs",
-            "sdui-bff"
+            "go-fintech-india"
           ]
         },
         {
@@ -86,7 +86,7 @@
           "retrieved_top4": [
             "go-app-kit",
             "sdui-bff",
-            "go-fintech-india",
+            "go-libs",
             "react-libs"
           ]
         },
@@ -114,7 +114,7 @@
             "cloud-native-observability",
             "go-app-kit",
             "go-libs",
-            "sdui-bff"
+            "react-libs"
           ]
         },
         {
@@ -127,8 +127,8 @@
           ],
           "retrieved_top4": [
             "layout-engine",
-            "sdui-bff",
             "kmp",
+            "sdui-bff",
             "react-libs"
           ]
         },
@@ -201,8 +201,7 @@
           "symbol_verified": true,
           "expected_repo": "go-app-kit",
           "top_repos": [
-            "go-app-kit",
-            "abeta-aidlc"
+            "go-app-kit"
           ]
         },
         {
@@ -213,8 +212,7 @@
           "symbol_verified": true,
           "expected_repo": "go-app-kit",
           "top_repos": [
-            "go-app-kit",
-            "abeta-aidlc"
+            "go-app-kit"
           ]
         },
         {
@@ -225,8 +223,7 @@
           "symbol_verified": true,
           "expected_repo": "go-app-kit",
           "top_repos": [
-            "go-app-kit",
-            "abeta-aidlc"
+            "go-app-kit"
           ]
         },
         {
@@ -237,8 +234,7 @@
           "symbol_verified": true,
           "expected_repo": "go-app-kit",
           "top_repos": [
-            "go-app-kit",
-            "abeta-aidlc"
+            "go-app-kit"
           ]
         },
         {
@@ -423,7 +419,7 @@
             "cloud-native-observability",
             "abeta-aidlc",
             "abeta-aidlc",
-            "react-libs"
+            "go-libs"
           ]
         }
       ]
