@@ -35,7 +35,7 @@
   ],
   "stats": {
     "repositories": 8,
-    "total_symbols": 6953,
+    "total_symbols": 6956,
     "total_skills": 60,
     "hub_skills": 11,
     "supported_ides": 8,
@@ -121,11 +121,11 @@
     {
       "id": "react-libs",
       "repo": "Abeta-dev/react-libs",
-      "version": "v0.39.0",
+      "version": "v0.39.1",
       "stack": "typescript-react",
       "layer": "web-frontend",
       "module": "@abeta.dev/react-libs",
-      "symbols_indexed": 1641,
+      "symbols_indexed": 1644,
       "packages_indexed": 36,
       "skills_count": 9,
       "pages_url": "https://abeta-dev.github.io/react-libs/"
@@ -546,11 +546,11 @@
       "id": "repo:react-libs",
       "kind": "repository",
       "label": "Abeta-dev/react-libs",
-      "version": "v0.39.0",
+      "version": "v0.39.1",
       "stack": "typescript-react",
       "layer": "web-frontend",
       "module": "@abeta.dev/react-libs",
-      "symbol_count": 1641,
+      "symbol_count": 1644,
       "skills": [
         "react-libs",
         "react-libs-core",
@@ -39683,6 +39683,15 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/core/vite:ViteEnvironmentOptionsLike",
+      "repo": "react-libs",
+      "package": "@abeta.dev/core/vite",
+      "name": "ViteEnvironmentOptionsLike",
+      "file": "packages/core/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/core/vite:ViteLogLike",
       "repo": "react-libs",
       "package": "@abeta.dev/core/vite",
@@ -39714,6 +39723,15 @@
       "repo": "react-libs",
       "package": "@abeta.dev/core/vite",
       "name": "VitePluginContextLike",
+      "file": "packages/core/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/core/vite:VitePluginHookContext",
+      "repo": "react-libs",
+      "package": "@abeta.dev/core/vite",
+      "name": "VitePluginHookContext",
       "file": "packages/core/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
@@ -41577,6 +41595,15 @@
       "repo": "react-libs",
       "package": "@abeta.dev/push/sw",
       "name": "SwRegistrationLike",
+      "file": "packages/push/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/push/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/push/sw:SwRelayedReceipt",
+      "repo": "react-libs",
+      "package": "@abeta.dev/push/sw",
+      "name": "SwRelayedReceipt",
       "file": "packages/push/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/push/src/index.ts"
