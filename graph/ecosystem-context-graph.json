@@ -28033,8 +28033,8 @@
       "package": "outbox",
       "name": "*MemoryStore.Enqueue",
       "file": "outbox/memory_store.go",
-      "line": 92,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L92"
+      "line": 91,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L91"
     },
     {
       "id": "go-app-kit:outbox:*MemoryStore.Events",
@@ -28042,8 +28042,8 @@
       "package": "outbox",
       "name": "*MemoryStore.Events",
       "file": "outbox/memory_store.go",
-      "line": 260,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L260"
+      "line": 259,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L259"
     },
     {
       "id": "go-app-kit:outbox:*MemoryStore.FetchPendingBatch",
@@ -28051,8 +28051,8 @@
       "package": "outbox",
       "name": "*MemoryStore.FetchPendingBatch",
       "file": "outbox/memory_store.go",
-      "line": 127,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L127"
+      "line": 126,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L126"
     },
     {
       "id": "go-app-kit:outbox:*MemoryStore.LeaseDuration",
@@ -28060,8 +28060,8 @@
       "package": "outbox",
       "name": "*MemoryStore.LeaseDuration",
       "file": "outbox/memory_store.go",
-      "line": 65,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L65"
+      "line": 64,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L64"
     },
     {
       "id": "go-app-kit:outbox:*MemoryStore.MarkFailed",
@@ -28069,8 +28069,8 @@
       "package": "outbox",
       "name": "*MemoryStore.MarkFailed",
       "file": "outbox/memory_store.go",
-      "line": 211,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L211"
+      "line": 210,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L210"
     },
     {
       "id": "go-app-kit:outbox:*MemoryStore.MarkPublished",
@@ -28078,8 +28078,8 @@
       "package": "outbox",
       "name": "*MemoryStore.MarkPublished",
       "file": "outbox/memory_store.go",
-      "line": 189,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L189"
+      "line": 188,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L188"
     },
     {
       "id": "go-app-kit:outbox:*MemoryStore.Reschedule",
@@ -28087,8 +28087,8 @@
       "package": "outbox",
       "name": "*MemoryStore.Reschedule",
       "file": "outbox/memory_store.go",
-      "line": 238,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L238"
+      "line": 237,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L237"
     },
     {
       "id": "go-app-kit:outbox:*NonRetryableError.Error",
@@ -28132,8 +28132,8 @@
       "package": "outbox",
       "name": "*Relay.ProcessBatch",
       "file": "outbox/relay.go",
-      "line": 283,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L283"
+      "line": 261,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L261"
     },
     {
       "id": "go-app-kit:outbox:*Relay.Start",
@@ -28141,8 +28141,8 @@
       "package": "outbox",
       "name": "*Relay.Start",
       "file": "outbox/relay.go",
-      "line": 347,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L347"
+      "line": 324,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L324"
     },
     {
       "id": "go-app-kit:outbox:AsDeferUntil",
@@ -28303,8 +28303,8 @@
       "package": "outbox",
       "name": "MemoryStore",
       "file": "outbox/memory_store.go",
-      "line": 36,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L36"
+      "line": 35,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L35"
     },
     {
       "id": "go-app-kit:outbox:MemoryStoreOption",
@@ -28330,8 +28330,8 @@
       "package": "outbox",
       "name": "NewMemoryStore",
       "file": "outbox/memory_store.go",
-      "line": 51,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L51"
+      "line": 50,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L50"
     },
     {
       "id": "go-app-kit:outbox:NewRelay",
@@ -28339,8 +28339,8 @@
       "package": "outbox",
       "name": "NewRelay",
       "file": "outbox/relay.go",
-      "line": 113,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L113"
+      "line": 112,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L112"
     },
     {
       "id": "go-app-kit:outbox:NonRetryableError",
@@ -28393,8 +28393,8 @@
       "package": "outbox",
       "name": "Relay",
       "file": "outbox/relay.go",
-      "line": 52,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L52"
+      "line": 51,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L51"
     },
     {
       "id": "go-app-kit:outbox:RelayConfig",
@@ -28501,8 +28501,8 @@
       "package": "outbox",
       "name": "WithMemoryClock",
       "file": "outbox/memory_store.go",
-      "line": 26,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L26"
+      "line": 25,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L25"
     },
     {
       "id": "go-app-kit:outbox:WithMemoryLeaseDuration",
