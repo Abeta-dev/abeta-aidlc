@@ -7,11 +7,11 @@ Deterministic, 100% local-path-agnostic cross-repository Context Graph & Knowled
 | Metric | Measured Value |
 | :--- | ---: |
 | **Active Repositories Federated** | `8` |
-| **Indexed Exported Symbols (`file:line`)** | `6940` |
+| **Indexed Exported Symbols (`file:line`)** | `6953` |
 | **Portable Agent Skills (`SKILL.md`)** | `60` |
 | **Canonical Cross-Repo Wire Contracts** | `5` |
 | **Cross-Repo Architectural Bridges** | `6` |
-| **Embedding-Ready RAG Chunks** | `212` |
+| **Embedding-Ready RAG Chunks** | `213` |
 
 ## 2. Repository Matrix & Symbol Coverage
 
@@ -23,7 +23,7 @@ Deterministic, 100% local-path-agnostic cross-repository Context Graph & Knowled
 | [`Abeta-dev/cloud-native-observability`](https://github.com/Abeta-dev/cloud-native-observability) | **`v0.7.2`** | `observability` (`observability-infra`) | `0` | `0` | `4` | https://abeta-dev.github.io/cloud-native-observability/ |
 | [`Abeta-dev/sdui-bff`](https://github.com/Abeta-dev/sdui-bff) | **`v0.7.1`** | `go` (`runtime-bff`) | `193` | `14` | `1` | https://github.com/Abeta-dev/sdui-bff |
 | [`Abeta-dev/layout-engine`](https://github.com/Abeta-dev/layout-engine) | **`v0.5.3`** | `go` (`sdui-cms`) | `166` | `9` | `1` | https://github.com/Abeta-dev/layout-engine |
-| [`Abeta-dev/react-libs`](https://github.com/Abeta-dev/react-libs) | **`v0.38.0`** | `typescript-react` (`web-frontend`) | `1628` | `35` | `9` | https://abeta-dev.github.io/react-libs/ |
+| [`Abeta-dev/react-libs`](https://github.com/Abeta-dev/react-libs) | **`v0.39.0`** | `typescript-react` (`web-frontend`) | `1641` | `36` | `9` | https://abeta-dev.github.io/react-libs/ |
 | [`Abeta-dev/kmp`](https://github.com/Abeta-dev/kmp) | **`v0.12.0`** | `kotlin-kmp` (`native-multiplatform`) | `1491` | `29` | `7` | https://abeta-dev.github.io/kmp/ |
 
 ## 3. Cross-Repo Architectural & Wire-Contract Bridges

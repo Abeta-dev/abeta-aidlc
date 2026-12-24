@@ -35,13 +35,13 @@
   ],
   "stats": {
     "repositories": 8,
-    "total_symbols": 6940,
+    "total_symbols": 6953,
     "total_skills": 60,
     "hub_skills": 11,
     "supported_ides": 8,
     "wire_contracts": 5,
     "cross_repo_bridges": 6,
-    "rag_chunks": 212,
+    "rag_chunks": 213,
     "graph_nodes": 73,
     "graph_edges": 81
   },
@@ -121,12 +121,12 @@
     {
       "id": "react-libs",
       "repo": "Abeta-dev/react-libs",
-      "version": "v0.38.0",
+      "version": "v0.39.0",
       "stack": "typescript-react",
       "layer": "web-frontend",
       "module": "@abeta.dev/react-libs",
-      "symbols_indexed": 1628,
-      "packages_indexed": 35,
+      "symbols_indexed": 1641,
+      "packages_indexed": 36,
       "skills_count": 9,
       "pages_url": "https://abeta-dev.github.io/react-libs/"
     },
@@ -546,11 +546,11 @@
       "id": "repo:react-libs",
       "kind": "repository",
       "label": "Abeta-dev/react-libs",
-      "version": "v0.38.0",
+      "version": "v0.39.0",
       "stack": "typescript-react",
       "layer": "web-frontend",
       "module": "@abeta.dev/react-libs",
-      "symbol_count": 1628,
+      "symbol_count": 1641,
       "skills": [
         "react-libs",
         "react-libs-core",
@@ -39660,6 +39660,123 @@
       "repo": "react-libs",
       "package": "@abeta.dev/core/media",
       "name": "thumbHashToRgba",
+      "file": "packages/core/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/core/vite:AbetaVitePlugin",
+      "repo": "react-libs",
+      "package": "@abeta.dev/core/vite",
+      "name": "AbetaVitePlugin",
+      "file": "packages/core/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/core/vite:ViteBuildOptionsLike",
+      "repo": "react-libs",
+      "package": "@abeta.dev/core/vite",
+      "name": "ViteBuildOptionsLike",
+      "file": "packages/core/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/core/vite:ViteLogLike",
+      "repo": "react-libs",
+      "package": "@abeta.dev/core/vite",
+      "name": "ViteLogLike",
+      "file": "packages/core/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/core/vite:ViteOnLogHandler",
+      "repo": "react-libs",
+      "package": "@abeta.dev/core/vite",
+      "name": "ViteOnLogHandler",
+      "file": "packages/core/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/core/vite:ViteOnWarnHandler",
+      "repo": "react-libs",
+      "package": "@abeta.dev/core/vite",
+      "name": "ViteOnWarnHandler",
+      "file": "packages/core/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/core/vite:VitePluginContextLike",
+      "repo": "react-libs",
+      "package": "@abeta.dev/core/vite",
+      "name": "VitePluginContextLike",
+      "file": "packages/core/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/core/vite:ViteUserConfigInputLike",
+      "repo": "react-libs",
+      "package": "@abeta.dev/core/vite",
+      "name": "ViteUserConfigInputLike",
+      "file": "packages/core/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/core/vite:ViteUserConfigLike",
+      "repo": "react-libs",
+      "package": "@abeta.dev/core/vite",
+      "name": "ViteUserConfigLike",
+      "file": "packages/core/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/core/vite:ViteWarningLike",
+      "repo": "react-libs",
+      "package": "@abeta.dev/core/vite",
+      "name": "ViteWarningLike",
+      "file": "packages/core/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/core/vite:abetaVitePlugin",
+      "repo": "react-libs",
+      "package": "@abeta.dev/core/vite",
+      "name": "abetaVitePlugin",
+      "file": "packages/core/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/core/vite:createUseClientOnLog",
+      "repo": "react-libs",
+      "package": "@abeta.dev/core/vite",
+      "name": "createUseClientOnLog",
+      "file": "packages/core/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/core/vite:createUseClientOnWarn",
+      "repo": "react-libs",
+      "package": "@abeta.dev/core/vite",
+      "name": "createUseClientOnWarn",
+      "file": "packages/core/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/core/vite:isUseClientDirectiveWarning",
+      "repo": "react-libs",
+      "package": "@abeta.dev/core/vite",
+      "name": "isUseClientDirectiveWarning",
       "file": "packages/core/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
