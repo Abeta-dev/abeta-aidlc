@@ -1,4 +1,4 @@
-# Multi-IDE & Multi-Agent AI-DLC Setup Guide (`v0.6.7`)
+# Multi-IDE & Multi-Agent AI-DLC Setup Guide (`v0.6.8`)
 
 `Abeta-dev/abeta-aidlc` works out-of-the-box with **8 major AI coding IDEs and CLIs**, sharing the exact same **11 portable Agent Skills**, **mandatory 6-step grounding order**, **federated Context Graph**, and **zero-dependency stdio MCP server (`python3 ./mcp/server.py`)**.
 

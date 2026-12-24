@@ -4,6 +4,16 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.8] - 2026-12-24
+
+### Changed
+- **Post-Release Federated Context Graph & Ecosystem Registry Sync (`7,021` symbols, `213` RAG chunks, `73` nodes, `81` edges, `60` total skills)**:
+  - Updated `registry/repos.json`, `graph/ecosystem-context-graph.json`, `graph/rag-chunks.jsonl`, `graph/ecosystem-knowledge-report.md`, `llms.txt`, `docs/llms.txt`, and `llms-full.txt` against live published `main` branches and public registries (`proxy.golang.org`, `registry.npmjs.org` & GitHub Pages):
+    - `Abeta-dev/go-libs`: `v0.21.0` → **`v0.22.0`** (and `telemetry/otlp/v0.22.0`; `70` root packages / `57` Depth-0 leaves, `1,965` indexed symbols [`1,889` root + `76` `telemetry/otlp`], `100.0%` coverage — `cacheepoch` global-only epoch mode & `http.ResponseController` `FlushError()`/`Flush()` support, `fileguard` upload hardening closing UTF-16 signed-`int` slice-bounds overflow, Unicode prolog, tiny-prefix UTF-8 BOM & byte-0 active-HTML smuggling bypasses, and SRP split into `markup.go`/`polyglot.go`/`textprefix.go`).
+    - `Abeta-dev/go-app-kit`: `v0.25.0` → **`v0.26.0`** (and `mongo/v0.26.0`, `storage/s3/v0.26.0`; `20` root packages / `15` Depth-0 core engines + `2` submodules, `18` domain skills, `1,246` indexed symbols [`993` root + `189` `mongo` + `64` `storage/s3`], `100.0%` coverage — MongoDB `PushDeviceStore` in `mongo`, opt-in `privacy` pre-audit string-value redaction w/ fail-closed truncated PEM & Slack/webhook scrubbing + budget truncation, FCM HTTP v1 `webpush.notification` & `data.priority` defaults, and submodule root pins updated to `v0.25.0`).
+    - `Abeta-dev/react-libs`: `v0.40.0` → **`v0.41.0`** (`9` npm packages with Sigstore OIDC provenance, `1,685` indexed symbols, `3,648` Vitest tests across `359` test files, `114` SSR tests, `0` import cycles, AST-verified `0` unguarded browser `process` refs — GA4 Consent Mode v2 & `FirebaseAnalyticsAdapter` + lazy `addAdapter` consent sync + `sanitizeGa4Params` hardening in `@abeta.dev/analytics`; FCM SW `webpush.notification`/`fcm_options.link` envelope parity with `go-app-kit` + fail-closed `actions`/`defaultClickPath` sanitization in `@abeta.dev/push`; and `@abeta.dev/core` hooks & `dwell-tracker` `pageshow` hardening).
+  - Synchronized `v0.6.8`, `SECURITY.md` (`0.6.x` Active / Current `v0.6.8`), `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `docs/*`, `docs/site/index.html`, `skills/abeta-ecosystem/SKILL.md`, `skills/abeta-aidlc-push-fullstack/SKILL.md`, all 8 AI IDE/CLI configs, `scripts/install_skills.sh`, `scripts/sync_ecosystem_graph.py`, `harness/{check_ecosystem_drift,wire_parity_check,ruthless_ai_review}.py`, and `evals/reports/*`.
+
 ## [0.6.7] - 2026-12-24
 
 ### Changed

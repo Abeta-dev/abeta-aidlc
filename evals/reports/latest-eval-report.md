@@ -1,4 +1,4 @@
-# Abeta-dev AI-DLC Evaluation Scorecard (`v0.6.7`)
+# Abeta-dev AI-DLC Evaluation Scorecard (`v0.6.8`)
 
 - **Overall Status**: **`PASS`**
 - **Routing Evals**: `12/12` (`100.0%`, gate `>= 90%`)

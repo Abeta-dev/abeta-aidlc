@@ -1,5 +1,5 @@
 {
-  "hub_version": "v0.6.7",
+  "hub_version": "v0.6.8",
   "status": "PASS",
   "suites": {
     "routing": {
@@ -113,8 +113,8 @@
           "retrieved_top4": [
             "cloud-native-observability",
             "go-app-kit",
-            "go-libs",
-            "react-libs"
+            "react-libs",
+            "go-libs"
           ]
         },
         {
