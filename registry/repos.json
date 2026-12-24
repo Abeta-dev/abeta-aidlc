@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "ecosystem": "Abeta-dev",
   "hub_repo": "Abeta-dev/abeta-aidlc",
-  "hub_version": "v0.6.6",
+  "hub_version": "v0.6.7",
   "hub_skills": [
     "abeta-ecosystem",
     "abeta-aidlc-grounding",
@@ -110,10 +110,10 @@
       "layer": "application-go",
       "stack": "go",
       "toolchain": "Go 1.26.0",
-      "version": "v0.24.0",
+      "version": "v0.25.0",
       "local_rel_path": "../go-backend-libraries/go-app-kit",
       "module": "github.com/abeta-dev/go-app-kit",
-      "summary": "20 root Go packages (15 core enterprise workflow engines + audit/pgstore, outbox/pgstore, notifications/pgstore, storage/storagetest + example) + mongo & storage/s3 submodules (100.0% coverage): transactional outbox (DeferUntil/DedupeKey/BackoffFunc, PgBouncer json.RawMessage & SAVEPOINT-safe pgstore), Chromium/pure-Go GST PDF invoices, multi-channel notifications (pure-stdlib Web Push RFC 8291/8292 VAPID with NIST P-256 ValidateWebPushSubscription, FCM HTTP v1, direct APNs HTTP/2 .p8, PushDispatcher recipient-timezone/per-call quiet-hours DispatchWithOptions, notifications/pgstore PushDeviceStore, Resend custom headers & inbound webhook parser/Brevo/SMTP/WhatsApp/DLT SMS/Slack/HMAC & Standard Webhooks-Svix/QuietHours/24h Cascade), HashVersionV2 UUIDv7 partitioned audit + VerifyChain, mongo submodule (go-libs sentinel-aligned RuntimeSettingsStore, OAuthStateStore, CacheEpochStore, RevocationStore, AuditStore.ListFiltered with UTC From/To time-range bounds & literal Query search/LastTail, Connect with WithTimeout/WithNilSliceAsEmpty/Ping, MetricsMonitor with PoolClearedTotal), streaming CSV export, atomic/presigned/S3/R2/OptionCopier storage + nil-safe ScopedStore, SupportsPresignPost & WithPresignURLRewriter, flock/Postgres scheduler, expirywatch, DPDP consent ledger, dataport CSV FSM, ClamAV avscan, SSRF-hardened linkpreview (CachedFetcher, WithSkipHosts, ExtractFirstURL), SSRF-hardened lgtmclient (LGTM health/PromQL/LogQL/Alertmanager/host stats), staged secure upload pipeline (Pipeline/ScanWorker/GCWorker), and DPDP/GDPR privacy data portability Exporter & legal-hold-aware ErasureOrchestrator.",
+      "summary": "20 root Go packages (15 core enterprise workflow engines + audit/pgstore, outbox/pgstore, notifications/pgstore, storage/storagetest + example) + mongo & storage/s3 submodules (100.0% coverage): transactional outbox (DeferUntil/DedupeKey/BackoffFunc, injectable RelayConfig.Now clock, PgBouncer json.RawMessage & SAVEPOINT-safe pgstore), Chromium/pure-Go GST PDF invoices, multi-channel notifications (pure-stdlib Web Push RFC 8291/8292 VAPID with NIST P-256 ValidateWebPushSubscription, SanitizePushAssetURL & centralized PushPayload SVG/non-asset URL sanitization, FCM HTTP v1, direct APNs HTTP/2 .p8, PushDispatcher recipient-timezone/per-call quiet-hours DispatchWithOptions, notifications/pgstore PushDeviceStore, Resend custom headers & inbound webhook parser/Brevo/SMTP/WhatsApp/DLT SMS/Slack/HMAC & Standard Webhooks-Svix/QuietHours/24h Cascade), HashVersionV2 UUIDv7 partitioned audit + VerifyChain, mongo submodule (go-libs sentinel-aligned RuntimeSettingsStore, OAuthStateStore, CacheEpochStore, RevocationStore, AuditStore.ListFiltered with UTC From/To time-range bounds & literal Query search/LastTail, Connect with WithTimeout/WithNilSliceAsEmpty/Ping, MetricsMonitor with PoolClearedTotal), streaming CSV export, atomic/presigned/S3/R2/OptionCopier storage + nil-safe ScopedStore, SupportsPresignPost & WithPresignURLRewriter, flock/Postgres scheduler, expirywatch, DPDP consent ledger, dataport CSV FSM, ClamAV avscan, SSRF-hardened linkpreview (CachedFetcher, WithSkipHosts, ExtractFirstURL), SSRF-hardened lgtmclient (LGTM health/PromQL/LogQL/Alertmanager/host stats), staged secure upload pipeline (Pipeline/ScanWorker/GCWorker), and DPDP/GDPR privacy data portability Exporter & legal-hold-aware ErasureOrchestrator.",
       "metrics": {
         "packages": 20,
         "submodules": 2,
@@ -126,9 +126,9 @@
         "pages_url": "https://abeta-dev.github.io/go-app-kit/"
       },
       "registries": [
-        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/@v/v0.24.0.info" },
-        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/mongo/@v/v0.24.0.info" },
-        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/storage/s3/@v/v0.24.0.info" }
+        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/@v/v0.25.0.info" },
+        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/mongo/@v/v0.25.0.info" },
+        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/storage/s3/@v/v0.25.0.info" }
       ],
       "skills": [
         "go-app-kit",
@@ -237,10 +237,10 @@
       "layer": "web-frontend",
       "stack": "typescript-react",
       "toolchain": "React 19 + TypeScript 5 + Tailwind v4",
-      "version": "v0.39.1",
+      "version": "v0.40.0",
       "local_rel_path": "../react-libs",
       "module": "@abeta.dev/react-libs",
-      "summary": "Production-grade React 19 component library & enterprise design system for Next.js App Router (Public/SEO/RSC) and Vite 5-8 (Internal/SSO SPA) (9 npm packages, 3,568 Vitest tests, 0 runtime & 0 type-only import cycles, AST-verified 0 unguarded browser process refs): @abeta.dev/core (zero-Radix RSC utils, zero-dep ./vite abetaVitePlugin supporting Vite 5-7 Rollup & Vite 8 Rolldown with configEnvironment hook, ./media EXIF-stripping canvas compressor & ThumbHash codec, createDualTransportClient, uploadBlobToSlot, parseCacheEpochHeader/createLiveCacheInvalidator, createApiVersionStore, createSignOutStateWiper with clearOpenStoresOnBlocked, createScopedHeaderStore, parseSafeMarkdown, template engine, reconcileTimeline, createDwellTracker, ISO countries, pure universal validators, offline retry queue FSM, ephemeral blob registry, safeImageUrl/safeOAuthRedirectUrl, WebView helpers & SSR-safe hooks incl. lazyWithRetry/useSignedUrlCache/useLinkPreviewExtractor/useDwellReadObserver/useReverseScrollAnchor), @abeta.dev/ui (Tailwind v4 @layer components, 0 @radix-ui/* peers, 100% leaf export parity: 99 zero-dep native leaves / 132 standalone per-leaf UI micro-bundles in dist/leaves/<leaf>/, 21 optional @base-ui/react leaves incl. ./sidebar with RFC 6265 cookieName/cookiePath, isolated ./input-otp/./resizable/./sonner, native Toast ./toast, DataSheet & localhost Vite dev PDF worker), @abeta.dev/india (GSTIN/PAN/IFSC/UPI + CGST Rule 35 & Section 194A-194R BigInt tax + 110 go-fintech-india golden vectors + optional qrcode peer), @abeta.dev/talent (zero @radix-ui/*, @base-ui/react), @abeta.dev/auth (FeatureFlagProvider + zero-dep @abeta.dev/auth/impersonation-banner + PKCE/OAuth state/session hint source metadata & crossTabOnly @abeta.dev/auth/core + null-safe browser OAuthButtonGroup), @abeta.dev/analytics (cycle-safe PageViewTracker, useThrottledRoutePing, 0 import cycles), @abeta.dev/push (W3C VAPID + optional FCM + subpath /admin/sw.js auto-inferred scope, excludeScopePaths & tab isolation + scope-partitioned IDB + SW window-client receipt/rotation relay + apiBaseUrl + preLogoutUnsubscribe + channelScope + authenticated SSE streaming with watchdog, cross-tab leader election & onReconnect REST delta reconciliation + Notification Bell Inbox), @abeta.dev/mcp (offline MCP indexing docs/recipes/*.md), and @abeta.dev/react-libs.",
+      "summary": "Production-grade React 19 component library & enterprise design system for Next.js App Router (Public/SEO/RSC) and Vite 5-8 (Internal/SSO SPA) (9 npm packages, 3,635 Vitest tests across 359 test files, 113 SSR tests, 0 runtime & 0 type-only import cycles, AST-verified 0 unguarded browser process refs): @abeta.dev/core (zero-Radix RSC utils, zero-dep ./vite abetaVitePlugin supporting Vite 5-7 Rollup & Vite 8 Rolldown with configEnvironment hook, ./media EXIF-stripping canvas compressor & ThumbHash codec, createDualTransportClient, uploadBlobToSlot, parseCacheEpochHeader/createLiveCacheInvalidator, createApiVersionStore, createSignOutStateWiper with clearOpenStoresOnBlocked, createScopedHeaderStore, parseSafeMarkdown, template engine, reconcileTimeline, createDwellTracker, ISO countries, pure universal validators, offline retry queue FSM, ephemeral blob registry, idempotent toEpochMs, safeImageUrl/safeOAuthRedirectUrl path-pinning, WebView helpers & SSR-safe hooks incl. lazyWithRetry/useSignedUrlCache/useLinkPreviewExtractor/useDwellReadObserver/useReverseScrollAnchor/LIFO Escape stack), @abeta.dev/ui (Tailwind v4 @layer components, 0 @radix-ui/* peers, 100% leaf export parity: 99 zero-dep native leaves / 132 standalone per-leaf UI micro-bundles in dist/leaves/<leaf>/, 21 optional @base-ui/react leaves incl. ./sidebar with RFC 6265 cookieName/cookiePath, isolated ./input-otp/./resizable/./sonner, native Toast ./toast, polymorphic StandardCard, ChipGroup, DataSheet --sheet-pin/RTL popover, PdfViewer worker isolation & forced-colors outlines), @abeta.dev/india (GSTIN/PAN/IFSC/UPI + CGST Rule 35 & Section 194A-194R BigInt tax + 110 go-fintech-india golden vectors + optional qrcode peer), @abeta.dev/talent (zero @radix-ui/*, @base-ui/react, externalized ProofOfWorkCertificate 42.64 KB & full Vitest/axe-core suite), @abeta.dev/auth (FeatureFlagProvider + zero-dep @abeta.dev/auth/impersonation-banner + PKCE/OAuth state/session hint source metadata & crossTabOnly @abeta.dev/auth/core + null-safe browser OAuthButtonGroup), @abeta.dev/analytics (consent-gated AnalyticsProvider with opt-out purge, defineAnalyticsTaxonomy/createTypedTracker, zero-dep observeWebVitals/createWebVitalsAnalyticsReporter, scrubbed createErrorBoundaryReporter, W3C traceparent/createObservabilityHeaders, cycle-safe PageViewTracker, useThrottledRoutePing, 0 import cycles), @abeta.dev/push (W3C VAPID + optional FCM + SVG/percent-encoded-SVG/root-HTML push asset URL hardening + subpath /admin/sw.js auto-inferred scope, excludeScopePaths & tab isolation + scope-partitioned IDB + SW window-client receipt/rotation relay + apiBaseUrl + preLogoutUnsubscribe + channelScope + authenticated SSE streaming with watchdog, cross-tab leader election, isolated localStorage fallback bus & onReconnect REST delta reconciliation + Notification Bell Inbox), @abeta.dev/mcp (offline MCP indexing docs/recipes/*.md incl. frontend-observability-and-nextjs-architecture), and @abeta.dev/react-libs.",
       "metrics": {
         "packages": 9,
         "skills": 9
@@ -253,10 +253,10 @@
         "pages_url": "https://abeta-dev.github.io/react-libs/"
       },
       "registries": [
-        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/core/0.39.1" },
-        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/push/0.39.1" },
-        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/ui/0.39.1" },
-        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/mcp/0.39.1" }
+        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/core/0.40.0" },
+        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/push/0.40.0" },
+        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/ui/0.40.0" },
+        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/mcp/0.40.0" }
       ],
       "skills": [
         "react-libs",

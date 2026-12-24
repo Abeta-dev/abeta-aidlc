@@ -1,4 +1,4 @@
-# Codex CLI Guide — `Abeta-dev/abeta-aidlc` (`v0.6.6`)
+# Codex CLI Guide — `Abeta-dev/abeta-aidlc` (`v0.6.7`)
 
 Codex automatically reads root [`AGENTS.md`](../AGENTS.md) and loads `.codex/config.toml` (wiring the `abeta_aidlc` stdio MCP server).
 

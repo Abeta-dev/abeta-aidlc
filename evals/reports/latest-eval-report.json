@@ -1,5 +1,5 @@
 {
-  "hub_version": "v0.6.6",
+  "hub_version": "v0.6.7",
   "status": "PASS",
   "suites": {
     "routing": {
@@ -418,7 +418,7 @@
             "cloud-native-observability",
             "abeta-aidlc",
             "abeta-aidlc",
-            "go-libs"
+            "react-libs"
           ]
         }
       ]
