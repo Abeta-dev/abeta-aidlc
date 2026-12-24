@@ -35,7 +35,7 @@
   ],
   "stats": {
     "repositories": 8,
-    "total_symbols": 6953,
+    "total_symbols": 6956,
     "total_skills": 60,
     "hub_skills": 11,
     "supported_ides": 8,
@@ -121,11 +121,11 @@
     {
       "id": "react-libs",
       "repo": "Abeta-dev/react-libs",
-      "version": "v0.39.0",
+      "version": "v0.39.1",
       "stack": "typescript-react",
       "layer": "web-frontend",
       "module": "@abeta.dev/react-libs",
-      "symbols_indexed": 1641,
+      "symbols_indexed": 1644,
       "packages_indexed": 36,
       "skills_count": 9,
       "pages_url": "https://abeta-dev.github.io/react-libs/"
@@ -546,11 +546,11 @@
       "id": "repo:react-libs",
       "kind": "repository",
       "label": "Abeta-dev/react-libs",
-      "version": "v0.39.0",
+      "version": "v0.39.1",
       "stack": "typescript-react",
       "layer": "web-frontend",
       "module": "@abeta.dev/react-libs",
-      "symbol_count": 1641,
+      "symbol_count": 1644,
       "skills": [
         "react-libs",
         "react-libs-core",
@@ -28033,8 +28033,8 @@
       "package": "outbox",
       "name": "*MemoryStore.Enqueue",
       "file": "outbox/memory_store.go",
-      "line": 91,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L91"
+      "line": 92,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L92"
     },
     {
       "id": "go-app-kit:outbox:*MemoryStore.Events",
@@ -28042,8 +28042,8 @@
       "package": "outbox",
       "name": "*MemoryStore.Events",
       "file": "outbox/memory_store.go",
-      "line": 259,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L259"
+      "line": 260,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L260"
     },
     {
       "id": "go-app-kit:outbox:*MemoryStore.FetchPendingBatch",
@@ -28051,8 +28051,8 @@
       "package": "outbox",
       "name": "*MemoryStore.FetchPendingBatch",
       "file": "outbox/memory_store.go",
-      "line": 126,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L126"
+      "line": 127,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L127"
     },
     {
       "id": "go-app-kit:outbox:*MemoryStore.LeaseDuration",
@@ -28060,8 +28060,8 @@
       "package": "outbox",
       "name": "*MemoryStore.LeaseDuration",
       "file": "outbox/memory_store.go",
-      "line": 64,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L64"
+      "line": 65,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L65"
     },
     {
       "id": "go-app-kit:outbox:*MemoryStore.MarkFailed",
@@ -28069,8 +28069,8 @@
       "package": "outbox",
       "name": "*MemoryStore.MarkFailed",
       "file": "outbox/memory_store.go",
-      "line": 210,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L210"
+      "line": 211,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L211"
     },
     {
       "id": "go-app-kit:outbox:*MemoryStore.MarkPublished",
@@ -28078,8 +28078,8 @@
       "package": "outbox",
       "name": "*MemoryStore.MarkPublished",
       "file": "outbox/memory_store.go",
-      "line": 188,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L188"
+      "line": 189,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L189"
     },
     {
       "id": "go-app-kit:outbox:*MemoryStore.Reschedule",
@@ -28087,8 +28087,8 @@
       "package": "outbox",
       "name": "*MemoryStore.Reschedule",
       "file": "outbox/memory_store.go",
-      "line": 237,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L237"
+      "line": 238,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L238"
     },
     {
       "id": "go-app-kit:outbox:*NonRetryableError.Error",
@@ -28132,8 +28132,8 @@
       "package": "outbox",
       "name": "*Relay.ProcessBatch",
       "file": "outbox/relay.go",
-      "line": 261,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L261"
+      "line": 283,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L283"
     },
     {
       "id": "go-app-kit:outbox:*Relay.Start",
@@ -28141,8 +28141,8 @@
       "package": "outbox",
       "name": "*Relay.Start",
       "file": "outbox/relay.go",
-      "line": 324,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L324"
+      "line": 347,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L347"
     },
     {
       "id": "go-app-kit:outbox:AsDeferUntil",
@@ -28303,8 +28303,8 @@
       "package": "outbox",
       "name": "MemoryStore",
       "file": "outbox/memory_store.go",
-      "line": 35,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L35"
+      "line": 36,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L36"
     },
     {
       "id": "go-app-kit:outbox:MemoryStoreOption",
@@ -28330,8 +28330,8 @@
       "package": "outbox",
       "name": "NewMemoryStore",
       "file": "outbox/memory_store.go",
-      "line": 50,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L50"
+      "line": 51,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L51"
     },
     {
       "id": "go-app-kit:outbox:NewRelay",
@@ -28339,8 +28339,8 @@
       "package": "outbox",
       "name": "NewRelay",
       "file": "outbox/relay.go",
-      "line": 112,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L112"
+      "line": 113,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L113"
     },
     {
       "id": "go-app-kit:outbox:NonRetryableError",
@@ -28393,8 +28393,8 @@
       "package": "outbox",
       "name": "Relay",
       "file": "outbox/relay.go",
-      "line": 51,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L51"
+      "line": 52,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/relay.go#L52"
     },
     {
       "id": "go-app-kit:outbox:RelayConfig",
@@ -28501,8 +28501,8 @@
       "package": "outbox",
       "name": "WithMemoryClock",
       "file": "outbox/memory_store.go",
-      "line": 25,
-      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L25"
+      "line": 26,
+      "url": "https://github.com/Abeta-dev/go-app-kit/blob/main/outbox/memory_store.go#L26"
     },
     {
       "id": "go-app-kit:outbox:WithMemoryLeaseDuration",
@@ -39683,6 +39683,15 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/core/vite:ViteEnvironmentOptionsLike",
+      "repo": "react-libs",
+      "package": "@abeta.dev/core/vite",
+      "name": "ViteEnvironmentOptionsLike",
+      "file": "packages/core/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/core/vite:ViteLogLike",
       "repo": "react-libs",
       "package": "@abeta.dev/core/vite",
@@ -39714,6 +39723,15 @@
       "repo": "react-libs",
       "package": "@abeta.dev/core/vite",
       "name": "VitePluginContextLike",
+      "file": "packages/core/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/core/vite:VitePluginHookContext",
+      "repo": "react-libs",
+      "package": "@abeta.dev/core/vite",
+      "name": "VitePluginHookContext",
       "file": "packages/core/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/core/src/index.ts"
@@ -41577,6 +41595,15 @@
       "repo": "react-libs",
       "package": "@abeta.dev/push/sw",
       "name": "SwRegistrationLike",
+      "file": "packages/push/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/push/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/push/sw:SwRelayedReceipt",
+      "repo": "react-libs",
+      "package": "@abeta.dev/push/sw",
+      "name": "SwRelayedReceipt",
       "file": "packages/push/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/push/src/index.ts"

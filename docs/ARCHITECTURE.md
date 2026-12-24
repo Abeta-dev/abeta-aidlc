@@ -17,7 +17,7 @@ flowchart TB
         CNO["cloud-native-observability (v0.7.2)"]
         BFF["sdui-bff (v0.7.1)"]
         LE["layout-engine (v0.5.3)"]
-        RL["react-libs (v0.39.0)"]
+        RL["react-libs (v0.39.1)"]
         KMP["kmp (v0.12.0) + kmp-spm"]
     end
 
