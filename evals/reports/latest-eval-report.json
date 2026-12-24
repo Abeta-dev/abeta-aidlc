@@ -31,8 +31,8 @@
           ],
           "retrieved_top4": [
             "go-app-kit",
-            "sdui-bff",
             "react-libs",
+            "sdui-bff",
             "go-libs"
           ]
         },
@@ -86,8 +86,8 @@
           "retrieved_top4": [
             "go-app-kit",
             "sdui-bff",
-            "go-libs",
-            "go-fintech-india"
+            "react-libs",
+            "go-libs"
           ]
         },
         {
@@ -114,7 +114,7 @@
             "cloud-native-observability",
             "go-app-kit",
             "go-libs",
-            "sdui-bff"
+            "react-libs"
           ]
         },
         {
@@ -189,8 +189,7 @@
           "symbol_verified": true,
           "expected_repo": "go-app-kit",
           "top_repos": [
-            "go-app-kit",
-            "abeta-aidlc"
+            "go-app-kit"
           ]
         },
         {
