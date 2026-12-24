@@ -4,6 +4,15 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.7] - 2026-12-24
+
+### Changed
+- **Post-Release Federated Context Graph & Ecosystem Registry Sync (`6,987` symbols, `213` RAG chunks, `73` nodes, `81` edges, `60` total skills)**:
+  - Updated `registry/repos.json`, `graph/ecosystem-context-graph.json`, `graph/rag-chunks.jsonl`, `graph/ecosystem-knowledge-report.md`, `llms.txt`, `docs/llms.txt`, and `llms-full.txt` against live published `main` branches and public registries (`proxy.golang.org`, `registry.npmjs.org` & GitHub Pages):
+    - `Abeta-dev/go-app-kit`: `v0.24.0` → **`v0.25.0`** (and `mongo/v0.25.0`, `storage/s3/v0.25.0`; `20` root packages / `15` Depth-0 core engines + `2` submodules, `18` domain skills, `1,230` indexed symbols [`988` root + `178` `mongo` + `64` `storage/s3`], `100.0%` coverage — `outbox.RelayConfig.Now` injectable clock, `notifications.SanitizePushAssetURL` & centralized `PushPayload` SVG/non-asset URL hardening across Web Push/FCM/APNs, and submodule root pins updated to `v0.24.0`).
+    - `Abeta-dev/react-libs`: `v0.39.1` → **`v0.40.0`** (`9` npm packages with Sigstore OIDC provenance, `1,674` indexed symbols, `3,635` Vitest tests across `359` test files, `113` SSR tests, `0` import cycles, AST-verified `0` unguarded browser `process` refs — consent-gated `@abeta.dev/analytics` with `defineAnalyticsTaxonomy`/`createTypedTracker`, zero-dep `observeWebVitals`/`createWebVitalsAnalyticsReporter`, scrubbed `createErrorBoundaryReporter`, and W3C `traceparent`/`createObservabilityHeaders`; hardened `@abeta.dev/push` SW/template/FCM asset URL sanitization rejecting SVG/percent-encoded SVG/root HTML URLs & isolated SSE `localStorage` fallback bus; externalized `@abeta.dev/talent` `ProofOfWorkCertificate` (`42.64 KB`) & full Vitest/axe-core suite; cross-bundle LIFO Escape stack, idempotent `toEpochMs`, polymorphic `StandardCard`, `DataSheet` `--sheet-pin`/RTL popover, `PdfViewer` worker isolation, and `docs/recipes/frontend-observability-and-nextjs-architecture.md`).
+  - Synchronized `v0.6.7`, `SECURITY.md` (`0.6.x` Active / Current `v0.6.7`), `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `docs/*`, `docs/site/index.html`, `skills/abeta-ecosystem/SKILL.md`, `skills/abeta-aidlc-push-fullstack/SKILL.md`, all 8 AI IDE/CLI configs, `scripts/install_skills.sh`, `scripts/sync_ecosystem_graph.py`, `harness/{check_ecosystem_drift,wire_parity_check,ruthless_ai_review}.py`, and `evals/reports/*`.
+
 ## [0.6.6] - 2026-12-23
 
 ### Changed

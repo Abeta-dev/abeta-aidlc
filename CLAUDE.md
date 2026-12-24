@@ -1,4 +1,4 @@
-# CLAUDE.md — `Abeta-dev/abeta-aidlc` (`v0.6.6`)
+# CLAUDE.md — `Abeta-dev/abeta-aidlc` (`v0.6.7`)
 
 Read [`AGENTS.md`](AGENTS.md) and [`docs/IDE_AND_AI_SETUP.md`](docs/IDE_AND_AI_SETUP.md) first, and follow the mandatory 6-step grounding order:
 `AGENTS.md` → `docs/ARCHITECTURE.md` → `docs/FLOWS.md` → `skills/*/SKILL.md` (11 portable AI-DLC skills) → `graph/ecosystem-context-graph.json` + `llms.txt` / `abeta-aidlc` MCP (`.mcp.json`) → targeted source reads only for verification.
