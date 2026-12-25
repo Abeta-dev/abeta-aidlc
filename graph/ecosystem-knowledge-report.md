@@ -1,4 +1,4 @@
-# Abeta-dev Federated Ecosystem Knowledge Report (`v0.6.8`)
+# Abeta-dev Federated Ecosystem Knowledge Report (`v0.6.9`)
 
 Deterministic, 100% local-path-agnostic cross-repository Context Graph & Knowledge Graph spanning all **8 active `Abeta-dev` open-source repositories**.
 
@@ -7,7 +7,7 @@ Deterministic, 100% local-path-agnostic cross-repository Context Graph & Knowled
 | Metric | Measured Value |
 | :--- | ---: |
 | **Active Repositories Federated** | `8` |
-| **Indexed Exported Symbols (`file:line`)** | `7021` |
+| **Indexed Exported Symbols (`file:line`)** | `7056` |
 | **Portable Agent Skills (`SKILL.md`)** | `60` |
 | **Canonical Cross-Repo Wire Contracts** | `5` |
 | **Cross-Repo Architectural Bridges** | `6` |
@@ -17,7 +17,7 @@ Deterministic, 100% local-path-agnostic cross-repository Context Graph & Knowled
 
 | Repository | Version | Stack / Layer | Symbols | Packages | Skills | Portal / Docs |
 | :--- | :---: | :--- | ---: | ---: | ---: | :--- |
-| [`Abeta-dev/go-libs`](https://github.com/Abeta-dev/go-libs) | **`v0.22.0`** | `go` (`foundation-go`) | `1965` | `70` | `5` | https://abeta-dev.github.io/go-libs/ |
+| [`Abeta-dev/go-libs`](https://github.com/Abeta-dev/go-libs) | **`v0.23.0`** | `go` (`foundation-go`) | `2000` | `70` | `5` | https://abeta-dev.github.io/go-libs/ |
 | [`Abeta-dev/go-fintech-india`](https://github.com/Abeta-dev/go-fintech-india) | **`v0.16.0`** | `go` (`domain-go`) | `275` | `1` | `4` | https://abeta-dev.github.io/go-fintech-india/ |
 | [`Abeta-dev/go-app-kit`](https://github.com/Abeta-dev/go-app-kit) | **`v0.26.0`** | `go` (`application-go`) | `1246` | `22` | `18` | https://abeta-dev.github.io/go-app-kit/ |
 | [`Abeta-dev/cloud-native-observability`](https://github.com/Abeta-dev/cloud-native-observability) | **`v0.7.2`** | `observability` (`observability-infra`) | `0` | `0` | `4` | https://abeta-dev.github.io/cloud-native-observability/ |

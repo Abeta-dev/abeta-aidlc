@@ -1,4 +1,4 @@
-# Abeta-dev AI-DLC Control Plane (`abeta-aidlc` · `v0.6.8`)
+# Abeta-dev AI-DLC Control Plane (`abeta-aidlc` · `v0.6.9`)
 
 **Federated Context Graph, Knowledge Graph, Cross-Repo Wire-Parity Harness (5 frozen contracts), Reusable Guardrails, Deterministic AI-DLC Evals, 11 Portable Cross-Repo Skills, Multi-IDE Support (8 AI IDEs/CLIs), and Zero-Dependency MCP Server** unifying all **8 active `Abeta-dev` open-source repositories**.
 
@@ -25,7 +25,7 @@ When an engineering ecosystem spans **Go 1.26 backend libraries**, **Indian FinT
 
 | Repository | Canonical Release | Stack / Registry | Scope |
 | :--- | :---: | :--- | :--- |
-| [`Abeta-dev/go-libs`](https://github.com/Abeta-dev/go-libs) | **`v0.22.0`** | Go 1.26 (`proxy.golang.org`) | 70 zero-business-logic foundational Go packages (57 Depth-0 leaves) + `telemetry/otlp` submodule (incl. `cacheepoch` global-only mode & `FlushError`, `fileguard` UTF-16/BOM/active-HTML hardening, `phoneutil` E.164/masking, OTLP `/v1/logs` `LogExporter`, `cache` SWR, `budgetguard`, `admintoken`, `forwardauth`, `obsring`, `100.0%` coverage) |
+| [`Abeta-dev/go-libs`](https://github.com/Abeta-dev/go-libs) | **`v0.23.0`** | Go 1.26 (`proxy.golang.org`) | 70 zero-business-logic foundational Go packages (57 Depth-0 leaves) + `telemetry/otlp` submodule (incl. `cacheepoch` global-only mode & `FlushError`, `fileguard` UTF-16/BOM/active-HTML hardening, `phoneutil` E.164/masking, OTLP `/v1/logs` `LogExporter`, `cache` SWR, `budgetguard`, `admintoken`, `forwardauth`, `obsring`, `100.0%` coverage) |
 | [`Abeta-dev/go-fintech-india`](https://github.com/Abeta-dev/go-fintech-india) | **`v0.16.0`** | Go 1.26 (`proxy.golang.org`) | 31 Indian statutory & FinTech domain files (`471` symbols, `127` golden vectors, `FlexPaise`, `RazorpayAdapter`/`CashfreeAdapter`, `ValidateCashfreeWebhookAt`, `FinancialYear.BoundsUTCIST`, `CalculateTDSWithAggregates`, `0 allocs/op` `TDSPaymentCode`, `100.0%` coverage) |
 | [`Abeta-dev/go-app-kit`](https://github.com/Abeta-dev/go-app-kit) | **`v0.26.0`** | Go 1.26 (`proxy.golang.org`) | 20 root enterprise Go packages (15 core engines + `audit`/`outbox`/`notifications` pgstore adapters, `storagetest` + example) + `mongo` & `storage/s3` submodules (`mongo.PushDeviceStore`, opt-in `privacy` value redaction & budget truncation, FCM `webpush.notification`, `outbox` `RelayConfig.Now`, `SanitizePushAssetURL`, `notifications/pgstore`, recipient-TZ quiet hours & P-256 push validation, `upload`, `lgtmclient`, `HashVersionV2` UUIDv7 audit, nil-safe `ScopedStore` & `SupportsPresignPost`, `dataport`, `avscan`, `linkpreview`, `100.0%` coverage) |
 | [`Abeta-dev/cloud-native-observability`](https://github.com/Abeta-dev/cloud-native-observability) | **`v0.7.2`** | OTel + LGTM + Terraform | OTel `0.119.0` PII redaction & `url.path` tail sampling, Single-Node VPS LGTM, 9 Grafana dashboards, SRE burn-rate, volume-gated RUM & serverless DB pool SLO alerts |

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "hub_repo": "Abeta-dev/abeta-aidlc",
-  "hub_version": "v0.6.8",
+  "hub_version": "v0.6.9",
   "grounding_order": [
     "AGENTS.md",
     "Architecture Docs (docs/ARCHITECTURE.md or docs/architecture.md)",
@@ -35,7 +35,7 @@
   ],
   "stats": {
     "repositories": 8,
-    "total_symbols": 7021,
+    "total_symbols": 7056,
     "total_skills": 60,
     "hub_skills": 11,
     "supported_ides": 8,
@@ -49,11 +49,11 @@
     {
       "id": "go-libs",
       "repo": "Abeta-dev/go-libs",
-      "version": "v0.22.0",
+      "version": "v0.23.0",
       "stack": "go",
       "layer": "foundation-go",
       "module": "github.com/abeta-dev/go-libs",
-      "symbols_indexed": 1965,
+      "symbols_indexed": 2000,
       "packages_indexed": 70,
       "skills_count": 5,
       "pages_url": "https://abeta-dev.github.io/go-libs/"
@@ -148,11 +148,11 @@
       "id": "repo:go-libs",
       "kind": "repository",
       "label": "Abeta-dev/go-libs",
-      "version": "v0.22.0",
+      "version": "v0.23.0",
       "stack": "go",
       "layer": "foundation-go",
       "module": "github.com/abeta-dev/go-libs",
-      "symbol_count": 1965,
+      "symbol_count": 2000,
       "skills": [
         "go-libs",
         "go-libs-resilience",
@@ -2392,8 +2392,8 @@
       "package": "cache",
       "name": "*TypedCache.Close",
       "file": "cache/cache.go",
-      "line": 445,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L445"
+      "line": 459,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L459"
     },
     {
       "id": "go-libs:cache:*TypedCache.Delete",
@@ -2401,8 +2401,8 @@
       "package": "cache",
       "name": "*TypedCache.Delete",
       "file": "cache/cache.go",
-      "line": 631,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L631"
+      "line": 649,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L649"
     },
     {
       "id": "go-libs:cache:*TypedCache.DeletePrefix",
@@ -2410,8 +2410,8 @@
       "package": "cache",
       "name": "*TypedCache.DeletePrefix",
       "file": "cache/tags.go",
-      "line": 90,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/tags.go#L90"
+      "line": 92,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/tags.go#L92"
     },
     {
       "id": "go-libs:cache:*TypedCache.Get",
@@ -2419,8 +2419,8 @@
       "package": "cache",
       "name": "*TypedCache.Get",
       "file": "cache/cache.go",
-      "line": 530,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L530"
+      "line": 546,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L546"
     },
     {
       "id": "go-libs:cache:*TypedCache.GetOrFetch",
@@ -2428,8 +2428,8 @@
       "package": "cache",
       "name": "*TypedCache.GetOrFetch",
       "file": "cache/cache.go",
-      "line": 524,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L524"
+      "line": 540,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L540"
     },
     {
       "id": "go-libs:cache:*TypedCache.GetOrFetchSWR",
@@ -2437,8 +2437,8 @@
       "package": "cache",
       "name": "*TypedCache.GetOrFetchSWR",
       "file": "cache/swr.go",
-      "line": 37,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/swr.go#L37"
+      "line": 40,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/swr.go#L40"
     },
     {
       "id": "go-libs:cache:*TypedCache.GetOrFetchWithStatus",
@@ -2464,8 +2464,8 @@
       "package": "cache",
       "name": "*TypedCache.InvalidateTag",
       "file": "cache/tags.go",
-      "line": 146,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/tags.go#L146"
+      "line": 149,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/tags.go#L149"
     },
     {
       "id": "go-libs:cache:*TypedCache.InvalidateTags",
@@ -2473,8 +2473,8 @@
       "package": "cache",
       "name": "*TypedCache.InvalidateTags",
       "file": "cache/tags.go",
-      "line": 152,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/tags.go#L152"
+      "line": 155,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/tags.go#L155"
     },
     {
       "id": "go-libs:cache:*TypedCache.Len",
@@ -2482,8 +2482,8 @@
       "package": "cache",
       "name": "*TypedCache.Len",
       "file": "cache/cache.go",
-      "line": 612,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L612"
+      "line": 630,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L630"
     },
     {
       "id": "go-libs:cache:*TypedCache.Set",
@@ -2491,8 +2491,8 @@
       "package": "cache",
       "name": "*TypedCache.Set",
       "file": "cache/cache.go",
-      "line": 576,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L576"
+      "line": 592,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L592"
     },
     {
       "id": "go-libs:cache:*TypedCache.SetWithTags",
@@ -2698,8 +2698,8 @@
       "package": "cache",
       "name": "Cache",
       "file": "cache/cache.go",
-      "line": 133,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L133"
+      "line": 139,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L139"
     },
     {
       "id": "go-libs:cache:DefaultCapacity",
@@ -2707,8 +2707,8 @@
       "package": "cache",
       "name": "DefaultCapacity",
       "file": "cache/cache.go",
-      "line": 19,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L19"
+      "line": 21,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L21"
     },
     {
       "id": "go-libs:cache:EvictionFIFO",
@@ -2716,8 +2716,8 @@
       "package": "cache",
       "name": "EvictionFIFO",
       "file": "cache/cache.go",
-      "line": 62,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L62"
+      "line": 64,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L64"
     },
     {
       "id": "go-libs:cache:EvictionLFU",
@@ -2725,8 +2725,8 @@
       "package": "cache",
       "name": "EvictionLFU",
       "file": "cache/cache.go",
-      "line": 60,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L60"
+      "line": 62,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L62"
     },
     {
       "id": "go-libs:cache:EvictionLRU",
@@ -2734,8 +2734,8 @@
       "package": "cache",
       "name": "EvictionLRU",
       "file": "cache/cache.go",
-      "line": 58,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L58"
+      "line": 60,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L60"
     },
     {
       "id": "go-libs:cache:EvictionPolicy",
@@ -2743,8 +2743,8 @@
       "package": "cache",
       "name": "EvictionPolicy",
       "file": "cache/cache.go",
-      "line": 52,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L52"
+      "line": 54,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L54"
     },
     {
       "id": "go-libs:cache:EvictionSampledLRU",
@@ -2752,8 +2752,8 @@
       "package": "cache",
       "name": "EvictionSampledLRU",
       "file": "cache/cache.go",
-      "line": 56,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L56"
+      "line": 58,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L58"
     },
     {
       "id": "go-libs:cache:FetchStatus",
@@ -2824,8 +2824,8 @@
       "package": "cache",
       "name": "Item",
       "file": "cache/cache.go",
-      "line": 36,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L36"
+      "line": 38,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L38"
     },
     {
       "id": "go-libs:cache:MemoryCache",
@@ -2833,8 +2833,8 @@
       "package": "cache",
       "name": "MemoryCache",
       "file": "cache/cache.go",
-      "line": 455,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L455"
+      "line": 469,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L469"
     },
     {
       "id": "go-libs:cache:Metrics",
@@ -2842,8 +2842,8 @@
       "package": "cache",
       "name": "Metrics",
       "file": "cache/cache.go",
-      "line": 45,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L45"
+      "line": 47,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L47"
     },
     {
       "id": "go-libs:cache:NewMemoryCache",
@@ -2851,8 +2851,8 @@
       "package": "cache",
       "name": "NewMemoryCache",
       "file": "cache/cache.go",
-      "line": 458,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L458"
+      "line": 472,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L472"
     },
     {
       "id": "go-libs:cache:NewTypedCache",
@@ -2860,8 +2860,8 @@
       "package": "cache",
       "name": "NewTypedCache",
       "file": "cache/cache.go",
-      "line": 226,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L226"
+      "line": 240,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L240"
     },
     {
       "id": "go-libs:cache:Option",
@@ -2869,8 +2869,8 @@
       "package": "cache",
       "name": "Option",
       "file": "cache/cache.go",
-      "line": 74,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L74"
+      "line": 76,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L76"
     },
     {
       "id": "go-libs:cache:TypedCache",
@@ -2878,8 +2878,8 @@
       "package": "cache",
       "name": "TypedCache",
       "file": "cache/cache.go",
-      "line": 147,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L147"
+      "line": 153,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L153"
     },
     {
       "id": "go-libs:cache:WithCapacity",
@@ -2887,8 +2887,8 @@
       "package": "cache",
       "name": "WithCapacity",
       "file": "cache/cache.go",
-      "line": 104,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L104"
+      "line": 110,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L110"
     },
     {
       "id": "go-libs:cache:WithClock",
@@ -2896,8 +2896,8 @@
       "package": "cache",
       "name": "WithClock",
       "file": "cache/cache.go",
-      "line": 78,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L78"
+      "line": 80,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L80"
     },
     {
       "id": "go-libs:cache:WithEvictionInterval",
@@ -2905,8 +2905,8 @@
       "package": "cache",
       "name": "WithEvictionInterval",
       "file": "cache/cache.go",
-      "line": 95,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L95"
+      "line": 97,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L97"
     },
     {
       "id": "go-libs:cache:WithEvictionPolicy",
@@ -2914,8 +2914,8 @@
       "package": "cache",
       "name": "WithEvictionPolicy",
       "file": "cache/cache.go",
-      "line": 67,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L67"
+      "line": 69,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L69"
     },
     {
       "id": "go-libs:cache:WithMaxSWRConcurrency",
@@ -2923,8 +2923,8 @@
       "package": "cache",
       "name": "WithMaxSWRConcurrency",
       "file": "cache/cache.go",
-      "line": 113,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L113"
+      "line": 119,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L119"
     },
     {
       "id": "go-libs:cache:WithMetrics",
@@ -2932,8 +2932,8 @@
       "package": "cache",
       "name": "WithMetrics",
       "file": "cache/cache.go",
-      "line": 87,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L87"
+      "line": 89,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L89"
     },
     {
       "id": "go-libs:cache:WithSWRRefreshTimeout",
@@ -2941,8 +2941,8 @@
       "package": "cache",
       "name": "WithSWRRefreshTimeout",
       "file": "cache/cache.go",
-      "line": 124,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L124"
+      "line": 130,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L130"
     },
     {
       "id": "go-libs:cacheepoch:*MemoryStore.BumpGlobal",
@@ -3409,8 +3409,8 @@
       "package": "circuitbreaker",
       "name": "*ConsecutiveBreaker.Execute",
       "file": "circuitbreaker/consecutive.go",
-      "line": 116,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/circuitbreaker/consecutive.go#L116"
+      "line": 117,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/circuitbreaker/consecutive.go#L117"
     },
     {
       "id": "go-libs:circuitbreaker:*ConsecutiveBreaker.Failures",
@@ -3418,8 +3418,8 @@
       "package": "circuitbreaker",
       "name": "*ConsecutiveBreaker.Failures",
       "file": "circuitbreaker/consecutive.go",
-      "line": 281,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/circuitbreaker/consecutive.go#L281"
+      "line": 284,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/circuitbreaker/consecutive.go#L284"
     },
     {
       "id": "go-libs:circuitbreaker:*ConsecutiveBreaker.State",
@@ -3427,8 +3427,8 @@
       "package": "circuitbreaker",
       "name": "*ConsecutiveBreaker.State",
       "file": "circuitbreaker/consecutive.go",
-      "line": 264,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/circuitbreaker/consecutive.go#L264"
+      "line": 267,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/circuitbreaker/consecutive.go#L267"
     },
     {
       "id": "go-libs:circuitbreaker:*RatioBreaker.Execute",
@@ -3436,8 +3436,8 @@
       "package": "circuitbreaker",
       "name": "*RatioBreaker.Execute",
       "file": "circuitbreaker/ratio.go",
-      "line": 152,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/circuitbreaker/ratio.go#L152"
+      "line": 153,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/circuitbreaker/ratio.go#L153"
     },
     {
       "id": "go-libs:circuitbreaker:*RatioBreaker.Failures",
@@ -3445,8 +3445,8 @@
       "package": "circuitbreaker",
       "name": "*RatioBreaker.Failures",
       "file": "circuitbreaker/ratio.go",
-      "line": 341,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/circuitbreaker/ratio.go#L341"
+      "line": 347,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/circuitbreaker/ratio.go#L347"
     },
     {
       "id": "go-libs:circuitbreaker:*RatioBreaker.State",
@@ -3454,8 +3454,8 @@
       "package": "circuitbreaker",
       "name": "*RatioBreaker.State",
       "file": "circuitbreaker/ratio.go",
-      "line": 324,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/circuitbreaker/ratio.go#L324"
+      "line": 330,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/circuitbreaker/ratio.go#L330"
     },
     {
       "id": "go-libs:circuitbreaker:Breaker",
@@ -7099,8 +7099,8 @@
       "package": "ginmw",
       "name": "*Claims.HasRole",
       "file": "ginmw/jwt.go",
-      "line": 38,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L38"
+      "line": 41,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L41"
     },
     {
       "id": "go-libs:ginmw:*Claims.PrimaryRole",
@@ -7108,8 +7108,8 @@
       "package": "ginmw",
       "name": "*Claims.PrimaryRole",
       "file": "ginmw/jwt.go",
-      "line": 30,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L30"
+      "line": 33,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L33"
     },
     {
       "id": "go-libs:ginmw:*ginCompressWriter.Flush",
@@ -7238,22 +7238,58 @@
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/edgecache.go#L101"
     },
     {
-      "id": "go-libs:ginmw:*responseBuffer.Write",
+      "id": "go-libs:ginmw:*ginNetWriter.Flush",
       "repo": "go-libs",
       "package": "ginmw",
-      "name": "*responseBuffer.Write",
+      "name": "*ginNetWriter.Flush",
       "file": "ginmw/idempotency.go",
-      "line": 23,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/idempotency.go#L23"
+      "line": 51,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/idempotency.go#L51"
     },
     {
-      "id": "go-libs:ginmw:*responseBuffer.WriteString",
+      "id": "go-libs:ginmw:*ginNetWriter.Unwrap",
       "repo": "go-libs",
       "package": "ginmw",
-      "name": "*responseBuffer.WriteString",
+      "name": "*ginNetWriter.Unwrap",
       "file": "ginmw/idempotency.go",
-      "line": 29,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/idempotency.go#L29"
+      "line": 56,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/idempotency.go#L56"
+    },
+    {
+      "id": "go-libs:ginmw:*ginNetWriter.Write",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "*ginNetWriter.Write",
+      "file": "ginmw/idempotency.go",
+      "line": 41,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/idempotency.go#L41"
+    },
+    {
+      "id": "go-libs:ginmw:*ginNetWriter.WriteHeader",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "*ginNetWriter.WriteHeader",
+      "file": "ginmw/idempotency.go",
+      "line": 28,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/idempotency.go#L28"
+    },
+    {
+      "id": "go-libs:ginmw:*ginNetWriter.WriteHeaderNow",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "*ginNetWriter.WriteHeaderNow",
+      "file": "ginmw/idempotency.go",
+      "line": 36,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/idempotency.go#L36"
+    },
+    {
+      "id": "go-libs:ginmw:*ginNetWriter.WriteString",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "*ginNetWriter.WriteString",
+      "file": "ginmw/idempotency.go",
+      "line": 46,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/idempotency.go#L46"
     },
     {
       "id": "go-libs:ginmw:APIError",
@@ -7270,8 +7306,8 @@
       "package": "ginmw",
       "name": "AdminOnly",
       "file": "ginmw/rbac.go",
-      "line": 99,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/rbac.go#L99"
+      "line": 170,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/rbac.go#L170"
     },
     {
       "id": "go-libs:ginmw:AuthMiddleware",
@@ -7279,8 +7315,8 @@
       "package": "ginmw",
       "name": "AuthMiddleware",
       "file": "ginmw/jwt.go",
-      "line": 108,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L108"
+      "line": 238,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L238"
     },
     {
       "id": "go-libs:ginmw:AuthOption",
@@ -7288,8 +7324,8 @@
       "package": "ginmw",
       "name": "AuthOption",
       "file": "ginmw/jwt.go",
-      "line": 96,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L96"
+      "line": 167,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L167"
     },
     {
       "id": "go-libs:ginmw:AuthRateLimit",
@@ -7333,8 +7369,8 @@
       "package": "ginmw",
       "name": "Claims",
       "file": "ginmw/jwt.go",
-      "line": 18,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L18"
+      "line": 21,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L21"
     },
     {
       "id": "go-libs:ginmw:Compress",
@@ -7450,8 +7486,8 @@
       "package": "ginmw",
       "name": "ExtractTenantID",
       "file": "ginmw/tenant.go",
-      "line": 213,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/tenant.go#L213"
+      "line": 268,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/tenant.go#L268"
     },
     {
       "id": "go-libs:ginmw:FeatureGateConfig",
@@ -7468,8 +7504,17 @@
       "package": "ginmw",
       "name": "GenerateToken",
       "file": "ginmw/jwt.go",
-      "line": 78,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L78"
+      "line": 126,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L126"
+    },
+    {
+      "id": "go-libs:ginmw:GenerateTokenWithSecret",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "GenerateTokenWithSecret",
+      "file": "ginmw/jwt.go",
+      "line": 136,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L136"
     },
     {
       "id": "go-libs:ginmw:GetClaims",
@@ -7477,8 +7522,8 @@
       "package": "ginmw",
       "name": "GetClaims",
       "file": "ginmw/jwt.go",
-      "line": 143,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L143"
+      "line": 302,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L302"
     },
     {
       "id": "go-libs:ginmw:GetRequestID",
@@ -7513,8 +7558,8 @@
       "package": "ginmw",
       "name": "Idempotency",
       "file": "ginmw/idempotency.go",
-      "line": 36,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/idempotency.go#L36"
+      "line": 75,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/idempotency.go#L75"
     },
     {
       "id": "go-libs:ginmw:ImpersonationGuard",
@@ -7625,6 +7670,15 @@
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/red_metrics.go#L23"
     },
     {
+      "id": "go-libs:ginmw:MinJWTSecretBytes",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "MinJWTSecretBytes",
+      "file": "ginmw/jwt.go",
+      "line": 56,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L56"
+    },
+    {
       "id": "go-libs:ginmw:NewLoopbackGuard",
       "repo": "go-libs",
       "package": "ginmw",
@@ -7648,8 +7702,8 @@
       "package": "ginmw",
       "name": "PermissionProvider",
       "file": "ginmw/rbac.go",
-      "line": 19,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/rbac.go#L19"
+      "line": 22,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/rbac.go#L22"
     },
     {
       "id": "go-libs:ginmw:PrecompressedFS",
@@ -7675,8 +7729,8 @@
       "package": "ginmw",
       "name": "RBAC",
       "file": "ginmw/rbac.go",
-      "line": 26,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/rbac.go#L26"
+      "line": 40,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/rbac.go#L40"
     },
     {
       "id": "go-libs:ginmw:REDMetrics",
@@ -7747,8 +7801,8 @@
       "package": "ginmw",
       "name": "RequireAnyPermission",
       "file": "ginmw/rbac.go",
-      "line": 67,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/rbac.go#L67"
+      "line": 134,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/rbac.go#L134"
     },
     {
       "id": "go-libs:ginmw:RequireFeature",
@@ -7765,8 +7819,8 @@
       "package": "ginmw",
       "name": "RequirePermission",
       "file": "ginmw/rbac.go",
-      "line": 56,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/rbac.go#L56"
+      "line": 123,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/rbac.go#L123"
     },
     {
       "id": "go-libs:ginmw:RequireRole",
@@ -7774,8 +7828,8 @@
       "package": "ginmw",
       "name": "RequireRole",
       "file": "ginmw/rbac.go",
-      "line": 79,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/rbac.go#L79"
+      "line": 149,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/rbac.go#L149"
     },
     {
       "id": "go-libs:ginmw:RequireTenant",
@@ -7783,8 +7837,8 @@
       "package": "ginmw",
       "name": "RequireTenant",
       "file": "ginmw/tenant.go",
-      "line": 108,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/tenant.go#L108"
+      "line": 126,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/tenant.go#L126"
     },
     {
       "id": "go-libs:ginmw:RespondCreated",
@@ -7873,8 +7927,8 @@
       "package": "ginmw",
       "name": "SetJWTSecret",
       "file": "ginmw/jwt.go",
-      "line": 65,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L65"
+      "line": 113,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L113"
     },
     {
       "id": "go-libs:ginmw:Telemetry",
@@ -7891,8 +7945,8 @@
       "package": "ginmw",
       "name": "TenantOption",
       "file": "ginmw/tenant.go",
-      "line": 34,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/tenant.go#L34"
+      "line": 35,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/tenant.go#L35"
     },
     {
       "id": "go-libs:ginmw:Timeout",
@@ -7918,8 +7972,8 @@
       "package": "ginmw",
       "name": "WithAllowQueryToken",
       "file": "ginmw/jwt.go",
-      "line": 100,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L100"
+      "line": 171,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L171"
     },
     {
       "id": "go-libs:ginmw:WithBypassRoles",
@@ -7927,8 +7981,8 @@
       "package": "ginmw",
       "name": "WithBypassRoles",
       "file": "ginmw/tenant.go",
-      "line": 68,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/tenant.go#L68"
+      "line": 69,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/tenant.go#L69"
     },
     {
       "id": "go-libs:ginmw:WithErrorHandlerLogger",
@@ -7938,6 +7992,42 @@
       "file": "ginmw/error_handler.go",
       "line": 23,
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/error_handler.go#L23"
+    },
+    {
+      "id": "go-libs:ginmw:WithJWTAudience",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "WithJWTAudience",
+      "file": "ginmw/jwt.go",
+      "line": 199,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L199"
+    },
+    {
+      "id": "go-libs:ginmw:WithJWTIssuer",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "WithJWTIssuer",
+      "file": "ginmw/jwt.go",
+      "line": 190,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L190"
+    },
+    {
+      "id": "go-libs:ginmw:WithJWTLeeway",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "WithJWTLeeway",
+      "file": "ginmw/jwt.go",
+      "line": 208,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L208"
+    },
+    {
+      "id": "go-libs:ginmw:WithJWTSecret",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "WithJWTSecret",
+      "file": "ginmw/jwt.go",
+      "line": 181,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/jwt.go#L181"
     },
     {
       "id": "go-libs:ginmw:WithLogger",
@@ -7954,8 +8044,8 @@
       "package": "ginmw",
       "name": "WithMembershipChecker",
       "file": "ginmw/tenant.go",
-      "line": 80,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/tenant.go#L80"
+      "line": 81,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/tenant.go#L81"
     },
     {
       "id": "go-libs:ginmw:WithMembershipResolver",
@@ -7963,8 +8053,8 @@
       "package": "ginmw",
       "name": "WithMembershipResolver",
       "file": "ginmw/tenant.go",
-      "line": 89,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/tenant.go#L89"
+      "line": 90,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/tenant.go#L90"
     },
     {
       "id": "go-libs:ginmw:WithMetricsRouteResolver",
@@ -7990,8 +8080,8 @@
       "package": "ginmw",
       "name": "WithPrincipalExtractor",
       "file": "ginmw/tenant.go",
-      "line": 98,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/tenant.go#L98"
+      "line": 99,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/tenant.go#L99"
     },
     {
       "id": "go-libs:ginmw:WithRecoveryErrorWriter",
@@ -8053,8 +8143,8 @@
       "package": "ginmw",
       "name": "WithTenantContextKey",
       "file": "ginmw/tenant.go",
-      "line": 38,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/tenant.go#L38"
+      "line": 39,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/tenant.go#L39"
     },
     {
       "id": "go-libs:ginmw:WithTenantHeader",
@@ -8062,8 +8152,8 @@
       "package": "ginmw",
       "name": "WithTenantHeader",
       "file": "ginmw/tenant.go",
-      "line": 48,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/tenant.go#L48"
+      "line": 49,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/tenant.go#L49"
     },
     {
       "id": "go-libs:ginmw:WithTenantQuery",
@@ -8071,8 +8161,8 @@
       "package": "ginmw",
       "name": "WithTenantQuery",
       "file": "ginmw/tenant.go",
-      "line": 58,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/tenant.go#L58"
+      "line": 59,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/tenant.go#L59"
     },
     {
       "id": "go-libs:ginmw:WithTimeoutExemptPaths",
@@ -8082,6 +8172,15 @@
       "file": "ginmw/timeout.go",
       "line": 24,
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/timeout.go#L24"
+    },
+    {
+      "id": "go-libs:ginmw:WithUnverifiedTenantHeader",
+      "repo": "go-libs",
+      "package": "ginmw",
+      "name": "WithUnverifiedTenantHeader",
+      "file": "ginmw/tenant.go",
+      "line": 111,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ginmw/tenant.go#L111"
     },
     {
       "id": "go-libs:ginmw:WriteVersionedJSON",
@@ -8255,13 +8354,31 @@
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/health/health.go#L137"
     },
     {
+      "id": "go-libs:hmacauth:*NonceStore.Check",
+      "repo": "go-libs",
+      "package": "hmacauth",
+      "name": "*NonceStore.Check",
+      "file": "hmacauth/hmacauth.go",
+      "line": 298,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L298"
+    },
+    {
       "id": "go-libs:hmacauth:*NonceStore.CheckAndRemember",
       "repo": "go-libs",
       "package": "hmacauth",
       "name": "*NonceStore.CheckAndRemember",
       "file": "hmacauth/hmacauth.go",
-      "line": 120,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L120"
+      "line": 289,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L289"
+    },
+    {
+      "id": "go-libs:hmacauth:CanonicalQuery",
+      "repo": "go-libs",
+      "package": "hmacauth",
+      "name": "CanonicalQuery",
+      "file": "hmacauth/hmacauth.go",
+      "line": 143,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L143"
     },
     {
       "id": "go-libs:hmacauth:Config",
@@ -8269,8 +8386,8 @@
       "package": "hmacauth",
       "name": "Config",
       "file": "hmacauth/hmacauth.go",
-      "line": 175,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L175"
+      "line": 404,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L404"
     },
     {
       "id": "go-libs:hmacauth:DefaultMaxBodyBytes",
@@ -8278,8 +8395,8 @@
       "package": "hmacauth",
       "name": "DefaultMaxBodyBytes",
       "file": "hmacauth/hmacauth.go",
-      "line": 34,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L34"
+      "line": 35,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L35"
     },
     {
       "id": "go-libs:hmacauth:DefaultMaxClockSkew",
@@ -8287,8 +8404,8 @@
       "package": "hmacauth",
       "name": "DefaultMaxClockSkew",
       "file": "hmacauth/hmacauth.go",
-      "line": 32,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L32"
+      "line": 33,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L33"
     },
     {
       "id": "go-libs:hmacauth:DefaultNonceHeader",
@@ -8296,8 +8413,8 @@
       "package": "hmacauth",
       "name": "DefaultNonceHeader",
       "file": "hmacauth/hmacauth.go",
-      "line": 28,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L28"
+      "line": 29,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L29"
     },
     {
       "id": "go-libs:hmacauth:DefaultNonceMaxEntries",
@@ -8305,8 +8422,8 @@
       "package": "hmacauth",
       "name": "DefaultNonceMaxEntries",
       "file": "hmacauth/hmacauth.go",
-      "line": 38,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L38"
+      "line": 39,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L39"
     },
     {
       "id": "go-libs:hmacauth:DefaultNonceTTL",
@@ -8314,8 +8431,8 @@
       "package": "hmacauth",
       "name": "DefaultNonceTTL",
       "file": "hmacauth/hmacauth.go",
-      "line": 36,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L36"
+      "line": 37,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L37"
     },
     {
       "id": "go-libs:hmacauth:DefaultSignatureHeader",
@@ -8323,8 +8440,8 @@
       "package": "hmacauth",
       "name": "DefaultSignatureHeader",
       "file": "hmacauth/hmacauth.go",
-      "line": 30,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L30"
+      "line": 31,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L31"
     },
     {
       "id": "go-libs:hmacauth:DefaultTimestampHeader",
@@ -8332,8 +8449,17 @@
       "package": "hmacauth",
       "name": "DefaultTimestampHeader",
       "file": "hmacauth/hmacauth.go",
-      "line": 26,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L26"
+      "line": 27,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L27"
+    },
+    {
+      "id": "go-libs:hmacauth:ErrInvalidNonce",
+      "repo": "go-libs",
+      "package": "hmacauth",
+      "name": "ErrInvalidNonce",
+      "file": "hmacauth/hmacauth.go",
+      "line": 57,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L57"
     },
     {
       "id": "go-libs:hmacauth:ErrMissingSecret",
@@ -8341,8 +8467,26 @@
       "package": "hmacauth",
       "name": "ErrMissingSecret",
       "file": "hmacauth/hmacauth.go",
-      "line": 42,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L42"
+      "line": 45,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L45"
+    },
+    {
+      "id": "go-libs:hmacauth:ErrNonceReplay",
+      "repo": "go-libs",
+      "package": "hmacauth",
+      "name": "ErrNonceReplay",
+      "file": "hmacauth/hmacauth.go",
+      "line": 50,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L50"
+    },
+    {
+      "id": "go-libs:hmacauth:ErrNonceStoreFull",
+      "repo": "go-libs",
+      "package": "hmacauth",
+      "name": "ErrNonceStoreFull",
+      "file": "hmacauth/hmacauth.go",
+      "line": 54,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L54"
     },
     {
       "id": "go-libs:hmacauth:IsPrivateOrTailscaleIP",
@@ -8350,8 +8494,17 @@
       "package": "hmacauth",
       "name": "IsPrivateOrTailscaleIP",
       "file": "hmacauth/hmacauth.go",
-      "line": 163,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L163"
+      "line": 392,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L392"
+    },
+    {
+      "id": "go-libs:hmacauth:MaxNonceLength",
+      "repo": "go-libs",
+      "package": "hmacauth",
+      "name": "MaxNonceLength",
+      "file": "hmacauth/hmacauth.go",
+      "line": 41,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L41"
     },
     {
       "id": "go-libs:hmacauth:NewMiddleware",
@@ -8359,8 +8512,8 @@
       "package": "hmacauth",
       "name": "NewMiddleware",
       "file": "hmacauth/hmacauth.go",
-      "line": 203,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L203"
+      "line": 444,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L444"
     },
     {
       "id": "go-libs:hmacauth:NewNonceStore",
@@ -8368,8 +8521,8 @@
       "package": "hmacauth",
       "name": "NewNonceStore",
       "file": "hmacauth/hmacauth.go",
-      "line": 102,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L102"
+      "line": 272,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L272"
     },
     {
       "id": "go-libs:hmacauth:NonceStore",
@@ -8377,8 +8530,17 @@
       "package": "hmacauth",
       "name": "NonceStore",
       "file": "hmacauth/hmacauth.go",
-      "line": 92,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L92"
+      "line": 262,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L262"
+    },
+    {
+      "id": "go-libs:hmacauth:ReplayGuard",
+      "repo": "go-libs",
+      "package": "hmacauth",
+      "name": "ReplayGuard",
+      "file": "hmacauth/hmacauth.go",
+      "line": 63,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L63"
     },
     {
       "id": "go-libs:hmacauth:SignRequest",
@@ -8386,8 +8548,17 @@
       "package": "hmacauth",
       "name": "SignRequest",
       "file": "hmacauth/hmacauth.go",
-      "line": 50,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L50"
+      "line": 108,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L108"
+    },
+    {
+      "id": "go-libs:hmacauth:SignRequestWithQuery",
+      "repo": "go-libs",
+      "package": "hmacauth",
+      "name": "SignRequestWithQuery",
+      "file": "hmacauth/hmacauth.go",
+      "line": 128,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L128"
     },
     {
       "id": "go-libs:hmacauth:VerifySignature",
@@ -8395,8 +8566,17 @@
       "package": "hmacauth",
       "name": "VerifySignature",
       "file": "hmacauth/hmacauth.go",
-      "line": 70,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L70"
+      "line": 213,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L213"
+    },
+    {
+      "id": "go-libs:hmacauth:VerifySignatureWithQuery",
+      "repo": "go-libs",
+      "package": "hmacauth",
+      "name": "VerifySignatureWithQuery",
+      "file": "hmacauth/hmacauth.go",
+      "line": 226,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/hmacauth/hmacauth.go#L226"
     },
     {
       "id": "go-libs:httpclient:*BatchThrottleGuard.Reason",
@@ -8719,8 +8899,8 @@
       "package": "httpmw",
       "name": "*MemoryIdempotencyStore.Delete",
       "file": "httpmw/idempotency.go",
-      "line": 161,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L161"
+      "line": 168,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L168"
     },
     {
       "id": "go-libs:httpmw:*MemoryIdempotencyStore.Lock",
@@ -8728,8 +8908,8 @@
       "package": "httpmw",
       "name": "*MemoryIdempotencyStore.Lock",
       "file": "httpmw/idempotency.go",
-      "line": 112,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L112"
+      "line": 119,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L119"
     },
     {
       "id": "go-libs:httpmw:*MemoryIdempotencyStore.Save",
@@ -8737,8 +8917,8 @@
       "package": "httpmw",
       "name": "*MemoryIdempotencyStore.Save",
       "file": "httpmw/idempotency.go",
-      "line": 129,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L129"
+      "line": 136,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L136"
     },
     {
       "id": "go-libs:httpmw:*MemoryIdempotencyStore.Unlock",
@@ -8746,8 +8926,8 @@
       "package": "httpmw",
       "name": "*MemoryIdempotencyStore.Unlock",
       "file": "httpmw/idempotency.go",
-      "line": 148,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L148"
+      "line": 155,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L155"
     },
     {
       "id": "go-libs:httpmw:*MetricsTracker.FinishRequest",
@@ -8849,42 +9029,6 @@
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/edgecache.go#L221"
     },
     {
-      "id": "go-libs:httpmw:*idempotencyCaptureWriter.Flush",
-      "repo": "go-libs",
-      "package": "httpmw",
-      "name": "*idempotencyCaptureWriter.Flush",
-      "file": "httpmw/idempotency.go",
-      "line": 465,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L465"
-    },
-    {
-      "id": "go-libs:httpmw:*idempotencyCaptureWriter.Unwrap",
-      "repo": "go-libs",
-      "package": "httpmw",
-      "name": "*idempotencyCaptureWriter.Unwrap",
-      "file": "httpmw/idempotency.go",
-      "line": 472,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L472"
-    },
-    {
-      "id": "go-libs:httpmw:*idempotencyCaptureWriter.Write",
-      "repo": "go-libs",
-      "package": "httpmw",
-      "name": "*idempotencyCaptureWriter.Write",
-      "file": "httpmw/idempotency.go",
-      "line": 449,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L449"
-    },
-    {
-      "id": "go-libs:httpmw:*idempotencyCaptureWriter.WriteHeader",
-      "repo": "go-libs",
-      "package": "httpmw",
-      "name": "*idempotencyCaptureWriter.WriteHeader",
-      "file": "httpmw/idempotency.go",
-      "line": 436,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L436"
-    },
-    {
       "id": "go-libs:httpmw:*statusResponseWriter.Flush",
       "repo": "go-libs",
       "package": "httpmw",
@@ -8962,8 +9106,8 @@
       "package": "httpmw",
       "name": "CheckDuplicateTenantSources",
       "file": "httpmw/tenant.go",
-      "line": 115,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L115"
+      "line": 129,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L129"
     },
     {
       "id": "go-libs:httpmw:Compress",
@@ -8980,8 +9124,8 @@
       "package": "httpmw",
       "name": "DefaultIdempotencyHeader",
       "file": "httpmw/idempotency.go",
-      "line": 23,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L23"
+      "line": 19,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L19"
     },
     {
       "id": "go-libs:httpmw:DefaultMetrics",
@@ -8998,8 +9142,8 @@
       "package": "httpmw",
       "name": "DefaultTenantHeader",
       "file": "httpmw/tenant.go",
-      "line": 17,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L17"
+      "line": 18,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L18"
     },
     {
       "id": "go-libs:httpmw:DefaultTenantQuery",
@@ -9007,8 +9151,8 @@
       "package": "httpmw",
       "name": "DefaultTenantQuery",
       "file": "httpmw/tenant.go",
-      "line": 18,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L18"
+      "line": 19,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L19"
     },
     {
       "id": "go-libs:httpmw:ETag",
@@ -9079,8 +9223,8 @@
       "package": "httpmw",
       "name": "HasBypassRole",
       "file": "httpmw/tenant.go",
-      "line": 152,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L152"
+      "line": 173,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L173"
     },
     {
       "id": "go-libs:httpmw:Idempotency",
@@ -9088,8 +9232,8 @@
       "package": "httpmw",
       "name": "Idempotency",
       "file": "httpmw/idempotency.go",
-      "line": 276,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L276"
+      "line": 304,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L304"
     },
     {
       "id": "go-libs:httpmw:IdempotencyOption",
@@ -9097,8 +9241,8 @@
       "package": "httpmw",
       "name": "IdempotencyOption",
       "file": "httpmw/idempotency.go",
-      "line": 202,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L202"
+      "line": 210,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L210"
     },
     {
       "id": "go-libs:httpmw:IdempotencyRecord",
@@ -9106,8 +9250,8 @@
       "package": "httpmw",
       "name": "IdempotencyRecord",
       "file": "httpmw/idempotency.go",
-      "line": 46,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L46"
+      "line": 40,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L40"
     },
     {
       "id": "go-libs:httpmw:IdempotencyResponse",
@@ -9115,8 +9259,8 @@
       "package": "httpmw",
       "name": "IdempotencyResponse",
       "file": "httpmw/idempotency.go",
-      "line": 39,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L39"
+      "line": 33,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L33"
     },
     {
       "id": "go-libs:httpmw:IdempotencyStatus",
@@ -9124,8 +9268,8 @@
       "package": "httpmw",
       "name": "IdempotencyStatus",
       "file": "httpmw/idempotency.go",
-      "line": 30,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L30"
+      "line": 24,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L24"
     },
     {
       "id": "go-libs:httpmw:IdempotencyStatusCompleted",
@@ -9133,8 +9277,8 @@
       "package": "httpmw",
       "name": "IdempotencyStatusCompleted",
       "file": "httpmw/idempotency.go",
-      "line": 35,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L35"
+      "line": 29,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L29"
     },
     {
       "id": "go-libs:httpmw:IdempotencyStatusInProgress",
@@ -9142,8 +9286,8 @@
       "package": "httpmw",
       "name": "IdempotencyStatusInProgress",
       "file": "httpmw/idempotency.go",
-      "line": 34,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L34"
+      "line": 28,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L28"
     },
     {
       "id": "go-libs:httpmw:IdempotencyStore",
@@ -9151,8 +9295,8 @@
       "package": "httpmw",
       "name": "IdempotencyStore",
       "file": "httpmw/idempotency.go",
-      "line": 53,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L53"
+      "line": 47,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L47"
     },
     {
       "id": "go-libs:httpmw:ImpersonationGuard",
@@ -9178,8 +9322,8 @@
       "package": "httpmw",
       "name": "IsValidTenantID",
       "file": "httpmw/tenant.go",
-      "line": 139,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L139"
+      "line": 160,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L160"
     },
     {
       "id": "go-libs:httpmw:LimitBody",
@@ -9259,8 +9403,8 @@
       "package": "httpmw",
       "name": "MemoryIdempotencyStore",
       "file": "httpmw/idempotency.go",
-      "line": 62,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L62"
+      "line": 56,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L56"
     },
     {
       "id": "go-libs:httpmw:MetricsEndpoint",
@@ -9322,8 +9466,8 @@
       "package": "httpmw",
       "name": "NewMemoryIdempotencyStore",
       "file": "httpmw/idempotency.go",
-      "line": 71,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L71"
+      "line": 65,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L65"
     },
     {
       "id": "go-libs:httpmw:NewMetricsTracker",
@@ -9466,8 +9610,8 @@
       "package": "httpmw",
       "name": "RequireTenant",
       "file": "httpmw/tenant.go",
-      "line": 207,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L207"
+      "line": 233,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L233"
     },
     {
       "id": "go-libs:httpmw:SSE",
@@ -9520,8 +9664,8 @@
       "package": "httpmw",
       "name": "TenantIDFromContext",
       "file": "httpmw/tenant.go",
-      "line": 108,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L108"
+      "line": 122,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L122"
     },
     {
       "id": "go-libs:httpmw:TenantOption",
@@ -9529,8 +9673,8 @@
       "package": "httpmw",
       "name": "TenantOption",
       "file": "httpmw/tenant.go",
-      "line": 33,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L33"
+      "line": 35,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L35"
     },
     {
       "id": "go-libs:httpmw:Timeout",
@@ -9565,8 +9709,8 @@
       "package": "httpmw",
       "name": "VerifyTenantMembership",
       "file": "httpmw/tenant.go",
-      "line": 166,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L166"
+      "line": 187,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L187"
     },
     {
       "id": "go-libs:httpmw:WithBypassRoles",
@@ -9574,8 +9718,8 @@
       "package": "httpmw",
       "name": "WithBypassRoles",
       "file": "httpmw/tenant.go",
-      "line": 55,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L55"
+      "line": 57,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L57"
     },
     {
       "id": "go-libs:httpmw:WithIdempotencyEnforceHeader",
@@ -9583,8 +9727,8 @@
       "package": "httpmw",
       "name": "WithIdempotencyEnforceHeader",
       "file": "httpmw/idempotency.go",
-      "line": 215,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L215"
+      "line": 223,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L223"
     },
     {
       "id": "go-libs:httpmw:WithIdempotencyErrorWriter",
@@ -9592,8 +9736,8 @@
       "package": "httpmw",
       "name": "WithIdempotencyErrorWriter",
       "file": "httpmw/idempotency.go",
-      "line": 265,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L265"
+      "line": 286,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L286"
     },
     {
       "id": "go-libs:httpmw:WithIdempotencyHeaderName",
@@ -9601,8 +9745,8 @@
       "package": "httpmw",
       "name": "WithIdempotencyHeaderName",
       "file": "httpmw/idempotency.go",
-      "line": 205,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L205"
+      "line": 213,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L213"
     },
     {
       "id": "go-libs:httpmw:WithIdempotencyIgnoredMethods",
@@ -9610,8 +9754,8 @@
       "package": "httpmw",
       "name": "WithIdempotencyIgnoredMethods",
       "file": "httpmw/idempotency.go",
-      "line": 222,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L222"
+      "line": 230,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L230"
     },
     {
       "id": "go-libs:httpmw:WithIdempotencyKeyScope",
@@ -9619,8 +9763,17 @@
       "package": "httpmw",
       "name": "WithIdempotencyKeyScope",
       "file": "httpmw/idempotency.go",
-      "line": 245,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L245"
+      "line": 253,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L253"
+    },
+    {
+      "id": "go-libs:httpmw:WithIdempotencyMaxFingerprintBytes",
+      "repo": "go-libs",
+      "package": "httpmw",
+      "name": "WithIdempotencyMaxFingerprintBytes",
+      "file": "httpmw/idempotency.go",
+      "line": 275,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L275"
     },
     {
       "id": "go-libs:httpmw:WithIdempotencyMaxResponseBytes",
@@ -9628,8 +9781,8 @@
       "package": "httpmw",
       "name": "WithIdempotencyMaxResponseBytes",
       "file": "httpmw/idempotency.go",
-      "line": 255,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L255"
+      "line": 263,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L263"
     },
     {
       "id": "go-libs:httpmw:WithIdempotencyStatusCodeMatcher",
@@ -9637,8 +9790,8 @@
       "package": "httpmw",
       "name": "WithIdempotencyStatusCodeMatcher",
       "file": "httpmw/idempotency.go",
-      "line": 235,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L235"
+      "line": 243,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L243"
     },
     {
       "id": "go-libs:httpmw:WithLogger",
@@ -9682,8 +9835,8 @@
       "package": "httpmw",
       "name": "WithMembershipChecker",
       "file": "httpmw/tenant.go",
-      "line": 67,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L67"
+      "line": 69,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L69"
     },
     {
       "id": "go-libs:httpmw:WithMembershipResolver",
@@ -9691,8 +9844,8 @@
       "package": "httpmw",
       "name": "WithMembershipResolver",
       "file": "httpmw/tenant.go",
-      "line": 76,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L76"
+      "line": 78,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L78"
     },
     {
       "id": "go-libs:httpmw:WithMetricsRouteResolver",
@@ -9727,8 +9880,8 @@
       "package": "httpmw",
       "name": "WithPrincipalExtractor",
       "file": "httpmw/tenant.go",
-      "line": 84,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L84"
+      "line": 86,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L86"
     },
     {
       "id": "go-libs:httpmw:WithRecoveryErrorWriter",
@@ -9808,8 +9961,8 @@
       "package": "httpmw",
       "name": "WithTenantContext",
       "file": "httpmw/tenant.go",
-      "line": 103,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L103"
+      "line": 117,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L117"
     },
     {
       "id": "go-libs:httpmw:WithTenantErrorWriter",
@@ -9817,8 +9970,8 @@
       "package": "httpmw",
       "name": "WithTenantErrorWriter",
       "file": "httpmw/tenant.go",
-      "line": 93,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L93"
+      "line": 95,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L95"
     },
     {
       "id": "go-libs:httpmw:WithTenantHeader",
@@ -9826,8 +9979,8 @@
       "package": "httpmw",
       "name": "WithTenantHeader",
       "file": "httpmw/tenant.go",
-      "line": 36,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L36"
+      "line": 38,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L38"
     },
     {
       "id": "go-libs:httpmw:WithTenantQuery",
@@ -9835,8 +9988,8 @@
       "package": "httpmw",
       "name": "WithTenantQuery",
       "file": "httpmw/tenant.go",
-      "line": 45,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L45"
+      "line": 47,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L47"
     },
     {
       "id": "go-libs:httpmw:WithTimeoutExemptPaths",
@@ -9855,6 +10008,51 @@
       "file": "httpmw/observability.go",
       "line": 174,
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/observability.go#L174"
+    },
+    {
+      "id": "go-libs:httpmw:WithUnverifiedTenantHeader",
+      "repo": "go-libs",
+      "package": "httpmw",
+      "name": "WithUnverifiedTenantHeader",
+      "file": "httpmw/tenant.go",
+      "line": 109,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L109"
+    },
+    {
+      "id": "go-libs:httpmw:idempotencyStoreAdapter.Delete",
+      "repo": "go-libs",
+      "package": "httpmw",
+      "name": "idempotencyStoreAdapter.Delete",
+      "file": "httpmw/idempotency.go",
+      "line": 381,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L381"
+    },
+    {
+      "id": "go-libs:httpmw:idempotencyStoreAdapter.Lock",
+      "repo": "go-libs",
+      "package": "httpmw",
+      "name": "idempotencyStoreAdapter.Lock",
+      "file": "httpmw/idempotency.go",
+      "line": 353,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L353"
+    },
+    {
+      "id": "go-libs:httpmw:idempotencyStoreAdapter.Save",
+      "repo": "go-libs",
+      "package": "httpmw",
+      "name": "idempotencyStoreAdapter.Save",
+      "file": "httpmw/idempotency.go",
+      "line": 369,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L369"
+    },
+    {
+      "id": "go-libs:httpmw:idempotencyStoreAdapter.Unlock",
+      "repo": "go-libs",
+      "package": "httpmw",
+      "name": "idempotencyStoreAdapter.Unlock",
+      "file": "httpmw/idempotency.go",
+      "line": 377,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L377"
     },
     {
       "id": "go-libs:httputil:APIError",
@@ -10195,8 +10393,8 @@
       "package": "idempotency",
       "name": "*MemoryStore.Delete",
       "file": "idempotency/memory.go",
-      "line": 166,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L166"
+      "line": 192,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L192"
     },
     {
       "id": "go-libs:idempotency:*MemoryStore.EvictExpired",
@@ -10204,8 +10402,8 @@
       "package": "idempotency",
       "name": "*MemoryStore.EvictExpired",
       "file": "idempotency/memory.go",
-      "line": 187,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L187"
+      "line": 215,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L215"
     },
     {
       "id": "go-libs:idempotency:*MemoryStore.Len",
@@ -10213,8 +10411,8 @@
       "package": "idempotency",
       "name": "*MemoryStore.Len",
       "file": "idempotency/memory.go",
-      "line": 179,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L179"
+      "line": 207,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L207"
     },
     {
       "id": "go-libs:idempotency:*MemoryStore.Lock",
@@ -10222,8 +10420,8 @@
       "package": "idempotency",
       "name": "*MemoryStore.Lock",
       "file": "idempotency/memory.go",
-      "line": 67,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L67"
+      "line": 85,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L85"
     },
     {
       "id": "go-libs:idempotency:*MemoryStore.Save",
@@ -10231,8 +10429,8 @@
       "package": "idempotency",
       "name": "*MemoryStore.Save",
       "file": "idempotency/memory.go",
-      "line": 121,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L121"
+      "line": 139,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L139"
     },
     {
       "id": "go-libs:idempotency:*MemoryStore.Unlock",
@@ -10240,8 +10438,17 @@
       "package": "idempotency",
       "name": "*MemoryStore.Unlock",
       "file": "idempotency/memory.go",
-      "line": 149,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L149"
+      "line": 177,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L177"
+    },
+    {
+      "id": "go-libs:idempotency:*responseRecorder.Flush",
+      "repo": "go-libs",
+      "package": "idempotency",
+      "name": "*responseRecorder.Flush",
+      "file": "idempotency/middleware.go",
+      "line": 356,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L356"
     },
     {
       "id": "go-libs:idempotency:*responseRecorder.Unwrap",
@@ -10249,8 +10456,8 @@
       "package": "idempotency",
       "name": "*responseRecorder.Unwrap",
       "file": "idempotency/middleware.go",
-      "line": 167,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L167"
+      "line": 368,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L368"
     },
     {
       "id": "go-libs:idempotency:*responseRecorder.Write",
@@ -10258,8 +10465,8 @@
       "package": "idempotency",
       "name": "*responseRecorder.Write",
       "file": "idempotency/middleware.go",
-      "line": 151,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L151"
+      "line": 337,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L337"
     },
     {
       "id": "go-libs:idempotency:*responseRecorder.WriteHeader",
@@ -10267,8 +10474,17 @@
       "package": "idempotency",
       "name": "*responseRecorder.WriteHeader",
       "file": "idempotency/middleware.go",
-      "line": 138,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L138"
+      "line": 323,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L323"
+    },
+    {
+      "id": "go-libs:idempotency:BuildStorageKey",
+      "repo": "go-libs",
+      "package": "idempotency",
+      "name": "BuildStorageKey",
+      "file": "idempotency/middleware.go",
+      "line": 237,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L237"
     },
     {
       "id": "go-libs:idempotency:DefaultHeaderName",
@@ -10276,8 +10492,17 @@
       "package": "idempotency",
       "name": "DefaultHeaderName",
       "file": "idempotency/middleware.go",
-      "line": 18,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L18"
+      "line": 24,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L24"
+    },
+    {
+      "id": "go-libs:idempotency:DefaultKeyScope",
+      "repo": "go-libs",
+      "package": "idempotency",
+      "name": "DefaultKeyScope",
+      "file": "idempotency/middleware.go",
+      "line": 181,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L181"
     },
     {
       "id": "go-libs:idempotency:DefaultLockTTL",
@@ -10287,6 +10512,33 @@
       "file": "idempotency/defaults.go",
       "line": 12,
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/defaults.go#L12"
+    },
+    {
+      "id": "go-libs:idempotency:DefaultMaxFingerprintBytes",
+      "repo": "go-libs",
+      "package": "idempotency",
+      "name": "DefaultMaxFingerprintBytes",
+      "file": "idempotency/middleware.go",
+      "line": 35,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L35"
+    },
+    {
+      "id": "go-libs:idempotency:DefaultMaxResponseBytes",
+      "repo": "go-libs",
+      "package": "idempotency",
+      "name": "DefaultMaxResponseBytes",
+      "file": "idempotency/defaults.go",
+      "line": 19,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/defaults.go#L19"
+    },
+    {
+      "id": "go-libs:idempotency:DefaultMemoryMaxEntries",
+      "repo": "go-libs",
+      "package": "idempotency",
+      "name": "DefaultMemoryMaxEntries",
+      "file": "idempotency/defaults.go",
+      "line": 16,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/defaults.go#L16"
     },
     {
       "id": "go-libs:idempotency:DefaultResponseTTL",
@@ -10316,13 +10568,40 @@
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/store.go#L12"
     },
     {
+      "id": "go-libs:idempotency:ErrStoreFull",
+      "repo": "go-libs",
+      "package": "idempotency",
+      "name": "ErrStoreFull",
+      "file": "idempotency/store.go",
+      "line": 15,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/store.go#L15"
+    },
+    {
+      "id": "go-libs:idempotency:ErrorHandler",
+      "repo": "go-libs",
+      "package": "idempotency",
+      "name": "ErrorHandler",
+      "file": "idempotency/middleware.go",
+      "line": 51,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L51"
+    },
+    {
+      "id": "go-libs:idempotency:FingerprintHeader",
+      "repo": "go-libs",
+      "package": "idempotency",
+      "name": "FingerprintHeader",
+      "file": "idempotency/middleware.go",
+      "line": 29,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L29"
+    },
+    {
       "id": "go-libs:idempotency:KeyScopeFunc",
       "repo": "go-libs",
       "package": "idempotency",
       "name": "KeyScopeFunc",
       "file": "idempotency/middleware.go",
-      "line": 27,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L27"
+      "line": 56,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L56"
     },
     {
       "id": "go-libs:idempotency:MemoryStore",
@@ -10330,8 +10609,8 @@
       "package": "idempotency",
       "name": "MemoryStore",
       "file": "idempotency/memory.go",
-      "line": 20,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L20"
+      "line": 23,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L23"
     },
     {
       "id": "go-libs:idempotency:Middleware",
@@ -10339,8 +10618,8 @@
       "package": "idempotency",
       "name": "Middleware",
       "file": "idempotency/middleware.go",
-      "line": 172,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L172"
+      "line": 420,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L420"
     },
     {
       "id": "go-libs:idempotency:MiddlewareOption",
@@ -10348,8 +10627,8 @@
       "package": "idempotency",
       "name": "MiddlewareOption",
       "file": "idempotency/middleware.go",
-      "line": 40,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L40"
+      "line": 75,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L75"
     },
     {
       "id": "go-libs:idempotency:MiddlewareOptions",
@@ -10357,8 +10636,8 @@
       "package": "idempotency",
       "name": "MiddlewareOptions",
       "file": "idempotency/middleware.go",
-      "line": 30,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L30"
+      "line": 59,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L59"
     },
     {
       "id": "go-libs:idempotency:NewMemoryStore",
@@ -10366,8 +10645,8 @@
       "package": "idempotency",
       "name": "NewMemoryStore",
       "file": "idempotency/memory.go",
-      "line": 56,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L56"
+      "line": 67,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L67"
     },
     {
       "id": "go-libs:idempotency:Option",
@@ -10375,8 +10654,8 @@
       "package": "idempotency",
       "name": "Option",
       "file": "idempotency/memory.go",
-      "line": 29,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L29"
+      "line": 34,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L34"
     },
     {
       "id": "go-libs:idempotency:Record",
@@ -10384,8 +10663,8 @@
       "package": "idempotency",
       "name": "Record",
       "file": "idempotency/store.go",
-      "line": 31,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/store.go#L31"
+      "line": 34,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/store.go#L34"
     },
     {
       "id": "go-libs:idempotency:Response",
@@ -10393,8 +10672,8 @@
       "package": "idempotency",
       "name": "Response",
       "file": "idempotency/store.go",
-      "line": 15,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/store.go#L15"
+      "line": 18,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/store.go#L18"
     },
     {
       "id": "go-libs:idempotency:Status",
@@ -10402,8 +10681,8 @@
       "package": "idempotency",
       "name": "Status",
       "file": "idempotency/store.go",
-      "line": 22,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/store.go#L22"
+      "line": 25,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/store.go#L25"
     },
     {
       "id": "go-libs:idempotency:StatusCompleted",
@@ -10411,8 +10690,8 @@
       "package": "idempotency",
       "name": "StatusCompleted",
       "file": "idempotency/store.go",
-      "line": 27,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/store.go#L27"
+      "line": 30,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/store.go#L30"
     },
     {
       "id": "go-libs:idempotency:StatusInProgress",
@@ -10420,8 +10699,8 @@
       "package": "idempotency",
       "name": "StatusInProgress",
       "file": "idempotency/store.go",
-      "line": 26,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/store.go#L26"
+      "line": 29,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/store.go#L29"
     },
     {
       "id": "go-libs:idempotency:Store",
@@ -10429,8 +10708,8 @@
       "package": "idempotency",
       "name": "Store",
       "file": "idempotency/store.go",
-      "line": 37,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/store.go#L37"
+      "line": 40,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/store.go#L40"
     },
     {
       "id": "go-libs:idempotency:WithEnforceHeader",
@@ -10438,8 +10717,17 @@
       "package": "idempotency",
       "name": "WithEnforceHeader",
       "file": "idempotency/middleware.go",
-      "line": 53,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L53"
+      "line": 88,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L88"
+    },
+    {
+      "id": "go-libs:idempotency:WithErrorHandler",
+      "repo": "go-libs",
+      "package": "idempotency",
+      "name": "WithErrorHandler",
+      "file": "idempotency/middleware.go",
+      "line": 157,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L157"
     },
     {
       "id": "go-libs:idempotency:WithHeaderName",
@@ -10447,8 +10735,8 @@
       "package": "idempotency",
       "name": "WithHeaderName",
       "file": "idempotency/middleware.go",
-      "line": 43,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L43"
+      "line": 78,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L78"
     },
     {
       "id": "go-libs:idempotency:WithIgnoredMethods",
@@ -10456,8 +10744,8 @@
       "package": "idempotency",
       "name": "WithIgnoredMethods",
       "file": "idempotency/middleware.go",
-      "line": 60,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L60"
+      "line": 95,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L95"
     },
     {
       "id": "go-libs:idempotency:WithKeyScope",
@@ -10465,8 +10753,8 @@
       "package": "idempotency",
       "name": "WithKeyScope",
       "file": "idempotency/middleware.go",
-      "line": 81,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L81"
+      "line": 123,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L123"
     },
     {
       "id": "go-libs:idempotency:WithLockTTL",
@@ -10474,8 +10762,8 @@
       "package": "idempotency",
       "name": "WithLockTTL",
       "file": "idempotency/memory.go",
-      "line": 33,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L33"
+      "line": 38,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L38"
     },
     {
       "id": "go-libs:idempotency:WithMaxEntries",
@@ -10483,8 +10771,17 @@
       "package": "idempotency",
       "name": "WithMaxEntries",
       "file": "idempotency/memory.go",
-      "line": 49,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L49"
+      "line": 55,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L55"
+    },
+    {
+      "id": "go-libs:idempotency:WithMaxFingerprintBytes",
+      "repo": "go-libs",
+      "package": "idempotency",
+      "name": "WithMaxFingerprintBytes",
+      "file": "idempotency/middleware.go",
+      "line": 148,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L148"
     },
     {
       "id": "go-libs:idempotency:WithMaxResponseBytes",
@@ -10492,8 +10789,8 @@
       "package": "idempotency",
       "name": "WithMaxResponseBytes",
       "file": "idempotency/middleware.go",
-      "line": 93,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L93"
+      "line": 136,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L136"
     },
     {
       "id": "go-libs:idempotency:WithResponseTTL",
@@ -10501,8 +10798,8 @@
       "package": "idempotency",
       "name": "WithResponseTTL",
       "file": "idempotency/memory.go",
-      "line": 41,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L41"
+      "line": 46,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L46"
     },
     {
       "id": "go-libs:idempotency:WithStatusCodeMatcher",
@@ -10510,8 +10807,8 @@
       "package": "idempotency",
       "name": "WithStatusCodeMatcher",
       "file": "idempotency/middleware.go",
-      "line": 70,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L70"
+      "line": 107,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/middleware.go#L107"
     },
     {
       "id": "go-libs:idempotency/pgstore:*Store.Delete",
@@ -13660,8 +13957,8 @@
       "package": "ratelimit",
       "name": "*SlidingWindowLimiter.Allow",
       "file": "ratelimit/sliding_window.go",
-      "line": 262,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/sliding_window.go#L262"
+      "line": 261,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/sliding_window.go#L261"
     },
     {
       "id": "go-libs:ratelimit:*SlidingWindowLimiter.AllowN",
@@ -13669,8 +13966,8 @@
       "package": "ratelimit",
       "name": "*SlidingWindowLimiter.AllowN",
       "file": "ratelimit/sliding_window.go",
-      "line": 267,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/sliding_window.go#L267"
+      "line": 266,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/sliding_window.go#L266"
     },
     {
       "id": "go-libs:ratelimit:*SlidingWindowLimiter.AllowRemaining",
@@ -13678,8 +13975,8 @@
       "package": "ratelimit",
       "name": "*SlidingWindowLimiter.AllowRemaining",
       "file": "ratelimit/sliding_window.go",
-      "line": 278,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/sliding_window.go#L278"
+      "line": 277,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/sliding_window.go#L277"
     },
     {
       "id": "go-libs:ratelimit:*SlidingWindowLimiter.Limit",
@@ -13687,8 +13984,8 @@
       "package": "ratelimit",
       "name": "*SlidingWindowLimiter.Limit",
       "file": "ratelimit/sliding_window.go",
-      "line": 238,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/sliding_window.go#L238"
+      "line": 237,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/sliding_window.go#L237"
     },
     {
       "id": "go-libs:ratelimit:*SlidingWindowLimiter.Remaining",
@@ -13696,8 +13993,8 @@
       "package": "ratelimit",
       "name": "*SlidingWindowLimiter.Remaining",
       "file": "ratelimit/sliding_window.go",
-      "line": 300,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/sliding_window.go#L300"
+      "line": 299,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/sliding_window.go#L299"
     },
     {
       "id": "go-libs:ratelimit:*SlidingWindowLimiter.Reset",
@@ -13705,8 +14002,8 @@
       "package": "ratelimit",
       "name": "*SlidingWindowLimiter.Reset",
       "file": "ratelimit/sliding_window.go",
-      "line": 313,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/sliding_window.go#L313"
+      "line": 312,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/sliding_window.go#L312"
     },
     {
       "id": "go-libs:ratelimit:*SlidingWindowLimiter.SetMaxKeys",
@@ -13714,8 +14011,8 @@
       "package": "ratelimit",
       "name": "*SlidingWindowLimiter.SetMaxKeys",
       "file": "ratelimit/sliding_window.go",
-      "line": 249,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/sliding_window.go#L249"
+      "line": 248,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/sliding_window.go#L248"
     },
     {
       "id": "go-libs:ratelimit:*TokenBucketLimiter.Allow",
@@ -13723,8 +14020,8 @@
       "package": "ratelimit",
       "name": "*TokenBucketLimiter.Allow",
       "file": "ratelimit/token_bucket.go",
-      "line": 229,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/token_bucket.go#L229"
+      "line": 228,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/token_bucket.go#L228"
     },
     {
       "id": "go-libs:ratelimit:*TokenBucketLimiter.AllowN",
@@ -13732,8 +14029,8 @@
       "package": "ratelimit",
       "name": "*TokenBucketLimiter.AllowN",
       "file": "ratelimit/token_bucket.go",
-      "line": 234,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/token_bucket.go#L234"
+      "line": 233,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/token_bucket.go#L233"
     },
     {
       "id": "go-libs:ratelimit:*TokenBucketLimiter.AllowRemaining",
@@ -13741,8 +14038,8 @@
       "package": "ratelimit",
       "name": "*TokenBucketLimiter.AllowRemaining",
       "file": "ratelimit/token_bucket.go",
-      "line": 245,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/token_bucket.go#L245"
+      "line": 244,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/token_bucket.go#L244"
     },
     {
       "id": "go-libs:ratelimit:*TokenBucketLimiter.Limit",
@@ -13750,8 +14047,8 @@
       "package": "ratelimit",
       "name": "*TokenBucketLimiter.Limit",
       "file": "ratelimit/token_bucket.go",
-      "line": 205,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/token_bucket.go#L205"
+      "line": 204,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/token_bucket.go#L204"
     },
     {
       "id": "go-libs:ratelimit:*TokenBucketLimiter.Remaining",
@@ -13759,8 +14056,8 @@
       "package": "ratelimit",
       "name": "*TokenBucketLimiter.Remaining",
       "file": "ratelimit/token_bucket.go",
-      "line": 289,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/token_bucket.go#L289"
+      "line": 288,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/token_bucket.go#L288"
     },
     {
       "id": "go-libs:ratelimit:*TokenBucketLimiter.Reset",
@@ -13768,8 +14065,8 @@
       "package": "ratelimit",
       "name": "*TokenBucketLimiter.Reset",
       "file": "ratelimit/token_bucket.go",
-      "line": 302,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/token_bucket.go#L302"
+      "line": 301,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/token_bucket.go#L301"
     },
     {
       "id": "go-libs:ratelimit:*TokenBucketLimiter.SetMaxKeys",
@@ -13777,8 +14074,17 @@
       "package": "ratelimit",
       "name": "*TokenBucketLimiter.SetMaxKeys",
       "file": "ratelimit/token_bucket.go",
-      "line": 216,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/token_bucket.go#L216"
+      "line": 215,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/token_bucket.go#L215"
+    },
+    {
+      "id": "go-libs:ratelimit:DefaultIPv6PrefixBits",
+      "repo": "go-libs",
+      "package": "ratelimit",
+      "name": "DefaultIPv6PrefixBits",
+      "file": "ratelimit/limiter.go",
+      "line": 96,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/limiter.go#L96"
     },
     {
       "id": "go-libs:ratelimit:DefaultKeyFunc",
@@ -13786,8 +14092,17 @@
       "package": "ratelimit",
       "name": "DefaultKeyFunc",
       "file": "ratelimit/limiter.go",
-      "line": 54,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/limiter.go#L54"
+      "line": 56,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/limiter.go#L56"
+    },
+    {
+      "id": "go-libs:ratelimit:DefaultMaxKeys",
+      "repo": "go-libs",
+      "package": "ratelimit",
+      "name": "DefaultMaxKeys",
+      "file": "ratelimit/limiter.go",
+      "line": 90,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/limiter.go#L90"
     },
     {
       "id": "go-libs:ratelimit:DefaultTrustedCIDRs",
@@ -13885,8 +14200,8 @@
       "package": "ratelimit",
       "name": "Middleware",
       "file": "ratelimit/ratelimit.go",
-      "line": 134,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L134"
+      "line": 136,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L136"
     },
     {
       "id": "go-libs:ratelimit:New",
@@ -13894,8 +14209,8 @@
       "package": "ratelimit",
       "name": "New",
       "file": "ratelimit/ratelimit.go",
-      "line": 141,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L141"
+      "line": 147,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L147"
     },
     {
       "id": "go-libs:ratelimit:NewAuth",
@@ -13903,8 +14218,8 @@
       "package": "ratelimit",
       "name": "NewAuth",
       "file": "ratelimit/ratelimit.go",
-      "line": 166,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L166"
+      "line": 173,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L173"
     },
     {
       "id": "go-libs:ratelimit:NewGlobal",
@@ -13912,8 +14227,8 @@
       "package": "ratelimit",
       "name": "NewGlobal",
       "file": "ratelimit/ratelimit.go",
-      "line": 160,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L160"
+      "line": 167,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L167"
     },
     {
       "id": "go-libs:ratelimit:NewSlidingWindow",
@@ -13921,8 +14236,8 @@
       "package": "ratelimit",
       "name": "NewSlidingWindow",
       "file": "ratelimit/sliding_window.go",
-      "line": 53,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/sliding_window.go#L53"
+      "line": 56,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/sliding_window.go#L56"
     },
     {
       "id": "go-libs:ratelimit:NewTokenBucket",
@@ -13930,8 +14245,8 @@
       "package": "ratelimit",
       "name": "NewTokenBucket",
       "file": "ratelimit/token_bucket.go",
-      "line": 52,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/token_bucket.go#L52"
+      "line": 55,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/token_bucket.go#L55"
     },
     {
       "id": "go-libs:ratelimit:NewWithLimiter",
@@ -13939,8 +14254,8 @@
       "package": "ratelimit",
       "name": "NewWithLimiter",
       "file": "ratelimit/limiter.go",
-      "line": 59,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/limiter.go#L59"
+      "line": 61,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/limiter.go#L61"
     },
     {
       "id": "go-libs:ratelimit:NewWithLimiterOptions",
@@ -13948,8 +14263,8 @@
       "package": "ratelimit",
       "name": "NewWithLimiterOptions",
       "file": "ratelimit/limiter.go",
-      "line": 77,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/limiter.go#L77"
+      "line": 83,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/limiter.go#L83"
     },
     {
       "id": "go-libs:ratelimit:OnLimitHandler",
@@ -13966,8 +14281,8 @@
       "package": "ratelimit",
       "name": "Option",
       "file": "ratelimit/ratelimit.go",
-      "line": 53,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L53"
+      "line": 54,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L54"
     },
     {
       "id": "go-libs:ratelimit:ParseCIDRorIP",
@@ -14101,8 +14416,8 @@
       "package": "ratelimit",
       "name": "WithClock",
       "file": "ratelimit/ratelimit.go",
-      "line": 57,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L57"
+      "line": 58,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L58"
     },
     {
       "id": "go-libs:ratelimit:WithDefaultTrustedProxies",
@@ -14110,8 +14425,8 @@
       "package": "ratelimit",
       "name": "WithDefaultTrustedProxies",
       "file": "ratelimit/ratelimit.go",
-      "line": 88,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L88"
+      "line": 89,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L89"
     },
     {
       "id": "go-libs:ratelimit:WithIPv6PrefixMask",
@@ -14137,8 +14452,8 @@
       "package": "ratelimit",
       "name": "WithKeyFunc",
       "file": "ratelimit/ratelimit.go",
-      "line": 94,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L94"
+      "line": 95,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L95"
     },
     {
       "id": "go-libs:ratelimit:WithLimitHeaders",
@@ -14146,8 +14461,8 @@
       "package": "ratelimit",
       "name": "WithLimitHeaders",
       "file": "ratelimit/ratelimit.go",
-      "line": 114,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L114"
+      "line": 115,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L115"
     },
     {
       "id": "go-libs:ratelimit:WithMaxKeys",
@@ -14155,8 +14470,8 @@
       "package": "ratelimit",
       "name": "WithMaxKeys",
       "file": "ratelimit/ratelimit.go",
-      "line": 123,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L123"
+      "line": 124,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L124"
     },
     {
       "id": "go-libs:ratelimit:WithMetrics",
@@ -14164,8 +14479,8 @@
       "package": "ratelimit",
       "name": "WithMetrics",
       "file": "ratelimit/ratelimit.go",
-      "line": 66,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L66"
+      "line": 67,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L67"
     },
     {
       "id": "go-libs:ratelimit:WithOnLimitHandler",
@@ -14173,8 +14488,8 @@
       "package": "ratelimit",
       "name": "WithOnLimitHandler",
       "file": "ratelimit/ratelimit.go",
-      "line": 104,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L104"
+      "line": 105,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L105"
     },
     {
       "id": "go-libs:ratelimit:WithServerlessPlatformHeader",
@@ -14200,8 +14515,8 @@
       "package": "ratelimit",
       "name": "WithTrustedIPNets",
       "file": "ratelimit/ratelimit.go",
-      "line": 81,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L81"
+      "line": 82,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L82"
     },
     {
       "id": "go-libs:ratelimit:WithTrustedPlatformHeader",
@@ -14218,8 +14533,8 @@
       "package": "ratelimit",
       "name": "WithTrustedProxies",
       "file": "ratelimit/ratelimit.go",
-      "line": 73,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L73"
+      "line": 74,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/ratelimit/ratelimit.go#L74"
     },
     {
       "id": "go-libs:rbac:*Engine.HasAllPermissions",
