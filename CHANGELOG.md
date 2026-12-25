@@ -4,6 +4,14 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.9] - 2026-12-25
+
+### Changed
+- **Post-Release Federated Context Graph & Ecosystem Registry Sync (`7,056` symbols, `213` RAG chunks, `73` nodes, `81` edges, `60` total skills)**:
+  - Updated `registry/repos.json`, `graph/ecosystem-context-graph.json`, `graph/rag-chunks.jsonl`, `graph/ecosystem-knowledge-report.md`, `llms.txt`, `docs/llms.txt`, and `llms-full.txt` against live published `main` branches and public registries (`proxy.golang.org`, `registry.npmjs.org` & GitHub Pages):
+    - `Abeta-dev/go-libs`: `v0.22.0` → **`v0.23.0`** (and `telemetry/otlp/v0.23.0`; `70` root packages / `57` Depth-0 leaves, `2,000` indexed symbols [`1,924` root + `76` `telemetry/otlp`], `100.0%` coverage — PRs `#104`–`#108` hardening `ginmw`/`httpmw` tenant-bound RBAC, fail-closed `RequireTenant`, and hardened JWT `AuthMiddleware`; caller+route-scoped `idempotency` with fail-closed `413` body fingerprinting, `Set-Cookie` stripping, and O(1) active-lock-safe `MemoryStore`; per-key `flightStripes` stale-write-safe `cache` invalidation with SWR panic containment and bounded LRU default; URL-escaped path + query `hmacauth` signing with min-heap non-evicting `NonceStore`/`ReplayGuard`; `circuitbreaker` completed-call success preservation & concurrent half-open probe guard; and `ratelimit` default IPv6 `/64` masking & `DefaultMaxKeys` cap).
+  - Synchronized `v0.6.9`, `SECURITY.md` (`0.6.x` Active / Current `v0.6.9`), `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `docs/*`, `docs/site/index.html`, `skills/abeta-ecosystem/SKILL.md`, all 8 AI IDE/CLI configs, `scripts/install_skills.sh`, `scripts/sync_ecosystem_graph.py`, `harness/{check_ecosystem_drift,wire_parity_check,ruthless_ai_review}.py`, and `evals/reports/*`.
+
 ## [0.6.8] - 2026-12-24
 
 ### Changed

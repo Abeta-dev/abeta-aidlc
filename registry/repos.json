@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "ecosystem": "Abeta-dev",
   "hub_repo": "Abeta-dev/abeta-aidlc",
-  "hub_version": "v0.6.8",
+  "hub_version": "v0.6.9",
   "hub_skills": [
     "abeta-ecosystem",
     "abeta-aidlc-grounding",
@@ -41,10 +41,10 @@
       "layer": "foundation-go",
       "stack": "go",
       "toolchain": "Go 1.26.0",
-      "version": "v0.22.0",
+      "version": "v0.23.0",
       "local_rel_path": "../go-backend-libraries/go-libs",
       "module": "github.com/abeta-dev/go-libs",
-      "summary": "70 zero-business-logic foundational Go packages (57 Depth-0 leaves) + telemetry/otlp submodule (100.0% statement coverage): phoneutil (zero-dep ITU-T E.164 normalization, strict validation, country-code split & DPDP/GDPR masking), resilience, concurrency, cache SWR (GetOrFetchSWR), budgetguard (UTC daily spend circuit breaker), Gin & stdlib httpmw middleware, ratelimit serverless platform header & MaxKeysSetter, httpclient BatchThrottleGuard, pagination TimeIDCursor, cacheepoch (X-Cache-Epoch w/ global-only mode & ResponseController FlushError/Flush), featureflag, RFC 8693 impersonation guard (BlockedMethodPathMatcher), SLI quantiles, obsring diagnostics ring/hub, SSE Hub (isolated silent-subscriber pools, monotonic event ID prefixes & PublishToKeys), fieldcrypto, urlguard, fileguard (OOXML/OLE2/CSV, Unicode ZIP, lossless JPEG/PNG StripImageMetadata, UTF-16/BOM/active-HTML upload hardening), admintoken (HMAC-SHA256 bearer codec & bcrypt/SHA-256 env hash verification), forwardauth (__Host- SSO cookie & reverse-proxy forward_auth), oauthstate (single-use StateStore/SealedStore, RedactError, BuildSafeCallbackRedirect), revocation, tokenmgr (Seed & CAS ForceRefresh), batcher, runtimesettings (schema-typed writable Registry & admin HTTP handler), idgen, buildinfo (HeaderValue), hmacauth, deltasync, configlayer (PolicyPositiveCap/ResolveInt64), markdownutil, geoutil, csvimport, spacedrep, piimask, stringutil, loopbackguard, sqlite, pgx db, RBAC, JWKS, OTel & OTLP/HTTP JSON /v1/logs LogExporter/SlogHandler.",
+      "summary": "70 zero-business-logic foundational Go packages (57 Depth-0 leaves) + telemetry/otlp submodule (100.0% statement coverage): phoneutil (zero-dep ITU-T E.164 normalization, strict validation, country-code split & DPDP/GDPR masking), resilience, concurrency, cache (GetOrFetchSWR, per-key flightStripes stale-write prevention, panic-safe SWR refreshes & bounded LRU default), circuitbreaker (completed-call success preservation & concurrent half-open probe guard), budgetguard (UTC daily spend circuit breaker), Gin & stdlib httpmw middleware (tenant-bound RBAC, fail-closed RequireTenant, hardened JWT AuthMiddleware), idempotency (caller+route scoping, fail-closed body fingerprinting, Set-Cookie stripping & O(1) active-lock-safe MemoryStore), ratelimit (IPv6 /64 default masking, DefaultMaxKeys cap, serverless platform header & MaxKeysSetter), httpclient BatchThrottleGuard, pagination TimeIDCursor, cacheepoch (X-Cache-Epoch w/ global-only mode & ResponseController FlushError/Flush), featureflag, RFC 8693 impersonation guard (BlockedMethodPathMatcher), SLI quantiles, obsring diagnostics ring/hub, SSE Hub (isolated silent-subscriber pools, monotonic event ID prefixes & PublishToKeys), fieldcrypto, urlguard, fileguard (OOXML/OLE2/CSV, Unicode ZIP, lossless JPEG/PNG StripImageMetadata, UTF-16/BOM/active-HTML upload hardening), admintoken (HMAC-SHA256 bearer codec & bcrypt/SHA-256 env hash verification), forwardauth (__Host- SSO cookie & reverse-proxy forward_auth), oauthstate (single-use StateStore/SealedStore, RedactError, BuildSafeCallbackRedirect), revocation, tokenmgr (Seed & CAS ForceRefresh), batcher, runtimesettings (schema-typed writable Registry & admin HTTP handler), idgen, buildinfo (HeaderValue), hmacauth (URL-escaped path + query signing, min-heap non-evicting NonceStore & ReplayGuard), deltasync, configlayer (PolicyPositiveCap/ResolveInt64), markdownutil, geoutil, csvimport, spacedrep, piimask, stringutil, loopbackguard, sqlite, pgx db, RBAC, JWKS, OTel & OTLP/HTTP JSON /v1/logs LogExporter/SlogHandler.",
       "metrics": {
         "packages": 70,
         "submodules": 1,
@@ -57,8 +57,14 @@
         "pages_url": "https://abeta-dev.github.io/go-libs/"
       },
       "registries": [
-        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-libs/@v/v0.22.0.info" },
-        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-libs/telemetry/otlp/@v/v0.22.0.info" }
+        {
+          "kind": "go_proxy",
+          "url": "https://proxy.golang.org/github.com/abeta-dev/go-libs/@v/v0.23.0.info"
+        },
+        {
+          "kind": "go_proxy",
+          "url": "https://proxy.golang.org/github.com/abeta-dev/go-libs/telemetry/otlp/@v/v0.23.0.info"
+        }
       ],
       "skills": [
         "go-libs",
@@ -67,7 +73,27 @@
         "go-libs-data-security",
         "go-libs-foundation"
       ],
-      "domains": ["resilience", "http", "gin", "sse", "security", "crypto", "ssrf", "sqlite", "postgres", "rbac", "jwks", "telemetry", "pii", "budgetguard", "admintoken", "forwardauth", "obsring", "cacheepoch", "phoneutil"],
+      "domains": [
+        "resilience",
+        "http",
+        "gin",
+        "sse",
+        "security",
+        "crypto",
+        "ssrf",
+        "sqlite",
+        "postgres",
+        "rbac",
+        "jwks",
+        "telemetry",
+        "pii",
+        "budgetguard",
+        "admintoken",
+        "forwardauth",
+        "obsring",
+        "cacheepoch",
+        "phoneutil"
+      ],
       "depends_on": []
     },
     {
@@ -93,7 +119,10 @@
         "pages_url": "https://abeta-dev.github.io/go-fintech-india/"
       },
       "registries": [
-        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-fintech-india/@v/v0.16.0.info" }
+        {
+          "kind": "go_proxy",
+          "url": "https://proxy.golang.org/github.com/abeta-dev/go-fintech-india/@v/v0.16.0.info"
+        }
       ],
       "skills": [
         "go-fintech-india",
@@ -101,7 +130,23 @@
         "go-fintech-india-kyc-statutory",
         "go-fintech-india-payments-upi"
       ],
-      "domains": ["india", "fintech", "gst", "tds", "gstin", "pan", "aadhaar", "ifsc", "upi", "epf", "esic", "tally", "razorpay", "cashfree", "phonepe"],
+      "domains": [
+        "india",
+        "fintech",
+        "gst",
+        "tds",
+        "gstin",
+        "pan",
+        "aadhaar",
+        "ifsc",
+        "upi",
+        "epf",
+        "esic",
+        "tally",
+        "razorpay",
+        "cashfree",
+        "phonepe"
+      ],
       "depends_on": []
     },
     {
@@ -126,9 +171,18 @@
         "pages_url": "https://abeta-dev.github.io/go-app-kit/"
       },
       "registries": [
-        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/@v/v0.26.0.info" },
-        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/mongo/@v/v0.26.0.info" },
-        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/storage/s3/@v/v0.26.0.info" }
+        {
+          "kind": "go_proxy",
+          "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/@v/v0.26.0.info"
+        },
+        {
+          "kind": "go_proxy",
+          "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/mongo/@v/v0.26.0.info"
+        },
+        {
+          "kind": "go_proxy",
+          "url": "https://proxy.golang.org/github.com/abeta-dev/go-app-kit/storage/s3/@v/v0.26.0.info"
+        }
       ],
       "skills": [
         "go-app-kit",
@@ -150,8 +204,36 @@
         "go-app-kit-mongo",
         "go-app-kit-storage-s3"
       ],
-      "domains": ["outbox", "pdf", "invoice", "notifications", "push", "webpush", "vapid", "fcm", "apns", "audit", "csv", "storage", "scheduler", "expiry", "consent", "dpdp", "dataport", "avscan", "clamav", "linkpreview", "lgtmclient", "upload", "privacy", "erasure"],
-      "depends_on": ["go-libs", "go-fintech-india"]
+      "domains": [
+        "outbox",
+        "pdf",
+        "invoice",
+        "notifications",
+        "push",
+        "webpush",
+        "vapid",
+        "fcm",
+        "apns",
+        "audit",
+        "csv",
+        "storage",
+        "scheduler",
+        "expiry",
+        "consent",
+        "dpdp",
+        "dataport",
+        "avscan",
+        "clamav",
+        "linkpreview",
+        "lgtmclient",
+        "upload",
+        "privacy",
+        "erasure"
+      ],
+      "depends_on": [
+        "go-libs",
+        "go-fintech-india"
+      ]
     },
     {
       "id": "cloud-native-observability",
@@ -180,8 +262,21 @@
         "cno-sre-slo-alerting",
         "cno-gitops-terraform"
       ],
-      "domains": ["observability", "opentelemetry", "prometheus", "grafana", "loki", "tempo", "slo", "alerts", "argocd", "terraform"],
-      "depends_on": ["go-libs"]
+      "domains": [
+        "observability",
+        "opentelemetry",
+        "prometheus",
+        "grafana",
+        "loki",
+        "tempo",
+        "slo",
+        "alerts",
+        "argocd",
+        "terraform"
+      ],
+      "depends_on": [
+        "go-libs"
+      ]
     },
     {
       "id": "sdui-bff",
@@ -202,11 +297,30 @@
         "llms_full_txt": "llms-full.txt"
       },
       "registries": [
-        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/sdui-bff/@v/v0.7.1.info" }
+        {
+          "kind": "go_proxy",
+          "url": "https://proxy.golang.org/github.com/abeta-dev/sdui-bff/@v/v0.7.1.info"
+        }
       ],
-      "skills": ["abeta-sdui-bff"],
-      "domains": ["sdui", "bff", "push", "inbox", "sse", "postgres", "verticals", "openapi"],
-      "depends_on": ["go-libs", "go-app-kit", "kmp", "layout-engine"]
+      "skills": [
+        "abeta-sdui-bff"
+      ],
+      "domains": [
+        "sdui",
+        "bff",
+        "push",
+        "inbox",
+        "sse",
+        "postgres",
+        "verticals",
+        "openapi"
+      ],
+      "depends_on": [
+        "go-libs",
+        "go-app-kit",
+        "kmp",
+        "layout-engine"
+      ]
     },
     {
       "id": "layout-engine",
@@ -225,11 +339,27 @@
         "llms_txt": "llms.txt"
       },
       "registries": [
-        { "kind": "go_proxy", "url": "https://proxy.golang.org/github.com/abeta-dev/layout-engine/@v/v0.5.3.info" }
+        {
+          "kind": "go_proxy",
+          "url": "https://proxy.golang.org/github.com/abeta-dev/layout-engine/@v/v0.5.3.info"
+        }
       ],
-      "skills": ["abeta-layout-engine"],
-      "domains": ["sdui", "layout", "cms", "targeting", "rules", "slotting", "scheduling"],
-      "depends_on": ["go-libs", "kmp"]
+      "skills": [
+        "abeta-layout-engine"
+      ],
+      "domains": [
+        "sdui",
+        "layout",
+        "cms",
+        "targeting",
+        "rules",
+        "slotting",
+        "scheduling"
+      ],
+      "depends_on": [
+        "go-libs",
+        "kmp"
+      ]
     },
     {
       "id": "react-libs",
@@ -253,10 +383,22 @@
         "pages_url": "https://abeta-dev.github.io/react-libs/"
       },
       "registries": [
-        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/core/0.41.0" },
-        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/push/0.41.0" },
-        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/ui/0.41.0" },
-        { "kind": "npm", "url": "https://registry.npmjs.org/@abeta.dev/mcp/0.41.0" }
+        {
+          "kind": "npm",
+          "url": "https://registry.npmjs.org/@abeta.dev/core/0.41.0"
+        },
+        {
+          "kind": "npm",
+          "url": "https://registry.npmjs.org/@abeta.dev/push/0.41.0"
+        },
+        {
+          "kind": "npm",
+          "url": "https://registry.npmjs.org/@abeta.dev/ui/0.41.0"
+        },
+        {
+          "kind": "npm",
+          "url": "https://registry.npmjs.org/@abeta.dev/mcp/0.41.0"
+        }
       ],
       "skills": [
         "react-libs",
@@ -269,8 +411,25 @@
         "react-libs-push",
         "react-libs-mcp"
       ],
-      "domains": ["react", "ui", "tailwind", "base-ui", "wcag", "india", "talent", "auth", "analytics", "push", "pwa", "service-worker", "inbox", "mcp"],
-      "depends_on": ["sdui-bff"]
+      "domains": [
+        "react",
+        "ui",
+        "tailwind",
+        "base-ui",
+        "wcag",
+        "india",
+        "talent",
+        "auth",
+        "analytics",
+        "push",
+        "pwa",
+        "service-worker",
+        "inbox",
+        "mcp"
+      ],
+      "depends_on": [
+        "sdui-bff"
+      ]
     },
     {
       "id": "kmp",
@@ -296,9 +455,18 @@
         "pages_url": "https://abeta-dev.github.io/kmp/"
       },
       "registries": [
-        { "kind": "maven_central", "url": "https://repo1.maven.org/maven2/io/github/abeta-dev/push/0.12.0/push-0.12.0.pom" },
-        { "kind": "maven_central", "url": "https://repo1.maven.org/maven2/io/github/abeta-dev/bom/0.12.0/bom-0.12.0.pom" },
-        { "kind": "swiftpm_mirror", "url": "https://api.github.com/repos/Abeta-dev/kmp-spm/git/ref/tags/0.12.0" }
+        {
+          "kind": "maven_central",
+          "url": "https://repo1.maven.org/maven2/io/github/abeta-dev/push/0.12.0/push-0.12.0.pom"
+        },
+        {
+          "kind": "maven_central",
+          "url": "https://repo1.maven.org/maven2/io/github/abeta-dev/bom/0.12.0/bom-0.12.0.pom"
+        },
+        {
+          "kind": "swiftpm_mirror",
+          "url": "https://api.github.com/repos/Abeta-dev/kmp-spm/git/ref/tags/0.12.0"
+        }
       ],
       "skills": [
         "abeta-kmp-kit",
@@ -309,8 +477,23 @@
         "abeta-kmp-platforms",
         "abeta-kmp-usage"
       ],
-      "domains": ["kmp", "kotlin", "compose", "android", "ios", "watchos", "macos", "wasm", "sdui", "push", "storybook", "swiftpm"],
-      "depends_on": ["sdui-bff"]
+      "domains": [
+        "kmp",
+        "kotlin",
+        "compose",
+        "android",
+        "ios",
+        "watchos",
+        "macos",
+        "wasm",
+        "sdui",
+        "push",
+        "storybook",
+        "swiftpm"
+      ],
+      "depends_on": [
+        "sdui-bff"
+      ]
     }
   ],
   "cross_repo_bridges": [
