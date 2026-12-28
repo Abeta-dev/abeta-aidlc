@@ -9,9 +9,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 import urllib.error
 from pathlib import Path
-from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "harness"))
@@ -105,7 +105,7 @@ class MainTests(unittest.TestCase):
 
     def run_main(self, *args: str) -> tuple[int, str]:
         out = io.StringIO()
-        with mock.patch("sys.stdout", out):
+        with unittest.mock.patch("sys.stdout", out):
             code = check_docs_drift.main(list(args))
         return code, out.getvalue()
 
@@ -157,17 +157,17 @@ class FetchRetryTests(unittest.TestCase):
         return urllib.error.HTTPError("https://example.invalid", code, "err", {}, None)
 
     def test_retries_transient_5xx_then_succeeds(self) -> None:
-        ok = mock.MagicMock()
+        ok = unittest.mock.MagicMock()
         ok.__enter__.return_value.read.return_value = b"body"
         sleeps: list[float] = []
-        with mock.patch("urllib.request.urlopen", side_effect=[self.http_error(503), urllib.error.URLError("reset"), ok]):
+        with unittest.mock.patch("urllib.request.urlopen", side_effect=[self.http_error(503), urllib.error.URLError("reset"), ok]):
             data = wire_parity_check._fetch_with_retry("https://example.invalid", sleep=sleeps.append)
         self.assertEqual(data, b"body")
         self.assertEqual(sleeps, [1.0, 2.0])
 
     def test_does_not_retry_404(self) -> None:
         sleeps: list[float] = []
-        with mock.patch("urllib.request.urlopen", side_effect=self.http_error(404)):
+        with unittest.mock.patch("urllib.request.urlopen", side_effect=self.http_error(404)):
             with self.assertRaises(urllib.error.HTTPError):
                 wire_parity_check._fetch_with_retry("https://example.invalid", sleep=sleeps.append)
         self.assertEqual(sleeps, [])
@@ -175,7 +175,7 @@ class FetchRetryTests(unittest.TestCase):
     def test_gives_up_after_max_attempts(self) -> None:
         sleeps: list[float] = []
         errors = [self.http_error(503)] * wire_parity_check.RETRY_ATTEMPTS
-        with mock.patch("urllib.request.urlopen", side_effect=errors):
+        with unittest.mock.patch("urllib.request.urlopen", side_effect=errors):
             with self.assertRaises(urllib.error.HTTPError):
                 wire_parity_check._fetch_with_retry("https://example.invalid", sleep=sleeps.append)
         self.assertEqual(len(sleeps), wire_parity_check.RETRY_ATTEMPTS - 1)
