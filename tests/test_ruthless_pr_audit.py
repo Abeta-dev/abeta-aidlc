@@ -80,6 +80,30 @@ func HotPath(s string, xs []int) uint64 {
         )
         self.assertTrue(any(f.rule == "duplicate-code-block" and f.category == "DRY" for f in findings))
 
+    def test_identical_go_import_blocks_are_not_clones(self) -> None:
+        imports = "\n".join(f'\t"example.com/mod/pkg{i}"' for i in range(14))
+        files = {
+            f"svc/{name}/{name}.go": f"package {name}\n\nimport (\n{imports}\n)\n\nfunc {name.title()}() int {{ return {i} }}\n"
+            for i, name in enumerate(["alpha", "beta"])
+        }
+        findings = self._write_and_audit(files, clone_window=10)
+        self.assertFalse(any(f.rule == "duplicate-code-block" for f in findings), findings)
+
+    def test_identical_multiline_ts_imports_are_not_clones(self) -> None:
+        names = ",\n".join(f"  thing{i}" for i in range(14))
+        body = f"import {{\n{names},\n}} from './things';\n\nexport const v = 1;\n"
+        findings = self._write_and_audit({"src/a.ts": body, "src/b.ts": body.replace("v = 1", "w = 2")}, clone_window=10)
+        self.assertFalse(any(f.rule == "duplicate-code-block" for f in findings), findings)
+
+    def test_code_after_go_import_block_is_still_checked_for_clones(self) -> None:
+        logic = "\n".join(f"\tx{i} := compute{i}(input, offset, \"value-{i}\")" for i in range(12))
+        files = {
+            f"svc/{name}/{name}.go": f"package {name}\n\nimport (\n\t\"fmt\"\n)\n\nfunc Run(input, offset int) {{\n{logic}\n\tfmt.Println(x0)\n}}\n"
+            for name in ["alpha", "beta"]
+        }
+        findings = self._write_and_audit(files, clone_window=10)
+        self.assertTrue(any(f.rule == "duplicate-code-block" for f in findings))
+
     def test_detects_react_ts_omnibus_import_and_on_lookup(self) -> None:
         findings = self._write_and_audit(
             {

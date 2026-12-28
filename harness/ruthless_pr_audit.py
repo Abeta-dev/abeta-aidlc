@@ -594,8 +594,19 @@ def audit_dry_clones(file_lines: dict[str, list[str]], window_size: int = 10) ->
         if detect_stack(rel) not in {"go", "react-ts", "kotlin-kmp"}:
             continue
         meaningful: list[tuple[int, str]] = []
+        in_import_block = False
         for idx, raw in enumerate(file_lines[rel], start=1):
             norm = normalize_code_line(raw)
+            # Lines inside a parenthesised Go `import ( ... )` block (or a
+            # multi-line TS import) are not logic: identical import lists in
+            # sibling packages are not clones.
+            if in_import_block:
+                if norm.startswith(")") or norm.startswith("} from ") or norm.endswith(("\";", "';")):
+                    in_import_block = False
+                continue
+            if norm in {"import (", "import {"} or (norm.startswith("import {") and " from " not in norm):
+                in_import_block = True
+                continue
             if norm and not norm.startswith(("import ", "package ", "//", "*", "/*", "export type", "export interface")):
                 meaningful.append((idx, norm))
 

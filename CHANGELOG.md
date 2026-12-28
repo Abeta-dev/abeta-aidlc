@@ -4,6 +4,11 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- **`harness/ruthless_pr_audit.py` DRY clone detection**: lines inside a Go `import ( ... )` block or a multi-line TypeScript `import { ... } from` are no longer counted as logic, so a PR that touches several sibling packages with the same import list no longer fails `ruthless-pr-audit` with `HIGH duplicate-code-block` findings on line 5. Logic after the import block is still checked (new tests in `tests/test_ruthless_pr_audit.py`).
+
 ## [0.6.11] - 2026-12-28
 
 ### Changed
