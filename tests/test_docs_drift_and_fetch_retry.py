@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import http.client
 import io
 import json
 import subprocess
@@ -20,6 +21,7 @@ import check_docs_drift  # noqa: E402
 import wire_parity_check  # noqa: E402
 
 CANONICALS = {
+    "kmp": ("v0.13.0", (0, 13, 0)),
     "go-libs": ("v0.25.0", (0, 25, 0)),
     "go-app-kit": ("v0.28.0", (0, 28, 0)),
     "abeta-aidlc": ("v0.6.11", (0, 6, 11)),
@@ -76,6 +78,29 @@ class ScanTextTests(unittest.TestCase):
 
     def test_zero_lag_flags_any_older_minor(self) -> None:
         self.assertEqual(len(self.scan("go-libs v0.24.0\n", lag=0)), 1)
+
+    def test_sha_pinned_workflow_with_version_comment(self) -> None:
+        text = (
+            "      uses: Abeta-dev/abeta-aidlc/.github/workflows/reusable-hygiene-gate.yml"
+            "@7b0e04b80dad515fc6080236b29efd31840fd38a # v0.6.1\n"
+            "      uses: Abeta-dev/abeta-aidlc/.github/workflows/reusable-wire-parity.yml"
+            "@7b0e04b80dad515fc6080236b29efd31840fd38a #v0.6.10\n"
+        )
+        drift = self.scan(text)
+        self.assertEqual([(d.sibling, d.mentioned, d.line) for d in drift], [("abeta-aidlc", "v0.6.1", 1)])
+
+    def test_go_submodule_path_is_not_compared_with_root_version(self) -> None:
+        # kmp/bff is versioned on its own (bff/v0.11.4), so it is not kmp v0.11.
+        self.assertEqual(self.scan("require github.com/abeta-dev/kmp/bff@v0.11.4\n"), [])
+        self.assertEqual(len(self.scan("Uses kmp@v0.9.0 on Android\n")), 1)
+
+    def test_doc_files_cover_llm_manifests_and_portals(self) -> None:
+        for path in ("docs/site/index.html", "llms-full.txt", "public/llms.txt",
+                     "public/llms-full.txt", ".github/copilot-instructions.md"):
+            self.assertIn(path, check_docs_drift.DOC_FILES)
+
+    def test_sibling_pattern_is_cached(self) -> None:
+        self.assertIs(check_docs_drift.sibling_pattern("go-libs"), check_docs_drift.sibling_pattern("go-libs"))
 
 
 class MainTests(unittest.TestCase):
@@ -164,6 +189,35 @@ class FetchRetryTests(unittest.TestCase):
             data = wire_parity_check._fetch_with_retry("https://example.invalid", sleep=sleeps.append)
         self.assertEqual(data, b"body")
         self.assertEqual(sleeps, [1.0, 2.0])
+
+    def test_retries_errors_raised_while_reading_the_body(self) -> None:
+        def reading(exc: BaseException) -> unittest.mock.MagicMock:
+            resp = unittest.mock.MagicMock()
+            resp.__enter__.return_value.read.side_effect = exc
+            return resp
+
+        ok = unittest.mock.MagicMock()
+        ok.__enter__.return_value.read.return_value = b"body"
+        sleeps: list[float] = []
+        side = [
+            reading(TimeoutError("read timed out")),
+            reading(http.client.RemoteDisconnected("closed")),
+            reading(ConnectionResetError("reset")),
+            ok,
+        ]
+        with unittest.mock.patch("urllib.request.urlopen", side_effect=side):
+            data = wire_parity_check._fetch_with_retry("https://example.invalid", sleep=sleeps.append)
+        self.assertEqual(data, b"body")
+        self.assertEqual(sleeps, [1.0, 2.0, 4.0])
+
+    def test_incomplete_read_is_raised_after_max_attempts(self) -> None:
+        resp = unittest.mock.MagicMock()
+        resp.__enter__.return_value.read.side_effect = http.client.IncompleteRead(b"par")
+        sleeps: list[float] = []
+        with unittest.mock.patch("urllib.request.urlopen", return_value=resp):
+            with self.assertRaises(http.client.IncompleteRead):
+                wire_parity_check._fetch_with_retry("https://example.invalid", sleep=sleeps.append)
+        self.assertEqual(len(sleeps), wire_parity_check.RETRY_ATTEMPTS - 1)
 
     def test_does_not_retry_404(self) -> None:
         sleeps: list[float] = []

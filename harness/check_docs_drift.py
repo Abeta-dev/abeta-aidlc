@@ -23,6 +23,7 @@ skipped; any other fetch failure, after the shared retry, stops the run.
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import re
 import sys
@@ -46,6 +47,11 @@ DOC_FILES: tuple[str, ...] = (
     "llms.txt",
     "docs/llms.txt",
     "docs/index.html",
+    "docs/site/index.html",
+    "llms-full.txt",
+    "public/llms.txt",
+    "public/llms-full.txt",
+    ".github/copilot-instructions.md",
     ".github/agents/docs-sync.agent.md",
     ".github/instructions/docs.instructions.md",
     ".github/workflows/aidlc-gates.yml",
@@ -80,14 +86,19 @@ def parse_semver(raw: str) -> tuple[int, int, int] | None:
     return int(m.group(1)), int(m.group(2)), int(m.group(3))
 
 
+@functools.lru_cache(maxsize=64)
 def sibling_pattern(sibling_id: str) -> re.Pattern[str]:
     """Match a sibling name followed closely by a version.
 
     Accepted forms include `go-libs@v0.25.0`, `go-libs` v0.25.0,
     go-libs v0.25.0, go-libs: v0.25.0, go-libs (`v0.25.0`), Markdown table
-    cells such as | [`go-libs`](https://...) | **`v0.25.0`** | and
-    abeta-aidlc/.github/workflows/x.yml@v0.6.11. The name must not be part of a
-    longer identifier (so `go-libs` never matches inside `my-go-libs-fork`).
+    cells such as | [`go-libs`](https://...) | **`v0.25.0`** |,
+    abeta-aidlc/.github/workflows/x.yml@v0.6.11, and SHA-pinned reusable
+    workflows such as abeta-aidlc/.github/workflows/x.yml@<40-hex sha> # v0.6.1.
+    The name must not be part of a longer identifier (so `go-libs` never matches
+    inside `my-go-libs-fork`), and only a /.github/workflows/ path may follow it,
+    so an independently versioned Go submodule such as kmp/bff@v0.11.4 is not
+    compared with the kmp root version.
     """
     name = re.escape(sibling_id)
     space = r"[^\S\r\n]*"
@@ -97,19 +108,32 @@ def sibling_pattern(sibling_id: str) -> re.Pattern[str]:
         rf"(?<![A-Za-z0-9_.-]){name}(?![A-Za-z0-9_-])"
         rf"{closers}"
         rf"(?:\([^)\s]*\))?"  # Markdown link target: [`go-libs`](https://...)
-        rf"(?:/[A-Za-z0-9_./-]*)?"  # workflow path: abeta-aidlc/.github/workflows/x.yml
-        rf"(?:@|{space}[:|(]?{space})"
+        rf"(?:/\.github/workflows/[A-Za-z0-9_./-]*)?"  # abeta-aidlc/.github/workflows/x.yml
+        rf"(?:@[0-9a-fA-F]{{40}}{space}#{space}|@|{space}[:|(]?{space})"
         rf"{openers}{space}(?P<ver>{SEMVER})(?![0-9A-Za-z.])"
     )
 
 
-def classify(mentioned: tuple[int, int, int], canonical: tuple[int, int, int], max_minor_lag: int) -> str | None:
+def classify(
+    mentioned: tuple[int, int, int],
+    canonical: tuple[int, int, int],
+    max_minor_lag: int,
+    count_patches: bool = False,
+) -> str | None:
+    """Return why mentioned is stale against canonical, or None.
+
+    count_patches also applies the lag to patch releases on the same minor line.
+    The hub ships its gates as patch releases (v0.6.1 ... v0.6.11), so a
+    reusable-workflow pin can be far behind without its minor number moving.
+    """
     if mentioned > canonical:
         return "newer than any release"
     if mentioned[0] != canonical[0]:
         return "older major line"
     if canonical[1] - mentioned[1] > max_minor_lag:
         return f"more than {max_minor_lag} minor releases behind"
+    if count_patches and mentioned[1] == canonical[1] and canonical[2] - mentioned[2] > max_minor_lag:
+        return f"more than {max_minor_lag} patch releases behind"
     return None
 
 
@@ -130,7 +154,7 @@ def scan_text(
             mentioned = parse_semver(raw)
             if mentioned is None:
                 continue
-            reason = classify(mentioned, canon, max_minor_lag)
+            reason = classify(mentioned, canon, max_minor_lag, count_patches=sibling == HUB_ID)
             if reason:
                 line = text.count("\n", 0, m.start()) + 1
                 findings.append(Drift(repo_id, rel_path, line, sibling, raw, canon_raw, reason))

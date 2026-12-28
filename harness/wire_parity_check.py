@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import json
 import re
 import sys
@@ -99,7 +100,11 @@ def _fetch_with_retry(url: str, sleep: Any = time.sleep) -> bytes:
         except urllib.error.HTTPError as exc:
             if attempt == RETRY_ATTEMPTS or not (exc.code == 429 or exc.code >= 500):
                 raise
-        except urllib.error.URLError:
+        except (urllib.error.URLError, TimeoutError, http.client.HTTPException, ConnectionError):
+            # URLError covers failures while connecting; a read timeout,
+            # dropped connection or truncated body during resp.read() raises
+            # TimeoutError, http.client.HTTPException (RemoteDisconnected,
+            # IncompleteRead) or ConnectionError instead.
             if attempt == RETRY_ATTEMPTS:
                 raise
         sleep(RETRY_BASE_DELAY_SECONDS * (2 ** (attempt - 1)))

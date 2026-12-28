@@ -34,7 +34,7 @@ Route every cross-stack task cleanly across all 8 active `Abeta-dev` repositorie
 - `skills/abeta-aidlc-evals-harness/SKILL.md` — Authoring & running deterministic Routing, RAG & Guardrail evals.
 - `skills/abeta-aidlc-release-protocol/SKILL.md` — Full PR review, `/impeccable`, docs/CodeGraph, SemVer tag & multi-registry release protocol.
 - `skills/abeta-aidlc-push-fullstack/SKILL.md` — End-to-end Push Notifications (VAPID, FCM v1, APNs `.p8`) & SSE Inbox wiring.
-- `skills/abeta-ruthless-pr-review/SKILL.md` + stack addons (`go`, `kotlin-kmp`, `react-ts`, `observability`) — Zero-leniency static & AI PR review harness.
+- `skills/abeta-ruthless-pr-review/SKILL.md` + stack addons (`go`, `kotlin-kmp`, `react-ts`, `observability`) — Zero-leniency static & AI PR review harness; Pillar 8 enforces the lessons in [`docs/LESSONS_LEARNED.md`](../../docs/LESSONS_LEARNED.md) (secure defaults, claims backed by tests, docs updated in the same PR).
 
 ## 4. Running Cross-Repo Guardrails, Evals & MCP
 
@@ -44,6 +44,9 @@ python3 ./scripts/sync_ecosystem_graph.py --mode auto
 
 # Verify cross-repo wire parity (all 5 frozen wire contracts)
 python3 ./harness/wire_parity_check.py --mode auto
+
+# Stale sibling versions in docs, llms files and workflow pins
+python3 ./harness/check_docs_drift.py --mode auto
 
 # Run deterministic AI-DLC evals (routing, RAG Recall@5 & MRR, adversarial guardrails)
 python3 ./evals/run_evals.py --write-report
