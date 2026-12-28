@@ -48,6 +48,9 @@ python3 ./harness/wire_parity_check.py --mode auto
 # 3. Verify live GitHub Releases & public registry parity (Go Proxy / npm / Maven Central / SwiftPM)
 python3 ./harness/check_ecosystem_drift.py
 
+# 3b. Report stale sibling-version mentions in each repo's docs & agent instructions
+python3 ./harness/check_docs_drift.py --mode remote
+
 # 4. Run deterministic AI-DLC Evals (Routing, RAG Recall@5 & MRR, Adversarial Guardrails)
 python3 ./evals/run_evals.py --write-report
 
@@ -82,6 +85,7 @@ abeta-aidlc/
 ├── harness/
 │   ├── wire_parity_check.py            # Automated Go <-> TypeScript <-> Kotlin contract verifier
 │   ├── check_ecosystem_drift.py        # Live GitHub Release & public registry drift detector
+│   ├── check_docs_drift.py             # Stale sibling-version mentions in each repo's docs (see docs/LESSONS_LEARNED.md)
 │   ├── ruthless_pr_audit.py            # Deterministic static SOLID/DRY/security/perf/brand/naming PR auditor
 │   ├── ruthless_security_rules.py      # Extended Go, React/TS, Push, Docker, K8s & OTel security rules
 │   ├── ruthless_ai_review.py           # Centralized fork-safe brutal multi-chunk AI PR reviewer (GitHub Models + BYOK)

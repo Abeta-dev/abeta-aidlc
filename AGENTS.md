@@ -49,12 +49,17 @@ Every AI coding agent (Antigravity, Claude Code, Codex, Cursor, Windsurf, Copilo
 
 ---
 
+## Lessons Learned Register
+
+Before writing or reviewing a PR in any `Abeta-dev` repo, read [`docs/LESSONS_LEARNED.md`](docs/LESSONS_LEARNED.md): safe defaults with zero configuration, security fixes change the default (not just add an option), one implementation per concern, docs updated in the same PR, no hand-copied counts or sibling versions, and every claim backed by a test or gate. Pillar 8 of `skills/abeta-ruthless-pr-review/SKILL.md` enforces it.
+
 ## 3. Verification Truth Gates
 
 ```bash
 ./harness/check_hygiene.sh
 python3 ./scripts/sync_ecosystem_graph.py --mode auto --check
 python3 ./harness/wire_parity_check.py --mode auto
+python3 ./harness/check_docs_drift.py --mode auto
 python3 ./harness/check_pr_review_gate.py --repo Abeta-dev/<repo> --pr <number>
 python3 ./evals/run_evals.py
 python3 -m unittest discover -s tests -v

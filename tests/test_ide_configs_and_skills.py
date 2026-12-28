@@ -89,6 +89,8 @@ class TestSkillsAndMultiIDEConfigs(unittest.TestCase):
             "harness/ruthless_security_rules.py",
             "harness/ruthless_ai_review.py",
             "harness/check_pr_review_gate.py",
+            "harness/check_docs_drift.py",
+            "docs/LESSONS_LEARNED.md",
             "scripts/install_skills.sh",
         ]
         for rel in required_files:

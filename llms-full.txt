@@ -26,6 +26,7 @@
 - Knowledge Report: `graph/ecosystem-knowledge-report.md`
 - Canonical Wire Contracts: `contracts/http-envelope-v1.json`, `contracts/impersonation-wire-v1.json`, `contracts/india-tax-kyc-v1.json`, `contracts/push-wire-v1.json`, `contracts/sdui-wire-v1.json`
 - Cross-Repo Wire-Parity Harness: `python3 ./harness/wire_parity_check.py`
+- Cross-Repo Docs Version-Drift Guard: `python3 ./harness/check_docs_drift.py` (lessons register: `docs/LESSONS_LEARNED.md`)
 - AI-DLC Evaluation Suite: `python3 ./evals/run_evals.py`
 - Federated Stdio MCP Server: `python3 ./mcp/server.py`
 - Master Orchestrator & AI-DLC Skills (11): `skills/abeta-ecosystem/SKILL.md`, `skills/abeta-aidlc-grounding/SKILL.md`, `skills/abeta-aidlc-wire-parity/SKILL.md`, `skills/abeta-aidlc-evals-harness/SKILL.md`, `skills/abeta-aidlc-release-protocol/SKILL.md`, `skills/abeta-aidlc-push-fullstack/SKILL.md`, `skills/abeta-ruthless-pr-review/SKILL.md`, `skills/abeta-review-addon-go/SKILL.md`, `skills/abeta-review-addon-kotlin-kmp/SKILL.md`, `skills/abeta-review-addon-react-ts/SKILL.md`, `skills/abeta-review-addon-observability/SKILL.md`

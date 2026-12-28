@@ -4,6 +4,19 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **Lessons Learned register (`docs/LESSONS_LEARNED.md`)**: 13 lessons from the Dec 24–28, 2026 cross-repo review of go-libs, react-libs, go-app-kit, go-fintech-india, kmp, kmp-spm, sdui-bff and cloud-native-observability, each with what happened, the rule, and the gate that enforces it (safe-by-default behaviour, security fixes that change the default, one implementation per concern, docs in the same PR, no hand-copied counts or versions, guards that read canonical versions instead of hard-coding them, claims backed by tests, coverage is not correctness, interaction tests for lifecycle fixes, fake time instead of wall-clock asserts, retrying cross-repo fetches, publish before documenting a release, statutory rules verified at the source).
+- **Cross-repo docs version-drift guard (`harness/check_docs_drift.py`)**: scans each registry repo's `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `llms.txt`, `docs/llms.txt`, `docs/index.html`, docs-sync agent/instruction files and AI-DLC workflow pins, and flags any sibling-repo or hub version that is newer than the registry canonical or more than `--max-minor-lag` (default 2) minor releases behind it. `CHANGELOG.md` is not scanned. Supports `--mode local|remote|auto`, `--override-repo`, and `--warn-only`. First run against live `main` found 19 stale mentions (go-libs, go-fintech-india, cloud-native-observability, react-libs).
+- **Ruthless PR review Pillar 8 — Secure Defaults, Claim Truth & Same-PR Docs** in `skills/abeta-ruthless-pr-review/SKILL.md`, `.github/agents/ruthless-pr-reviewer.agent.md`, and the `harness/ruthless_ai_review.py` system prompt.
+
+### Fixed
+- **Transient upstream errors no longer fail cross-repo gates**: `harness/wire_parity_check.py` (and `check_docs_drift.py`, which shares its fetcher) now retries `raw.githubusercontent.com` 5xx, 429 and network errors up to 4 attempts with exponential backoff, and raises 404 and other 4xx at once. `503 Backend.max_conn reached` previously failed the wire-parity check on unrelated PRs (go-libs, Dec 25; go-app-kit#103, Dec 28).
+
+### Changed
+- `ci.yml` reports docs version drift on every run (`--warn-only` until the existing drift in each repo is fixed, then it can block).
+
 ## [0.6.11] - 2026-12-28
 
 ### Changed
