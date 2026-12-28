@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Abeta-dev AI-DLC Control Plane · v0.6.10</title>
+  <title>Abeta-dev AI-DLC Control Plane · v0.6.11</title>
   <meta name="description" content="Federated Context Graph, Knowledge Graph, cross-repo wire-parity harness, deterministic AI-DLC evals, and stdio MCP server across all 8 active Abeta-dev repositories.">
   <style>
     :root {
@@ -130,7 +130,7 @@
     <div class="container topbar">
       <div class="brand">
         <span>Abeta-dev AI-DLC Control Plane</span>
-        <span class="pill">v0.6.10</span>
+        <span class="pill">v0.6.11</span>
       </div>
       <nav aria-label="Primary navigation">
         <a href="https://github.com/Abeta-dev/abeta-aidlc">GitHub</a>
@@ -152,7 +152,7 @@
 
     <section class="metrics" aria-label="Ecosystem summary metrics">
       <div class="metric"><div class="metric-val">8</div><div class="metric-label">Active Repositories</div></div>
-      <div class="metric"><div class="metric-val" id="sym-count">7,091</div><div class="metric-label">Indexed AST Symbols</div></div>
+      <div class="metric"><div class="metric-val" id="sym-count">7,118</div><div class="metric-label">Indexed AST Symbols</div></div>
       <div class="metric"><div class="metric-val">11</div><div class="metric-label">Hub AI-DLC Skills</div></div>
       <div class="metric"><div class="metric-val">8</div><div class="metric-label">Supported AI IDEs/CLIs</div></div>
       <div class="metric"><div class="metric-val">44</div><div class="metric-label">Deterministic Evals</div></div>
@@ -169,8 +169,8 @@
       </div>
       <div class="repo-grid" id="repo-grid">
         <article class="card" data-stack="go">
-          <div class="card-head"><span class="card-title">Abeta-dev/go-libs</span><span class="card-meta">v0.24.0</span></div>
-          <p>70 zero-business-logic foundational Go packages (57 Depth-0 leaves) + telemetry/otlp submodule (100.0% coverage): fileguard active-content PDF rejection &amp; WithAllowPDFActiveContent, deltasync clock-skew clamping &amp; WithStampOrigin, securityheaders OWASP X-XSS-Protection: 0 &amp; WithHSTSPreload, oauthstate oldest eviction, piimask ScrubMap/HMACClientIP, httpclient idempotent-only retries &amp; body single-close, jwks HTTPS/24h stale/RS256, reverseproxy headers/SSE, async errgroup cancel, shutdown ordered phases, retry errors.Join, tokenmgr fallback, sqlite per-conn PRAGMAs &amp; tx queries, phoneutil, cache SWR, cacheepoch, budgetguard, admintoken, forwardauth, obsring, ginmw, httpmw.</p>
+          <div class="card-head"><span class="card-title">Abeta-dev/go-libs</span><span class="card-meta">v0.25.0</span></div>
+          <p>70 zero-business-logic foundational Go packages (57 Depth-0 leaves) + telemetry/otlp submodule (100.0% coverage): hmacauth host/header canonical signing (SignHTTPRequest, SignCanonicalRequest, CanonicalHost, RequireHostSignature, SignedHeaders, ErrInvalidSignedHeader), reverseproxy DefaultHeaders/OnErrorWithRequest/RouteCircuitState/ErrInvalidHeader &amp; SSE, fileguard active-content PDF rejection, deltasync clock-skew clamping, securityheaders OWASP X-XSS-Protection: 0, oauthstate oldest eviction, piimask ScrubMap/HMACClientIP, httpclient idempotent-only retries, jwks HTTPS/24h stale/RS256, async errgroup cancel, shutdown ordered phases, retry errors.Join, tokenmgr fallback, sqlite per-conn PRAGMAs &amp; tx queries, phoneutil, cache SWR, cacheepoch, budgetguard, admintoken, forwardauth, obsring, ginmw, httpmw.</p>
           <div class="links-row"><a href="https://github.com/Abeta-dev/go-libs">Repo</a><a href="https://abeta-dev.github.io/go-libs/">Docs</a></div>
         </article>
         <article class="card" data-stack="go">
@@ -179,18 +179,18 @@
           <div class="links-row"><a href="https://github.com/Abeta-dev/go-fintech-india">Repo</a><a href="https://abeta-dev.github.io/go-fintech-india/">Docs</a></div>
         </article>
         <article class="card" data-stack="go">
-          <div class="card-head"><span class="card-title">Abeta-dev/go-app-kit</span><span class="card-meta">v0.27.0</span></div>
-          <p>20 root enterprise Go packages (15 core engines + audit/outbox/notifications pgstore, storagetest &amp; example) + mongo &amp; storage/s3 submodules (100.0% coverage): pdf SSRF loopback proxy &amp; CSP blocking remote fetches/JS by default, expirywatch WarnWindow/EvaluateByCategory/UpcomingWithin, avscan Result.FailedOpen, consent HMACIP (deprecated HashIP), scheduler &amp; mongo.LeaseStore ServerClockLeaseStore, transactional outbox (RelayConfig.Now), Web Push VAPID (P-256) + SanitizePushAssetURL + FCM v1 webpush.notification &amp; token error propagation + APNs .p8 + notifications/pgstore, HashVersionV2 UUIDv7 audit, mongo PushDeviceStore/sentinel-aligned stores/AuditFilter/Connect/MetricsMonitor, CSV, presigned/S3/R2 storage, dataport, linkpreview, lgtmclient, upload &amp; privacy.</p>
+          <div class="card-head"><span class="card-title">Abeta-dev/go-app-kit</span><span class="card-meta">v0.28.0</span></div>
+          <p>20 root enterprise Go packages (15 core engines + audit/outbox/notifications pgstore, storagetest &amp; example) + mongo &amp; storage/s3 submodules (100.0% coverage; root pins go-libs@v0.24.0, go-fintech-india@v0.17.0, pgx/v5@v5.14.0): audit HashVersionV3 keyed HMAC hash chain (WithHashKey, VerifyChainV3, VerifyChainAcrossEpochsWithKeys), pdf SSRF loopback proxy &amp; CSP blocking remote fetches/JS by default, expirywatch WarnWindow/EvaluateByCategory/UpcomingWithin, avscan Result.FailedOpen, consent HMACIP (deprecated HashIP), scheduler &amp; mongo.LeaseStore ServerClockLeaseStore, transactional outbox (RelayConfig.Now), Web Push VAPID (P-256) + SanitizePushAssetURL + FCM v1 webpush.notification &amp; token error propagation + APNs .p8 + notifications/pgstore, HashVersionV2 UUIDv7 audit, mongo PushDeviceStore/sentinel-aligned stores/AuditFilter/Connect/MetricsMonitor, CSV, presigned/S3/R2 storage, dataport, linkpreview, lgtmclient, upload &amp; privacy.</p>
           <div class="links-row"><a href="https://github.com/Abeta-dev/go-app-kit">Repo</a><a href="https://abeta-dev.github.io/go-app-kit/">Docs</a></div>
         </article>
         <article class="card" data-stack="go">
-          <div class="card-head"><span class="card-title">Abeta-dev/sdui-bff</span><span class="card-meta">v0.7.1</span></div>
-          <p>Clean Architecture Go 1.26 SDUI Domain BFF (7 verticals) + Postgres pgx/fieldcrypto/consent/outbox push store + Web Push/FCM/APNs + Notification Inbox &amp; live SSE.</p>
-          <div class="links-row"><a href="https://github.com/Abeta-dev/sdui-bff">Repo</a><a href="https://github.com/Abeta-dev/sdui-bff/releases/tag/v0.7.1">Release</a></div>
+          <div class="card-head"><span class="card-title">Abeta-dev/sdui-bff</span><span class="card-meta">v0.7.2</span></div>
+          <p>Clean Architecture Go 1.26 SDUI Domain BFF (7 verticals; go-libs@v0.24.0, go-app-kit@v0.27.0, pgx/v5@v5.14.0) + Postgres pgx/fieldcrypto/consent/outbox push store + Web Push/FCM/APNs + Notification Inbox &amp; live SSE.</p>
+          <div class="links-row"><a href="https://github.com/Abeta-dev/sdui-bff">Repo</a><a href="https://github.com/Abeta-dev/sdui-bff/releases/tag/v0.7.2">Release</a></div>
         </article>
         <article class="card" data-stack="go">
-          <div class="card-head"><span class="card-title">Abeta-dev/layout-engine</span><span class="card-meta">v0.5.3</span></div>
-          <p>Dynamic Server-Driven UI (SDUI) Layout Engine, rule/slotting/schedule resolver, transformer, and CMS hydration engine.</p>
+          <div class="card-head"><span class="card-title">Abeta-dev/layout-engine</span><span class="card-meta">v0.5.4</span></div>
+          <p>Dynamic Server-Driven UI (SDUI) Layout Engine (go-libs@v0.24.0, pgx/v5@v5.14.0), rule/slotting/schedule resolver, transformer, and CMS hydration engine.</p>
           <div class="links-row"><a href="https://github.com/Abeta-dev/layout-engine">Repo</a></div>
         </article>
         <article class="card" data-stack="typescript-react">
@@ -199,8 +199,8 @@
           <div class="links-row"><a href="https://github.com/Abeta-dev/react-libs">Repo</a><a href="https://abeta-dev.github.io/react-libs/">Docs</a></div>
         </article>
         <article class="card" data-stack="kotlin-kmp">
-          <div class="card-head"><span class="card-title">Abeta-dev/kmp</span><span class="card-meta">v0.12.0</span></div>
-          <p>12 publishable KMP modules (incl. :push) + BOM + Catalog (14 Maven Central artifacts), 37 WCAG AA Compose atoms, 21-story Wasm Storybook &amp; kmp-spm@0.12.0 XCFrameworks.</p>
+          <div class="card-head"><span class="card-title">Abeta-dev/kmp</span><span class="card-meta">v0.13.0</span></div>
+          <p>12 publishable KMP modules (incl. :push) + BOM + Catalog, 37 WCAG AA Compose atoms, 21-story Wasm Storybook, kmp-spm@0.13.0 XCFrameworks &amp; bff@v0.11.4 (LWW clock-skew clamping, X-Cache-Epoch + KtorHttpTransport, SecretScrubber credential redaction, kotlinx-datetime 0.9.1; Maven Central 0.13.0 on 2027-01-01 quota reset).</p>
           <div class="links-row"><a href="https://github.com/Abeta-dev/kmp">Repo</a><a href="https://abeta-dev.github.io/kmp/">Portal</a><a href="https://abeta-dev.github.io/kmp/api/push/index.html">:push Dokka</a></div>
         </article>
         <article class="card" data-stack="observability">
@@ -255,7 +255,7 @@ python3 ./mcp/server.py</code></pre>
 
   <footer>
     <div class="container">
-      Abeta-dev AI-DLC Control Plane (v0.6.10) · Apache-2.0 · Codex, Claude Code, Gemini/Antigravity, Cursor, Windsurf, Copilot, Junie &amp; OpenCode ·
+      Abeta-dev AI-DLC Control Plane (v0.6.11) · Apache-2.0 · Codex, Claude Code, Gemini/Antigravity, Cursor, Windsurf, Copilot, Junie &amp; OpenCode ·
       <a href="https://github.com/Abeta-dev/abeta-aidlc/blob/main/AGENTS.md">AGENTS.md</a> ·
       <a href="https://github.com/Abeta-dev/abeta-aidlc/blob/main/docs/IDE_AND_AI_SETUP.md">IDE Setup</a> ·
       <a href="https://github.com/Abeta-dev/abeta-aidlc/blob/main/docs/ARCHITECTURE.md">ARCHITECTURE.md</a> ·
