@@ -4,6 +4,18 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.11] - 2026-12-28
+
+### Changed
+- **Post-Release Federated Context Graph & Ecosystem Registry Sync (`7,118` symbols, `213` RAG chunks, `73` nodes, `81` edges, `60` total skills)**:
+  - Updated `registry/repos.json`, `graph/ecosystem-context-graph.json`, `graph/rag-chunks.jsonl`, `graph/ecosystem-knowledge-report.md`, `llms.txt`, `docs/llms.txt`, and `llms-full.txt` against live published `main` branches and public registries (`proxy.golang.org`, GitHub Releases & `Abeta-dev/kmp-spm`):
+    - `Abeta-dev/go-libs`: `v0.24.0` → **`v0.25.0`** (and `telemetry/otlp/v0.25.0`; `70` root packages / `57` Depth-0 leaves, `2,030` indexed symbols, `100.0%` coverage — `hmacauth` host & chosen-header canonical signing `SignHTTPRequest`/`SignCanonicalRequest`/`CanonicalHost`/`RequireHostSignature`/`SignedHeaders`/`ErrInvalidSignedHeader`; and `reverseproxy` `Config.DefaultHeaders`, `Config.OnErrorWithRequest`, `Proxy.RouteCircuitState`, and `ErrInvalidHeader`).
+    - `Abeta-dev/go-app-kit`: `v0.27.0` → **`v0.28.0`** (and `mongo/v0.28.0`, `storage/s3/v0.28.0`; `20` root packages + `2` submodules, `18` domain skills, `1,269` indexed symbols, `100.0%` coverage — `audit` opt-in `HashVersionV3` keyed HMAC hash chain `WithHashKey`/`VerifyChainV3`/`VerifyChainAcrossEpochsWithKeys`/`ErrMissingHashKey`/`ErrInvalidHashKey`/`ErrUnknownHashKey`; plus root dependency upgrades to `go-libs@v0.24.0`, `go-fintech-india@v0.17.0`, and `pgx/v5@v5.14.0`).
+    - `Abeta-dev/sdui-bff`: `v0.7.1` → **`v0.7.2`** (`193` indexed symbols — upgraded `go-libs@v0.24.0`, `go-app-kit@v0.27.0`, `pgx/v5@v5.14.0` and synchronized docs/OpenAPI).
+    - `Abeta-dev/layout-engine`: `v0.5.3` → **`v0.5.4`** (`166` indexed symbols — upgraded `go-libs@v0.24.0`, `pgx/v5@v5.14.0` and synchronized docs/OpenAPI).
+    - `Abeta-dev/kmp`: `v0.12.0` → **`v0.13.0`** (`1,495` indexed symbols — paired with `bff@v0.11.4` on `proxy.golang.org`, LWW clock-skew clamping `DEFAULT_MAX_CLOCK_SKEW_MS`/`maxClockSkewMs`/`stampOriginDeviceId`, `X-Cache-Epoch` + `KtorHttpTransport` `CacheEpochTracker`/`CacheEpochHeader`, `SecretScrubber` header/Basic/URL credential redaction, and `kotlinx-datetime 0.9.1`. Note: KMP `v0.13.0` GitHub Release, Apple XCFrameworks, `kmp-spm@0.13.0`, and `bff@v0.11.4` are live, while Maven Central `0.13.0` mirrors on Sonatype Central Portal's `2027-01-01` monthly file-count quota reset).
+  - Synchronized `v0.6.11`, `SECURITY.md` (`0.6.x` Active / Current `v0.6.11`), `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `docs/*`, `docs/site/index.html`, `skills/abeta-ecosystem/SKILL.md`, `skills/abeta-aidlc-push-fullstack/SKILL.md`, all 8 AI IDE/CLI configs, `scripts/install_skills.sh`, `scripts/sync_ecosystem_graph.py`, `harness/{check_ecosystem_drift,wire_parity_check,ruthless_ai_review}.py`, and `evals/reports/*`.
+
 ## [0.6.10] - 2026-12-28
 
 ### Changed
