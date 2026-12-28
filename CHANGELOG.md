@@ -7,7 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Fixed
-- **`harness/ruthless_pr_audit.py` DRY clone detection**: lines inside a Go `import ( ... )` block or a multi-line TypeScript `import { ... } from` are no longer counted as logic, so a PR that touches several sibling packages with the same import list no longer fails `ruthless-pr-audit` with `HIGH duplicate-code-block` findings on line 5. Logic after the import block is still checked (new tests in `tests/test_ruthless_pr_audit.py`).
+- **`harness/ruthless_pr_audit.py` DRY clone detection skips import blocks**: lines inside a Go `import ( ... )` block or a multi-line TypeScript import (`import {`, `import type {`, `import React, {`) are no longer counted as logic, so sibling packages with the same import list no longer fail `ruthless-pr-audit` with `HIGH duplicate-code-block`. Enter/exit rules are per stack (Go closes on `)`, TS on its `from '...'` specifier with or without `;`, `}from` or Prettier `semi: false`), so a malformed import cannot hide real clones later in the file (tests in `tests/test_ruthless_pr_audit.py`).
 
 ## [0.6.11] - 2026-12-28
 

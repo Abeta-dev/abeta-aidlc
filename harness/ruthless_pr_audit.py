@@ -584,6 +584,34 @@ def audit_observability_patterns(rel: str, lines: list[str]) -> list[Finding]:
     return findings
 
 
+# Multi-line import blocks skipped by `audit_dry_clones`, per stack.
+# TS: `import {`, `import type {`, `import React, {` (optionally `import type X, {`)
+# opening a block whose `from '...'` specifier comes on a later line.
+_TS_IMPORT_BLOCK_START = re.compile(r"^import\s+(?:type\s+)?(?:[A-Za-z_$][\w$]*\s*,\s*)?\{")
+# A module specifier `from '...'` / `from "..."`. Only the opening quote is
+# required: `normalize_code_line` strips `//...`, so `from 'https://cdn/x'`
+# normalizes to `from 'https:` and must still close the block.
+_TS_IMPORT_FROM = re.compile(r"\bfrom\s*['\"]")
+
+
+def _import_block_starts(stack: str, norm: str) -> bool:
+    if stack == "go":
+        return norm.startswith("import (") and ")" not in norm
+    if stack == "react-ts":
+        return bool(_TS_IMPORT_BLOCK_START.match(norm)) and not _TS_IMPORT_FROM.search(norm)
+    return False
+
+
+def _import_block_ends(stack: str, norm: str) -> bool:
+    if stack == "go":
+        return norm.startswith(")")
+    if stack == "react-ts":
+        # Matches `} from './x';`, `}from './x'`, and a bare `from './x'` line
+        # (Prettier `semi: false` with `}` on its own line), with or without `;`.
+        return bool(_TS_IMPORT_FROM.search(norm))
+    return True
+
+
 def audit_dry_clones(file_lines: dict[str, list[str]], window_size: int = 10) -> list[Finding]:
     """Detects normalized multi-line duplicated blocks (>= window_size meaningful lines) across files."""
     findings: list[Finding] = []
@@ -591,20 +619,22 @@ def audit_dry_clones(file_lines: dict[str, list[str]], window_size: int = 10) ->
     reported_pairs: set[tuple[str, str]] = set()
 
     for rel in sorted(file_lines):
-        if detect_stack(rel) not in {"go", "react-ts", "kotlin-kmp"}:
+        stack = detect_stack(rel)
+        if stack not in {"go", "react-ts", "kotlin-kmp"}:
             continue
         meaningful: list[tuple[int, str]] = []
         in_import_block = False
         for idx, raw in enumerate(file_lines[rel], start=1):
             norm = normalize_code_line(raw)
-            # Lines inside a parenthesised Go `import ( ... )` block (or a
-            # multi-line TS import) are not logic: identical import lists in
-            # sibling packages are not clones.
+            # Lines inside a Go `import ( ... )` block or a multi-line TS
+            # `import { ... } from '...'` are not logic: identical import lists
+            # in sibling packages are not clones. Enter/exit rules are per stack
+            # so a Go close condition can never end a TS block (or vice versa).
             if in_import_block:
-                if norm.startswith(")") or norm.startswith("} from ") or norm.endswith(("\";", "';")):
+                if _import_block_ends(stack, norm):
                     in_import_block = False
                 continue
-            if norm in {"import (", "import {"} or (norm.startswith("import {") and " from " not in norm):
+            if _import_block_starts(stack, norm):
                 in_import_block = True
                 continue
             if norm and not norm.startswith(("import ", "package ", "//", "*", "/*", "export type", "export interface")):
