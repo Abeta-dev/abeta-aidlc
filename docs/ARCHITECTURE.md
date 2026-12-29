@@ -25,7 +25,7 @@ flowchart TB
         REG["registry/repos.json\n+ contracts/*.json"]
         SYNC["scripts/sync_ecosystem_graph.py\n(local or remote HTTPS)"]
         GRAPH["graph/\necosystem-context-graph.json\nrag-chunks.jsonl\necosystem-knowledge-report.md"]
-        HARNESS["harness/\nwire_parity_check.py\ncheck_ecosystem_drift.py\ncheck_hygiene.sh"]
+        HARNESS["harness/\nwire_parity_check.py\ncheck_ecosystem_drift.py\ncheck_docs_drift.py\ncheck_hygiene.sh"]
         EVALS["evals/run_evals.py\n(Routing + RAG + Guardrails)"]
         MCP["mcp/server.py\n(JSON-RPC 2.0 stdio)"]
         PORTAL["docs/site/index.html\n(GitHub Pages)"]

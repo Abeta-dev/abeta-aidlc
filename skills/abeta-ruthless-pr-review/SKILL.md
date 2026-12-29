@@ -22,9 +22,9 @@ Before emitting any finding, execute the 6-step grounding order and load the rep
    python3 ../abeta-aidlc/harness/ruthless_pr_audit.py --root . --base-ref origin/main --fail-on high
    ```
 
-## 2. The 7 Ruthless Adversarial Audit Pillars
+## 2. The 8 Ruthless Adversarial Audit Pillars
 
-Audit EVERY changed line and its full call/data/failure flow across all 7 dimensions:
+Audit EVERY changed line and its full call/data/failure flow across all 8 dimensions:
 
 1. **Architectural & Lifecycle Flow Integrity**
    - Trace the complete request/state/failure lifecycle: input boundary → validation → lock/concurrency → side effects → persistence → recovery on partial failure → response headers/envelopes.
@@ -48,6 +48,15 @@ Audit EVERY changed line and its full call/data/failure flow across all 7 dimens
 7. **Truth Gates, Naming Standard, Docs, CodeGraph & Coverage Parity**
    - **Folder, File & Symbol Naming Standard**: Enforce purely self-explanatory domain names across all folders, filenames, methods, functions, classes, interfaces, types, and tests (`naming-no-tracking-prefix-folder`, `naming-no-tracking-prefix-file`, `naming-no-tracking-prefix-symbol` — `HIGH` severity). Reject ticket/issue/audit/phase/wave/release-patch prefixes (`GL-01`, `RL-01`, `AK02`, `AB-HR-04`, `UP-11`, `JIRA-123`, `ENG-123`, `LIN-123`, `PIN-123`, `phase19`, `wave6`, `v029`, `V030`, `V040`, `V060`) and non-Abeta company names while allowing legitimate major API/hash versions (`v1/`, `v2/`, `push-wire-v1.json`, `HashVersionV2`) and technical acronyms (`SHA256`, `P256DH`, `ES256`, `HS256`, `RS256`, `H2C`, `B2B`, `S3`, `HTTP2`).
    - `100.0%` statement coverage on Go repos, zero linter warnings (`golangci-lint`, `eslint --max-warnings 0`, `detekt`), `promtool` firing + non-firing boundary tests, synchronized `CHANGELOG.md`, `docs/CODEGRAPH.md`, `llms.txt` ↔ `docs/llms.txt`, and `skills/*/SKILL.md`.
+
+8. **Secure Defaults, Claim Truth & Same-PR Docs** (see [`docs/LESSONS_LEARNED.md`](../../docs/LESSONS_LEARNED.md))
+   - **Safe with zero configuration**: auth, tenancy, signing, idempotency scoping, consent, network access, persistence fallbacks and CORS must fail closed by default. The unsafe mode is an explicit, named opt-in. A security fix that only adds an option while the default stays unsafe is `[HIGH]` unless the PR states why and records the follow-up.
+   - **Before/After defaults in the PR body**: every security or behaviour PR states the default before and after, and the migration for consumers when it is breaking.
+   - **One implementation per concern**: a second idempotency layer, token format, cipher or component fork is `[HIGH]`; delegate to the existing core.
+   - **Docs in the same PR**: any change to behaviour, defaults, configuration, counts or versions updates `README.md`, `llms.txt` / `docs/llms.txt`, `AGENTS.md`, agent instructions and env-var tables in the same PR. Missing updates are `[HIGH]`.
+   - **No hand-copied counts or versions**: counts and sibling versions come from code, `registry/repos.json` or live tags. A docs guard that only checks that the right value appears somewhere, or that hard-codes canonical versions, is itself a finding. Run `python3 ../abeta-aidlc/harness/check_docs_drift.py --mode local --override-repo <id>=.` before pushing.
+   - **Every claim has proof**: README claims about safety, size, coverage, compliance, availability or stability ("panic-isolated", "~2.5 KB", "API frozen", "on Maven Central") link to the test, gate or source that proves them, or are reworded.
+   - **Interaction tests for lifecycle changes**: a fix that changes timeouts, streaming or cancellation is tested with neighbouring middleware (circuit breaker, rate limit, idempotency).
 
 ## 3. Severity Taxonomy & Closed-Loop Auto-Remediation
 

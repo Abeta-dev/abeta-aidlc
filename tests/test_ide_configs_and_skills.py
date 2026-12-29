@@ -89,6 +89,8 @@ class TestSkillsAndMultiIDEConfigs(unittest.TestCase):
             "harness/ruthless_security_rules.py",
             "harness/ruthless_ai_review.py",
             "harness/check_pr_review_gate.py",
+            "harness/check_docs_drift.py",
+            "docs/LESSONS_LEARNED.md",
             "scripts/install_skills.sh",
         ]
         for rel in required_files:
@@ -135,6 +137,39 @@ class TestSkillsAndMultiIDEConfigs(unittest.TestCase):
                 text=True,
             )
             self.assertNotEqual(res_bad.returncode, 0)
+
+    def test_portal_relative_links_are_published_by_pages_workflow(self) -> None:
+        """Every `./...` link in the portal must be a file that pages.yml copies into _site/."""
+        workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
+        # (source glob or dir, destination under _site/, is_dir_copy)
+        copies: list[tuple[str, str, bool]] = []
+        for m in re.finditer(r"^\s*cp\s+(-R\s+)?(\S+)\s+_site/(\S*)\s*$", workflow, re.MULTILINE):
+            copies.append((m.group(2), m.group(3), bool(m.group(1)) or m.group(3).endswith("/")))
+        self.assertTrue(copies, "no `cp ... _site/...` lines found in pages.yml")
+
+        def published(rel: str) -> bool:
+            for src, dest, is_dir in copies:
+                if not is_dir:
+                    if dest == rel and (ROOT / src).is_file():
+                        return True
+                    continue
+                dest_dir = dest.rstrip("/") + "/"
+                if not rel.startswith(dest_dir):
+                    continue
+                name = rel[len(dest_dir):]
+                src_path = src[:-2] if src.endswith("/.") else src
+                if "*" in src_path:
+                    if any(m.relative_to(ROOT).as_posix() == f"{Path(src_path).parent.as_posix()}/{name}" for m in ROOT.glob(src_path)):
+                        return True
+                elif (ROOT / src_path / name).is_file():
+                    return True
+            return False
+
+        html = (ROOT / "docs" / "site" / "index.html").read_text(encoding="utf-8")
+        links = sorted(set(re.findall(r'href="\./([^"#?]+)', html)))
+        self.assertTrue(links)
+        missing = [link for link in links if not published(link)]
+        self.assertEqual(missing, [], "portal links that 404 on GitHub Pages (not copied by pages.yml)")
 
     def test_github_actions_workflows_hardened(self) -> None:
         expected_workflows = {

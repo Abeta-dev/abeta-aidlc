@@ -24,9 +24,12 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import json
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -77,9 +80,35 @@ def fetch_repo_bytes(
         if mode == "local":
             raise FileNotFoundError(f"Missing local file: {candidate}")
     raw_url = f"https://raw.githubusercontent.com/{repo_entry['repo']}/main/{rel_path}"
-    req = urllib.request.Request(raw_url, headers={"User-Agent": "abeta-aidlc-harness/0.6.11"})
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        return resp.read()
+    return _fetch_with_retry(raw_url)
+
+
+# Transient raw.githubusercontent.com failures (for example "503 Backend.max_conn
+# reached") failed cross-repo CI gates on unrelated PRs (go-libs Dec 25,
+# go-app-kit#103 Dec 28). Retry 5xx, 429 and network errors with backoff; 404 and
+# other 4xx responses are real answers and are raised at once.
+RETRY_ATTEMPTS = 4
+RETRY_BASE_DELAY_SECONDS = 1.0
+
+
+def _fetch_with_retry(url: str, sleep: Any = time.sleep) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": "abeta-aidlc-harness/0.6.11"})
+    for attempt in range(1, RETRY_ATTEMPTS + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                return resp.read()
+        except urllib.error.HTTPError as exc:
+            if attempt == RETRY_ATTEMPTS or not (exc.code == 429 or exc.code >= 500):
+                raise
+        except (urllib.error.URLError, TimeoutError, http.client.HTTPException, ConnectionError):
+            # URLError covers failures while connecting; a read timeout,
+            # dropped connection or truncated body during resp.read() raises
+            # TimeoutError, http.client.HTTPException (RemoteDisconnected,
+            # IncompleteRead) or ConnectionError instead.
+            if attempt == RETRY_ATTEMPTS:
+                raise
+        sleep(RETRY_BASE_DELAY_SECONDS * (2 ** (attempt - 1)))
+    raise AssertionError("unreachable")
 
 
 def fetch_repo_file(
