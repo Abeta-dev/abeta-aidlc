@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "hub_repo": "Abeta-dev/abeta-aidlc",
-  "hub_version": "v0.6.12",
+  "hub_version": "v0.6.13",
   "grounding_order": [
     "AGENTS.md",
     "Architecture Docs (docs/ARCHITECTURE.md or docs/architecture.md)",
@@ -35,13 +35,13 @@
   ],
   "stats": {
     "repositories": 8,
-    "total_symbols": 7123,
+    "total_symbols": 7139,
     "total_skills": 60,
     "hub_skills": 11,
     "supported_ides": 8,
     "wire_contracts": 5,
     "cross_repo_bridges": 6,
-    "rag_chunks": 213,
+    "rag_chunks": 215,
     "graph_nodes": 73,
     "graph_edges": 81
   },
@@ -49,11 +49,11 @@
     {
       "id": "go-libs",
       "repo": "Abeta-dev/go-libs",
-      "version": "v0.25.0",
+      "version": "v0.26.0",
       "stack": "go",
       "layer": "foundation-go",
       "module": "github.com/abeta-dev/go-libs",
-      "symbols_indexed": 2030,
+      "symbols_indexed": 2034,
       "packages_indexed": 70,
       "skills_count": 5,
       "pages_url": "https://abeta-dev.github.io/go-libs/"
@@ -61,7 +61,7 @@
     {
       "id": "go-fintech-india",
       "repo": "Abeta-dev/go-fintech-india",
-      "version": "v0.17.0",
+      "version": "v0.18.0",
       "stack": "go",
       "layer": "domain-go",
       "module": "github.com/abeta-dev/go-fintech-india",
@@ -73,7 +73,7 @@
     {
       "id": "go-app-kit",
       "repo": "Abeta-dev/go-app-kit",
-      "version": "v0.28.0",
+      "version": "v0.29.0",
       "stack": "go",
       "layer": "application-go",
       "module": "github.com/abeta-dev/go-app-kit",
@@ -85,7 +85,7 @@
     {
       "id": "cloud-native-observability",
       "repo": "Abeta-dev/cloud-native-observability",
-      "version": "v0.7.2",
+      "version": "v0.8.0",
       "stack": "observability",
       "layer": "observability-infra",
       "module": "github.com/abeta-dev/cloud-native-observability",
@@ -97,12 +97,12 @@
     {
       "id": "sdui-bff",
       "repo": "Abeta-dev/sdui-bff",
-      "version": "v0.7.2",
+      "version": "v0.8.0",
       "stack": "go",
       "layer": "runtime-bff",
       "module": "github.com/abeta-dev/sdui-bff",
-      "symbols_indexed": 193,
-      "packages_indexed": 14,
+      "symbols_indexed": 199,
+      "packages_indexed": 16,
       "skills_count": 1,
       "pages_url": "https://github.com/Abeta-dev/sdui-bff"
     },
@@ -121,11 +121,11 @@
     {
       "id": "react-libs",
       "repo": "Abeta-dev/react-libs",
-      "version": "v0.42.0",
+      "version": "v0.43.0",
       "stack": "typescript-react",
       "layer": "web-frontend",
       "module": "@abeta.dev/react-libs",
-      "symbols_indexed": 1689,
+      "symbols_indexed": 1692,
       "packages_indexed": 36,
       "skills_count": 9,
       "pages_url": "https://abeta-dev.github.io/react-libs/"
@@ -133,11 +133,11 @@
     {
       "id": "kmp",
       "repo": "Abeta-dev/kmp",
-      "version": "v0.13.0",
+      "version": "v0.14.0",
       "stack": "kotlin-kmp",
       "layer": "native-multiplatform",
       "module": "io.github.abeta-dev:bom",
-      "symbols_indexed": 1495,
+      "symbols_indexed": 1498,
       "packages_indexed": 29,
       "skills_count": 7,
       "pages_url": "https://abeta-dev.github.io/kmp/"
@@ -148,11 +148,11 @@
       "id": "repo:go-libs",
       "kind": "repository",
       "label": "Abeta-dev/go-libs",
-      "version": "v0.25.0",
+      "version": "v0.26.0",
       "stack": "go",
       "layer": "foundation-go",
       "module": "github.com/abeta-dev/go-libs",
-      "symbol_count": 2030,
+      "symbol_count": 2034,
       "skills": [
         "go-libs",
         "go-libs-resilience",
@@ -216,7 +216,7 @@
       "id": "repo:go-fintech-india",
       "kind": "repository",
       "label": "Abeta-dev/go-fintech-india",
-      "version": "v0.17.0",
+      "version": "v0.18.0",
       "stack": "go",
       "layer": "domain-go",
       "module": "github.com/abeta-dev/go-fintech-india",
@@ -273,7 +273,7 @@
       "id": "repo:go-app-kit",
       "kind": "repository",
       "label": "Abeta-dev/go-app-kit",
-      "version": "v0.28.0",
+      "version": "v0.29.0",
       "stack": "go",
       "layer": "application-go",
       "module": "github.com/abeta-dev/go-app-kit",
@@ -437,7 +437,7 @@
       "id": "repo:cloud-native-observability",
       "kind": "repository",
       "label": "Abeta-dev/cloud-native-observability",
-      "version": "v0.7.2",
+      "version": "v0.8.0",
       "stack": "observability",
       "layer": "observability-infra",
       "module": "github.com/abeta-dev/cloud-native-observability",
@@ -489,11 +489,11 @@
       "id": "repo:sdui-bff",
       "kind": "repository",
       "label": "Abeta-dev/sdui-bff",
-      "version": "v0.7.2",
+      "version": "v0.8.0",
       "stack": "go",
       "layer": "runtime-bff",
       "module": "github.com/abeta-dev/sdui-bff",
-      "symbol_count": 193,
+      "symbol_count": 199,
       "skills": [
         "abeta-sdui-bff"
       ],
@@ -546,11 +546,11 @@
       "id": "repo:react-libs",
       "kind": "repository",
       "label": "Abeta-dev/react-libs",
-      "version": "v0.42.0",
+      "version": "v0.43.0",
       "stack": "typescript-react",
       "layer": "web-frontend",
       "module": "@abeta.dev/react-libs",
-      "symbol_count": 1689,
+      "symbol_count": 1692,
       "skills": [
         "react-libs",
         "react-libs-core",
@@ -637,11 +637,11 @@
       "id": "repo:kmp",
       "kind": "repository",
       "label": "Abeta-dev/kmp",
-      "version": "v0.13.0",
+      "version": "v0.14.0",
       "stack": "kotlin-kmp",
       "layer": "native-multiplatform",
       "module": "io.github.abeta-dev:bom",
-      "symbol_count": 1495,
+      "symbol_count": 1498,
       "skills": [
         "abeta-kmp-kit",
         "abeta-kmp-architecture",
@@ -2392,8 +2392,8 @@
       "package": "cache",
       "name": "*TypedCache.Close",
       "file": "cache/cache.go",
-      "line": 459,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L459"
+      "line": 464,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L464"
     },
     {
       "id": "go-libs:cache:*TypedCache.Delete",
@@ -2401,8 +2401,8 @@
       "package": "cache",
       "name": "*TypedCache.Delete",
       "file": "cache/cache.go",
-      "line": 649,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L649"
+      "line": 654,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L654"
     },
     {
       "id": "go-libs:cache:*TypedCache.DeletePrefix",
@@ -2419,8 +2419,8 @@
       "package": "cache",
       "name": "*TypedCache.Get",
       "file": "cache/cache.go",
-      "line": 546,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L546"
+      "line": 551,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L551"
     },
     {
       "id": "go-libs:cache:*TypedCache.GetOrFetch",
@@ -2428,8 +2428,8 @@
       "package": "cache",
       "name": "*TypedCache.GetOrFetch",
       "file": "cache/cache.go",
-      "line": 540,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L540"
+      "line": 545,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L545"
     },
     {
       "id": "go-libs:cache:*TypedCache.GetOrFetchSWR",
@@ -2482,8 +2482,8 @@
       "package": "cache",
       "name": "*TypedCache.Len",
       "file": "cache/cache.go",
-      "line": 630,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L630"
+      "line": 635,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L635"
     },
     {
       "id": "go-libs:cache:*TypedCache.Set",
@@ -2491,8 +2491,8 @@
       "package": "cache",
       "name": "*TypedCache.Set",
       "file": "cache/cache.go",
-      "line": 592,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L592"
+      "line": 597,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L597"
     },
     {
       "id": "go-libs:cache:*TypedCache.SetWithTags",
@@ -2698,8 +2698,8 @@
       "package": "cache",
       "name": "Cache",
       "file": "cache/cache.go",
-      "line": 139,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L139"
+      "line": 144,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L144"
     },
     {
       "id": "go-libs:cache:DefaultCapacity",
@@ -2716,8 +2716,8 @@
       "package": "cache",
       "name": "EvictionFIFO",
       "file": "cache/cache.go",
-      "line": 64,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L64"
+      "line": 69,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L69"
     },
     {
       "id": "go-libs:cache:EvictionLFU",
@@ -2725,8 +2725,8 @@
       "package": "cache",
       "name": "EvictionLFU",
       "file": "cache/cache.go",
-      "line": 62,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L62"
+      "line": 67,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L67"
     },
     {
       "id": "go-libs:cache:EvictionLRU",
@@ -2734,8 +2734,8 @@
       "package": "cache",
       "name": "EvictionLRU",
       "file": "cache/cache.go",
-      "line": 60,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L60"
+      "line": 65,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L65"
     },
     {
       "id": "go-libs:cache:EvictionPolicy",
@@ -2752,8 +2752,8 @@
       "package": "cache",
       "name": "EvictionSampledLRU",
       "file": "cache/cache.go",
-      "line": 58,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L58"
+      "line": 63,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L63"
     },
     {
       "id": "go-libs:cache:FetchStatus",
@@ -2833,8 +2833,8 @@
       "package": "cache",
       "name": "MemoryCache",
       "file": "cache/cache.go",
-      "line": 469,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L469"
+      "line": 474,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L474"
     },
     {
       "id": "go-libs:cache:Metrics",
@@ -2851,8 +2851,8 @@
       "package": "cache",
       "name": "NewMemoryCache",
       "file": "cache/cache.go",
-      "line": 472,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L472"
+      "line": 477,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L477"
     },
     {
       "id": "go-libs:cache:NewTypedCache",
@@ -2860,8 +2860,8 @@
       "package": "cache",
       "name": "NewTypedCache",
       "file": "cache/cache.go",
-      "line": 240,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L240"
+      "line": 245,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L245"
     },
     {
       "id": "go-libs:cache:Option",
@@ -2869,8 +2869,8 @@
       "package": "cache",
       "name": "Option",
       "file": "cache/cache.go",
-      "line": 76,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L76"
+      "line": 81,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L81"
     },
     {
       "id": "go-libs:cache:TypedCache",
@@ -2878,8 +2878,8 @@
       "package": "cache",
       "name": "TypedCache",
       "file": "cache/cache.go",
-      "line": 153,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L153"
+      "line": 158,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L158"
     },
     {
       "id": "go-libs:cache:WithCapacity",
@@ -2887,8 +2887,8 @@
       "package": "cache",
       "name": "WithCapacity",
       "file": "cache/cache.go",
-      "line": 110,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L110"
+      "line": 115,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L115"
     },
     {
       "id": "go-libs:cache:WithClock",
@@ -2896,8 +2896,8 @@
       "package": "cache",
       "name": "WithClock",
       "file": "cache/cache.go",
-      "line": 80,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L80"
+      "line": 85,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L85"
     },
     {
       "id": "go-libs:cache:WithEvictionInterval",
@@ -2905,8 +2905,8 @@
       "package": "cache",
       "name": "WithEvictionInterval",
       "file": "cache/cache.go",
-      "line": 97,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L97"
+      "line": 102,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L102"
     },
     {
       "id": "go-libs:cache:WithEvictionPolicy",
@@ -2914,8 +2914,8 @@
       "package": "cache",
       "name": "WithEvictionPolicy",
       "file": "cache/cache.go",
-      "line": 69,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L69"
+      "line": 74,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L74"
     },
     {
       "id": "go-libs:cache:WithMaxSWRConcurrency",
@@ -2923,8 +2923,8 @@
       "package": "cache",
       "name": "WithMaxSWRConcurrency",
       "file": "cache/cache.go",
-      "line": 119,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L119"
+      "line": 124,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L124"
     },
     {
       "id": "go-libs:cache:WithMetrics",
@@ -2932,8 +2932,8 @@
       "package": "cache",
       "name": "WithMetrics",
       "file": "cache/cache.go",
-      "line": 89,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L89"
+      "line": 94,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L94"
     },
     {
       "id": "go-libs:cache:WithSWRRefreshTimeout",
@@ -2941,8 +2941,8 @@
       "package": "cache",
       "name": "WithSWRRefreshTimeout",
       "file": "cache/cache.go",
-      "line": 130,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L130"
+      "line": 135,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/cache/cache.go#L135"
     },
     {
       "id": "go-libs:cacheepoch:*MemoryStore.BumpGlobal",
@@ -6019,8 +6019,8 @@
       "package": "fieldcrypto",
       "name": "*Keyring.BlindIndex",
       "file": "fieldcrypto/fieldcrypto.go",
-      "line": 471,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fieldcrypto/fieldcrypto.go#L471"
+      "line": 477,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fieldcrypto/fieldcrypto.go#L477"
     },
     {
       "id": "go-libs:fieldcrypto:*Keyring.Close",
@@ -6037,8 +6037,8 @@
       "package": "fieldcrypto",
       "name": "*Keyring.Decrypt",
       "file": "fieldcrypto/fieldcrypto.go",
-      "line": 433,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fieldcrypto/fieldcrypto.go#L433"
+      "line": 439,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fieldcrypto/fieldcrypto.go#L439"
     },
     {
       "id": "go-libs:fieldcrypto:*Keyring.DecryptWithAAD",
@@ -6046,8 +6046,8 @@
       "package": "fieldcrypto",
       "name": "*Keyring.DecryptWithAAD",
       "file": "fieldcrypto/fieldcrypto.go",
-      "line": 440,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fieldcrypto/fieldcrypto.go#L440"
+      "line": 446,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fieldcrypto/fieldcrypto.go#L446"
     },
     {
       "id": "go-libs:fieldcrypto:*Keyring.Encrypt",
@@ -6055,8 +6055,8 @@
       "package": "fieldcrypto",
       "name": "*Keyring.Encrypt",
       "file": "fieldcrypto/fieldcrypto.go",
-      "line": 401,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fieldcrypto/fieldcrypto.go#L401"
+      "line": 406,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fieldcrypto/fieldcrypto.go#L406"
     },
     {
       "id": "go-libs:fieldcrypto:*Keyring.EncryptWithAAD",
@@ -6064,8 +6064,8 @@
       "package": "fieldcrypto",
       "name": "*Keyring.EncryptWithAAD",
       "file": "fieldcrypto/fieldcrypto.go",
-      "line": 408,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fieldcrypto/fieldcrypto.go#L408"
+      "line": 413,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fieldcrypto/fieldcrypto.go#L413"
     },
     {
       "id": "go-libs:fieldcrypto:*Keyring.IsEncrypted",
@@ -6073,8 +6073,8 @@
       "package": "fieldcrypto",
       "name": "*Keyring.IsEncrypted",
       "file": "fieldcrypto/fieldcrypto.go",
-      "line": 509,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fieldcrypto/fieldcrypto.go#L509"
+      "line": 515,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fieldcrypto/fieldcrypto.go#L515"
     },
     {
       "id": "go-libs:fieldcrypto:*Keyring.VerifyBlindIndex",
@@ -6082,8 +6082,8 @@
       "package": "fieldcrypto",
       "name": "*Keyring.VerifyBlindIndex",
       "file": "fieldcrypto/fieldcrypto.go",
-      "line": 495,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fieldcrypto/fieldcrypto.go#L495"
+      "line": 501,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fieldcrypto/fieldcrypto.go#L501"
     },
     {
       "id": "go-libs:fieldcrypto:DefaultInfo",
@@ -6289,8 +6289,8 @@
       "package": "fileguard",
       "name": "*Verifier.Verify",
       "file": "fileguard/fileguard.go",
-      "line": 336,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L336"
+      "line": 343,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L343"
     },
     {
       "id": "go-libs:fileguard:DefaultMaxCompressionRatio",
@@ -6415,8 +6415,8 @@
       "package": "fileguard",
       "name": "New",
       "file": "fileguard/fileguard.go",
-      "line": 318,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L318"
+      "line": 325,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L325"
     },
     {
       "id": "go-libs:fileguard:Option",
@@ -6451,8 +6451,8 @@
       "package": "fileguard",
       "name": "Verifier",
       "file": "fileguard/fileguard.go",
-      "line": 313,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L313"
+      "line": 320,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L320"
     },
     {
       "id": "go-libs:fileguard:Verify",
@@ -6460,8 +6460,8 @@
       "package": "fileguard",
       "name": "Verify",
       "file": "fileguard/fileguard.go",
-      "line": 330,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L330"
+      "line": 337,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L337"
     },
     {
       "id": "go-libs:fileguard:WithAllowExternalOOXMLHyperlinks",
@@ -6469,8 +6469,8 @@
       "package": "fileguard",
       "name": "WithAllowExternalOOXMLHyperlinks",
       "file": "fileguard/fileguard.go",
-      "line": 271,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L271"
+      "line": 273,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L273"
     },
     {
       "id": "go-libs:fileguard:WithAllowLegacyOLE2",
@@ -6478,8 +6478,8 @@
       "package": "fileguard",
       "name": "WithAllowLegacyOLE2",
       "file": "fileguard/fileguard.go",
-      "line": 293,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L293"
+      "line": 295,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L295"
     },
     {
       "id": "go-libs:fileguard:WithAllowLegacySingleByteCSV",
@@ -6487,8 +6487,8 @@
       "package": "fileguard",
       "name": "WithAllowLegacySingleByteCSV",
       "file": "fileguard/fileguard.go",
-      "line": 281,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L281"
+      "line": 283,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L283"
     },
     {
       "id": "go-libs:fileguard:WithAllowMacros",
@@ -6496,8 +6496,8 @@
       "package": "fileguard",
       "name": "WithAllowMacros",
       "file": "fileguard/fileguard.go",
-      "line": 255,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L255"
+      "line": 257,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L257"
     },
     {
       "id": "go-libs:fileguard:WithAllowPDFActiveContent",
@@ -6505,8 +6505,8 @@
       "package": "fileguard",
       "name": "WithAllowPDFActiveContent",
       "file": "fileguard/fileguard.go",
-      "line": 306,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L306"
+      "line": 313,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L313"
     },
     {
       "id": "go-libs:fileguard:WithAllowedMIMEs",
@@ -6514,8 +6514,8 @@
       "package": "fileguard",
       "name": "WithAllowedMIMEs",
       "file": "fileguard/fileguard.go",
-      "line": 232,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L232"
+      "line": 234,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L234"
     },
     {
       "id": "go-libs:fileguard:WithImagePolyglotScanBytes",
@@ -6523,8 +6523,8 @@
       "package": "fileguard",
       "name": "WithImagePolyglotScanBytes",
       "file": "fileguard/fileguard.go",
-      "line": 190,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L190"
+      "line": 191,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L191"
     },
     {
       "id": "go-libs:fileguard:WithMaxCompressionRatio",
@@ -6532,8 +6532,8 @@
       "package": "fileguard",
       "name": "WithMaxCompressionRatio",
       "file": "fileguard/fileguard.go",
-      "line": 221,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L221"
+      "line": 223,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L223"
     },
     {
       "id": "go-libs:fileguard:WithMaxPayloadBytes",
@@ -6550,8 +6550,8 @@
       "package": "fileguard",
       "name": "WithMaxUncompressedBytes",
       "file": "fileguard/fileguard.go",
-      "line": 160,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L160"
+      "line": 161,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L161"
     },
     {
       "id": "go-libs:fileguard:WithMaxZipEntries",
@@ -6568,8 +6568,8 @@
       "package": "fileguard",
       "name": "WithMaxZipEntryBytes",
       "file": "fileguard/fileguard.go",
-      "line": 174,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L174"
+      "line": 175,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L175"
     },
     {
       "id": "go-libs:fileguard:WithRequireDeclaredMatch",
@@ -6577,8 +6577,8 @@
       "package": "fileguard",
       "name": "WithRequireDeclaredMatch",
       "file": "fileguard/fileguard.go",
-      "line": 247,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L247"
+      "line": 249,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L249"
     },
     {
       "id": "go-libs:fileguard:WithTextMarkupPrefixBytes",
@@ -6586,8 +6586,8 @@
       "package": "fileguard",
       "name": "WithTextMarkupPrefixBytes",
       "file": "fileguard/fileguard.go",
-      "line": 211,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L211"
+      "line": 212,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/fileguard/fileguard.go#L212"
     },
     {
       "id": "go-libs:forwardauth:*Handler.ClearCookie",
@@ -9016,8 +9016,8 @@
       "package": "httpmw",
       "name": "*MemoryIdempotencyStore.Lock",
       "file": "httpmw/idempotency.go",
-      "line": 119,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L119"
+      "line": 135,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L135"
     },
     {
       "id": "go-libs:httpmw:*MemoryIdempotencyStore.Save",
@@ -9025,8 +9025,8 @@
       "package": "httpmw",
       "name": "*MemoryIdempotencyStore.Save",
       "file": "httpmw/idempotency.go",
-      "line": 136,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L136"
+      "line": 152,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L152"
     },
     {
       "id": "go-libs:httpmw:*MemoryIdempotencyStore.Unlock",
@@ -9034,8 +9034,8 @@
       "package": "httpmw",
       "name": "*MemoryIdempotencyStore.Unlock",
       "file": "httpmw/idempotency.go",
-      "line": 155,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L155"
+      "line": 160,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L160"
     },
     {
       "id": "go-libs:httpmw:*MetricsTracker.FinishRequest",
@@ -9232,8 +9232,8 @@
       "package": "httpmw",
       "name": "DefaultIdempotencyHeader",
       "file": "httpmw/idempotency.go",
-      "line": 19,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L19"
+      "line": 17,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L17"
     },
     {
       "id": "go-libs:httpmw:DefaultMetrics",
@@ -9340,8 +9340,8 @@
       "package": "httpmw",
       "name": "Idempotency",
       "file": "httpmw/idempotency.go",
-      "line": 304,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L304"
+      "line": 281,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L281"
     },
     {
       "id": "go-libs:httpmw:IdempotencyOption",
@@ -9349,8 +9349,8 @@
       "package": "httpmw",
       "name": "IdempotencyOption",
       "file": "httpmw/idempotency.go",
-      "line": 210,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L210"
+      "line": 187,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L187"
     },
     {
       "id": "go-libs:httpmw:IdempotencyRecord",
@@ -9358,8 +9358,8 @@
       "package": "httpmw",
       "name": "IdempotencyRecord",
       "file": "httpmw/idempotency.go",
-      "line": 40,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L40"
+      "line": 36,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L36"
     },
     {
       "id": "go-libs:httpmw:IdempotencyResponse",
@@ -9367,8 +9367,8 @@
       "package": "httpmw",
       "name": "IdempotencyResponse",
       "file": "httpmw/idempotency.go",
-      "line": 33,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L33"
+      "line": 29,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L29"
     },
     {
       "id": "go-libs:httpmw:IdempotencyStatus",
@@ -9376,8 +9376,8 @@
       "package": "httpmw",
       "name": "IdempotencyStatus",
       "file": "httpmw/idempotency.go",
-      "line": 24,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L24"
+      "line": 20,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L20"
     },
     {
       "id": "go-libs:httpmw:IdempotencyStatusCompleted",
@@ -9385,8 +9385,8 @@
       "package": "httpmw",
       "name": "IdempotencyStatusCompleted",
       "file": "httpmw/idempotency.go",
-      "line": 29,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L29"
+      "line": 25,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L25"
     },
     {
       "id": "go-libs:httpmw:IdempotencyStatusInProgress",
@@ -9394,8 +9394,8 @@
       "package": "httpmw",
       "name": "IdempotencyStatusInProgress",
       "file": "httpmw/idempotency.go",
-      "line": 28,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L28"
+      "line": 24,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L24"
     },
     {
       "id": "go-libs:httpmw:IdempotencyStore",
@@ -9403,8 +9403,8 @@
       "package": "httpmw",
       "name": "IdempotencyStore",
       "file": "httpmw/idempotency.go",
-      "line": 47,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L47"
+      "line": 43,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L43"
     },
     {
       "id": "go-libs:httpmw:ImpersonationGuard",
@@ -9506,13 +9506,22 @@
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/httpmw.go#L119"
     },
     {
+      "id": "go-libs:httpmw:MemoryIdempotencyOption",
+      "repo": "go-libs",
+      "package": "httpmw",
+      "name": "MemoryIdempotencyOption",
+      "file": "httpmw/idempotency.go",
+      "line": 73,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L73"
+    },
+    {
       "id": "go-libs:httpmw:MemoryIdempotencyStore",
       "repo": "go-libs",
       "package": "httpmw",
       "name": "MemoryIdempotencyStore",
       "file": "httpmw/idempotency.go",
-      "line": 56,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L56"
+      "line": 62,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L62"
     },
     {
       "id": "go-libs:httpmw:MetricsEndpoint",
@@ -9574,8 +9583,8 @@
       "package": "httpmw",
       "name": "NewMemoryIdempotencyStore",
       "file": "httpmw/idempotency.go",
-      "line": 65,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L65"
+      "line": 98,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L98"
     },
     {
       "id": "go-libs:httpmw:NewMetricsTracker",
@@ -9835,8 +9844,8 @@
       "package": "httpmw",
       "name": "WithIdempotencyEnforceHeader",
       "file": "httpmw/idempotency.go",
-      "line": 223,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L223"
+      "line": 200,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L200"
     },
     {
       "id": "go-libs:httpmw:WithIdempotencyErrorWriter",
@@ -9844,8 +9853,8 @@
       "package": "httpmw",
       "name": "WithIdempotencyErrorWriter",
       "file": "httpmw/idempotency.go",
-      "line": 286,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L286"
+      "line": 263,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L263"
     },
     {
       "id": "go-libs:httpmw:WithIdempotencyHeaderName",
@@ -9853,8 +9862,8 @@
       "package": "httpmw",
       "name": "WithIdempotencyHeaderName",
       "file": "httpmw/idempotency.go",
-      "line": 213,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L213"
+      "line": 190,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L190"
     },
     {
       "id": "go-libs:httpmw:WithIdempotencyIgnoredMethods",
@@ -9862,8 +9871,8 @@
       "package": "httpmw",
       "name": "WithIdempotencyIgnoredMethods",
       "file": "httpmw/idempotency.go",
-      "line": 230,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L230"
+      "line": 207,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L207"
     },
     {
       "id": "go-libs:httpmw:WithIdempotencyKeyScope",
@@ -9871,8 +9880,8 @@
       "package": "httpmw",
       "name": "WithIdempotencyKeyScope",
       "file": "httpmw/idempotency.go",
-      "line": 253,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L253"
+      "line": 230,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L230"
     },
     {
       "id": "go-libs:httpmw:WithIdempotencyMaxFingerprintBytes",
@@ -9880,8 +9889,8 @@
       "package": "httpmw",
       "name": "WithIdempotencyMaxFingerprintBytes",
       "file": "httpmw/idempotency.go",
-      "line": 275,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L275"
+      "line": 252,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L252"
     },
     {
       "id": "go-libs:httpmw:WithIdempotencyMaxResponseBytes",
@@ -9889,8 +9898,8 @@
       "package": "httpmw",
       "name": "WithIdempotencyMaxResponseBytes",
       "file": "httpmw/idempotency.go",
-      "line": 263,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L263"
+      "line": 240,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L240"
     },
     {
       "id": "go-libs:httpmw:WithIdempotencyStatusCodeMatcher",
@@ -9898,8 +9907,8 @@
       "package": "httpmw",
       "name": "WithIdempotencyStatusCodeMatcher",
       "file": "httpmw/idempotency.go",
-      "line": 243,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L243"
+      "line": 220,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L220"
     },
     {
       "id": "go-libs:httpmw:WithLogger",
@@ -9954,6 +9963,24 @@
       "file": "httpmw/tenant.go",
       "line": 78,
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/tenant.go#L78"
+    },
+    {
+      "id": "go-libs:httpmw:WithMemoryIdempotencyLockTTL",
+      "repo": "go-libs",
+      "package": "httpmw",
+      "name": "WithMemoryIdempotencyLockTTL",
+      "file": "httpmw/idempotency.go",
+      "line": 78,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L78"
+    },
+    {
+      "id": "go-libs:httpmw:WithMemoryIdempotencyResponseTTL",
+      "repo": "go-libs",
+      "package": "httpmw",
+      "name": "WithMemoryIdempotencyResponseTTL",
+      "file": "httpmw/idempotency.go",
+      "line": 88,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L88"
     },
     {
       "id": "go-libs:httpmw:WithMetricsRouteResolver",
@@ -10132,8 +10159,8 @@
       "package": "httpmw",
       "name": "idempotencyStoreAdapter.Delete",
       "file": "httpmw/idempotency.go",
-      "line": 381,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L381"
+      "line": 358,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L358"
     },
     {
       "id": "go-libs:httpmw:idempotencyStoreAdapter.Lock",
@@ -10141,8 +10168,8 @@
       "package": "httpmw",
       "name": "idempotencyStoreAdapter.Lock",
       "file": "httpmw/idempotency.go",
-      "line": 353,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L353"
+      "line": 330,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L330"
     },
     {
       "id": "go-libs:httpmw:idempotencyStoreAdapter.Save",
@@ -10150,8 +10177,8 @@
       "package": "httpmw",
       "name": "idempotencyStoreAdapter.Save",
       "file": "httpmw/idempotency.go",
-      "line": 369,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L369"
+      "line": 346,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L346"
     },
     {
       "id": "go-libs:httpmw:idempotencyStoreAdapter.Unlock",
@@ -10159,8 +10186,8 @@
       "package": "httpmw",
       "name": "idempotencyStoreAdapter.Unlock",
       "file": "httpmw/idempotency.go",
-      "line": 377,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L377"
+      "line": 354,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/httpmw/idempotency.go#L354"
     },
     {
       "id": "go-libs:httputil:APIError",
@@ -10501,8 +10528,8 @@
       "package": "idempotency",
       "name": "*MemoryStore.Delete",
       "file": "idempotency/memory.go",
-      "line": 192,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L192"
+      "line": 204,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L204"
     },
     {
       "id": "go-libs:idempotency:*MemoryStore.EvictExpired",
@@ -10510,8 +10537,8 @@
       "package": "idempotency",
       "name": "*MemoryStore.EvictExpired",
       "file": "idempotency/memory.go",
-      "line": 215,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L215"
+      "line": 227,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L227"
     },
     {
       "id": "go-libs:idempotency:*MemoryStore.Len",
@@ -10519,8 +10546,8 @@
       "package": "idempotency",
       "name": "*MemoryStore.Len",
       "file": "idempotency/memory.go",
-      "line": 207,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L207"
+      "line": 219,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L219"
     },
     {
       "id": "go-libs:idempotency:*MemoryStore.Lock",
@@ -10528,8 +10555,8 @@
       "package": "idempotency",
       "name": "*MemoryStore.Lock",
       "file": "idempotency/memory.go",
-      "line": 85,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L85"
+      "line": 97,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L97"
     },
     {
       "id": "go-libs:idempotency:*MemoryStore.Save",
@@ -10537,8 +10564,8 @@
       "package": "idempotency",
       "name": "*MemoryStore.Save",
       "file": "idempotency/memory.go",
-      "line": 139,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L139"
+      "line": 151,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L151"
     },
     {
       "id": "go-libs:idempotency:*MemoryStore.Unlock",
@@ -10546,8 +10573,8 @@
       "package": "idempotency",
       "name": "*MemoryStore.Unlock",
       "file": "idempotency/memory.go",
-      "line": 177,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L177"
+      "line": 189,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L189"
     },
     {
       "id": "go-libs:idempotency:*responseRecorder.Flush",
@@ -10753,8 +10780,8 @@
       "package": "idempotency",
       "name": "NewMemoryStore",
       "file": "idempotency/memory.go",
-      "line": 67,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L67"
+      "line": 78,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L78"
     },
     {
       "id": "go-libs:idempotency:Option",
@@ -10762,8 +10789,8 @@
       "package": "idempotency",
       "name": "Option",
       "file": "idempotency/memory.go",
-      "line": 34,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L34"
+      "line": 35,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L35"
     },
     {
       "id": "go-libs:idempotency:Record",
@@ -10820,6 +10847,15 @@
       "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/store.go#L40"
     },
     {
+      "id": "go-libs:idempotency:WithClock",
+      "repo": "go-libs",
+      "package": "idempotency",
+      "name": "WithClock",
+      "file": "idempotency/memory.go",
+      "line": 64,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L64"
+    },
+    {
       "id": "go-libs:idempotency:WithEnforceHeader",
       "repo": "go-libs",
       "package": "idempotency",
@@ -10870,8 +10906,8 @@
       "package": "idempotency",
       "name": "WithLockTTL",
       "file": "idempotency/memory.go",
-      "line": 38,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L38"
+      "line": 39,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L39"
     },
     {
       "id": "go-libs:idempotency:WithMaxEntries",
@@ -10879,8 +10915,8 @@
       "package": "idempotency",
       "name": "WithMaxEntries",
       "file": "idempotency/memory.go",
-      "line": 55,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L55"
+      "line": 56,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L56"
     },
     {
       "id": "go-libs:idempotency:WithMaxFingerprintBytes",
@@ -10906,8 +10942,8 @@
       "package": "idempotency",
       "name": "WithResponseTTL",
       "file": "idempotency/memory.go",
-      "line": 46,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L46"
+      "line": 47,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/idempotency/memory.go#L47"
     },
     {
       "id": "go-libs:idempotency:WithStatusCodeMatcher",
@@ -12499,8 +12535,8 @@
       "package": "oauthstate",
       "name": "*MemoryStateStore.Consume",
       "file": "oauthstate/store.go",
-      "line": 224,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L224"
+      "line": 226,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L226"
     },
     {
       "id": "go-libs:oauthstate:*MemoryStateStore.Len",
@@ -12508,8 +12544,8 @@
       "package": "oauthstate",
       "name": "*MemoryStateStore.Len",
       "file": "oauthstate/store.go",
-      "line": 258,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L258"
+      "line": 260,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L260"
     },
     {
       "id": "go-libs:oauthstate:*MemoryStateStore.Save",
@@ -12517,8 +12553,8 @@
       "package": "oauthstate",
       "name": "*MemoryStateStore.Save",
       "file": "oauthstate/store.go",
-      "line": 174,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L174"
+      "line": 176,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L176"
     },
     {
       "id": "go-libs:oauthstate:*SealedStore.Consume",
@@ -12526,8 +12562,8 @@
       "package": "oauthstate",
       "name": "*SealedStore.Consume",
       "file": "oauthstate/store.go",
-      "line": 393,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L393"
+      "line": 395,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L395"
     },
     {
       "id": "go-libs:oauthstate:*SealedStore.Issue",
@@ -12535,8 +12571,8 @@
       "package": "oauthstate",
       "name": "*SealedStore.Issue",
       "file": "oauthstate/store.go",
-      "line": 355,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L355"
+      "line": 357,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L357"
     },
     {
       "id": "go-libs:oauthstate:*Sealer.Open",
@@ -12841,8 +12877,8 @@
       "package": "oauthstate",
       "name": "MemoryStateStore",
       "file": "oauthstate/store.go",
-      "line": 121,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L121"
+      "line": 123,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L123"
     },
     {
       "id": "go-libs:oauthstate:MinStateBytes",
@@ -12859,8 +12895,8 @@
       "package": "oauthstate",
       "name": "NewMemoryStateStore",
       "file": "oauthstate/store.go",
-      "line": 135,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L135"
+      "line": 137,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L137"
     },
     {
       "id": "go-libs:oauthstate:NewSealedStore",
@@ -12868,8 +12904,8 @@
       "package": "oauthstate",
       "name": "NewSealedStore",
       "file": "oauthstate/store.go",
-      "line": 326,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L326"
+      "line": 328,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L328"
     },
     {
       "id": "go-libs:oauthstate:NewSealer",
@@ -12922,8 +12958,8 @@
       "package": "oauthstate",
       "name": "SealedStore",
       "file": "oauthstate/store.go",
-      "line": 318,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L318"
+      "line": 320,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L320"
     },
     {
       "id": "go-libs:oauthstate:SealedStoreOption",
@@ -12931,8 +12967,8 @@
       "package": "oauthstate",
       "name": "SealedStoreOption",
       "file": "oauthstate/store.go",
-      "line": 295,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L295"
+      "line": 297,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L297"
     },
     {
       "id": "go-libs:oauthstate:Sealer",
@@ -13021,8 +13057,8 @@
       "package": "oauthstate",
       "name": "WithStateBytes",
       "file": "oauthstate/store.go",
-      "line": 299,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L299"
+      "line": 301,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L301"
     },
     {
       "id": "go-libs:oauthstate:WithStateRandReader",
@@ -13030,8 +13066,8 @@
       "package": "oauthstate",
       "name": "WithStateRandReader",
       "file": "oauthstate/store.go",
-      "line": 307,
-      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L307"
+      "line": 309,
+      "url": "https://github.com/Abeta-dev/go-libs/blob/main/oauthstate/store.go#L309"
     },
     {
       "id": "go-libs:oauthstate:WithStoreClock",
@@ -33469,8 +33505,8 @@
       "package": "internal/domain",
       "name": "ActionExecuteRequest",
       "file": "internal/domain/models.go",
-      "line": 55,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L55"
+      "line": 60,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L60"
     },
     {
       "id": "sdui-bff:internal/domain:ActionExecutor",
@@ -33487,8 +33523,8 @@
       "package": "internal/domain",
       "name": "ActionResult",
       "file": "internal/domain/models.go",
-      "line": 63,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L63"
+      "line": 68,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L68"
     },
     {
       "id": "sdui-bff:internal/domain:AnalyticsService",
@@ -33514,8 +33550,8 @@
       "package": "internal/domain",
       "name": "AppDescriptor",
       "file": "internal/domain/models.go",
-      "line": 21,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L21"
+      "line": 26,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L26"
     },
     {
       "id": "sdui-bff:internal/domain:BookingRequest",
@@ -33523,8 +33559,8 @@
       "package": "internal/domain",
       "name": "BookingRequest",
       "file": "internal/domain/models.go",
-      "line": 83,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L83"
+      "line": 174,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L174"
     },
     {
       "id": "sdui-bff:internal/domain:CardControlRequest",
@@ -33532,8 +33568,8 @@
       "package": "internal/domain",
       "name": "CardControlRequest",
       "file": "internal/domain/models.go",
-      "line": 149,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L149"
+      "line": 240,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L240"
     },
     {
       "id": "sdui-bff:internal/domain:DefaultPushCategories",
@@ -33550,8 +33586,8 @@
       "package": "internal/domain",
       "name": "ExpressOrderRequest",
       "file": "internal/domain/models.go",
-      "line": 71,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L71"
+      "line": 76,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L76"
     },
     {
       "id": "sdui-bff:internal/domain:LayoutEngineClient",
@@ -33561,6 +33597,15 @@
       "file": "internal/domain/ports.go",
       "line": 21,
       "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/ports.go#L21"
+    },
+    {
+      "id": "sdui-bff:internal/domain:LineTotals",
+      "repo": "sdui-bff",
+      "package": "internal/domain",
+      "name": "LineTotals",
+      "file": "internal/domain/models.go",
+      "line": 133,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L133"
     },
     {
       "id": "sdui-bff:internal/domain:MarkNotificationsReadRequest",
@@ -33712,8 +33757,8 @@
       "package": "internal/domain",
       "name": "RFQRecord",
       "file": "internal/domain/models.go",
-      "line": 124,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L124"
+      "line": 215,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L215"
     },
     {
       "id": "sdui-bff:internal/domain:RFQRequest",
@@ -33721,8 +33766,8 @@
       "package": "internal/domain",
       "name": "RFQRequest",
       "file": "internal/domain/models.go",
-      "line": 111,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L111"
+      "line": 202,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L202"
     },
     {
       "id": "sdui-bff:internal/domain:RegisterPushDeviceRequest",
@@ -33748,8 +33793,8 @@
       "package": "internal/domain",
       "name": "ScreenRequest",
       "file": "internal/domain/models.go",
-      "line": 41,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L41"
+      "line": 46,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L46"
     },
     {
       "id": "sdui-bff:internal/domain:ScreenSummary",
@@ -33757,8 +33802,8 @@
       "package": "internal/domain",
       "name": "ScreenSummary",
       "file": "internal/domain/models.go",
-      "line": 33,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L33"
+      "line": 38,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L38"
     },
     {
       "id": "sdui-bff:internal/domain:SendNotificationRequest",
@@ -33775,8 +33820,17 @@
       "package": "internal/domain",
       "name": "SparkMatch",
       "file": "internal/domain/models.go",
-      "line": 100,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L100"
+      "line": 191,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L191"
+    },
+    {
+      "id": "sdui-bff:internal/domain:Summary",
+      "repo": "sdui-bff",
+      "package": "internal/domain",
+      "name": "Summary",
+      "file": "internal/domain/models.go",
+      "line": 158,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L158"
     },
     {
       "id": "sdui-bff:internal/domain:SwipeRequest",
@@ -33784,8 +33838,8 @@
       "package": "internal/domain",
       "name": "SwipeRequest",
       "file": "internal/domain/models.go",
-      "line": 93,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L93"
+      "line": 184,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L184"
     },
     {
       "id": "sdui-bff:internal/domain:TransferRecord",
@@ -33793,8 +33847,8 @@
       "package": "internal/domain",
       "name": "TransferRecord",
       "file": "internal/domain/models.go",
-      "line": 158,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L158"
+      "line": 249,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L249"
     },
     {
       "id": "sdui-bff:internal/domain:TransferRequest",
@@ -33802,8 +33856,8 @@
       "package": "internal/domain",
       "name": "TransferRequest",
       "file": "internal/domain/models.go",
-      "line": 136,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L136"
+      "line": 227,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L227"
     },
     {
       "id": "sdui-bff:internal/domain:UpdatePushPreferencesRequest",
@@ -33813,6 +33867,15 @@
       "file": "internal/domain/push.go",
       "line": 104,
       "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/push.go#L104"
+    },
+    {
+      "id": "sdui-bff:internal/domain:ValidateQuantities",
+      "repo": "sdui-bff",
+      "package": "internal/domain",
+      "name": "ValidateQuantities",
+      "file": "internal/domain/models.go",
+      "line": 108,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/domain/models.go#L108"
     },
     {
       "id": "sdui-bff:internal/domain:VerticalModule",
@@ -33856,8 +33919,8 @@
       "package": "internal/handler",
       "name": "Dependencies",
       "file": "internal/handler/router.go",
-      "line": 33,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/handler/router.go#L33"
+      "line": 36,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/handler/router.go#L36"
     },
     {
       "id": "sdui-bff:internal/handler:ETagMiddleware",
@@ -33865,8 +33928,8 @@
       "package": "internal/handler",
       "name": "ETagMiddleware",
       "file": "internal/handler/middleware.go",
-      "line": 23,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/handler/middleware.go#L23"
+      "line": 25,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/handler/middleware.go#L25"
     },
     {
       "id": "sdui-bff:internal/handler:NewRouter",
@@ -33874,8 +33937,8 @@
       "package": "internal/handler",
       "name": "NewRouter",
       "file": "internal/handler/router.go",
-      "line": 59,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/handler/router.go#L59"
+      "line": 72,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/handler/router.go#L72"
     },
     {
       "id": "sdui-bff:internal/infra/analyticsstore:DefaultRingCapacity",
@@ -34684,8 +34747,8 @@
       "package": "internal/verticals/bites",
       "name": "CanHandleScreen",
       "file": "internal/verticals/bites/bites.go",
-      "line": 100,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/bites/bites.go#L100"
+      "line": 102,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/bites/bites.go#L102"
     },
     {
       "id": "sdui-bff:internal/verticals/bites:Descriptor",
@@ -34693,8 +34756,8 @@
       "package": "internal/verticals/bites",
       "name": "Descriptor",
       "file": "internal/verticals/bites/bites.go",
-      "line": 62,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/bites/bites.go#L62"
+      "line": 64,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/bites/bites.go#L64"
     },
     {
       "id": "sdui-bff:internal/verticals/bites:Module",
@@ -34702,8 +34765,8 @@
       "package": "internal/verticals/bites",
       "name": "Module",
       "file": "internal/verticals/bites/bites.go",
-      "line": 44,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/bites/bites.go#L44"
+      "line": 45,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/bites/bites.go#L45"
     },
     {
       "id": "sdui-bff:internal/verticals/bites:New",
@@ -34711,8 +34774,8 @@
       "package": "internal/verticals/bites",
       "name": "New",
       "file": "internal/verticals/bites/bites.go",
-      "line": 53,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/bites/bites.go#L53"
+      "line": 55,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/bites/bites.go#L55"
     },
     {
       "id": "sdui-bff:internal/verticals/bites:PlaceFoodOrder",
@@ -34720,8 +34783,8 @@
       "package": "internal/verticals/bites",
       "name": "PlaceFoodOrder",
       "file": "internal/verticals/bites/bites.go",
-      "line": 122,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/bites/bites.go#L122"
+      "line": 124,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/bites/bites.go#L124"
     },
     {
       "id": "sdui-bff:internal/verticals/bites:RenderScreen",
@@ -34729,8 +34792,8 @@
       "package": "internal/verticals/bites",
       "name": "RenderScreen",
       "file": "internal/verticals/bites/bites.go",
-      "line": 105,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/bites/bites.go#L105"
+      "line": 107,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/bites/bites.go#L107"
     },
     {
       "id": "sdui-bff:internal/verticals/bites:Screens",
@@ -34738,8 +34801,8 @@
       "package": "internal/verticals/bites",
       "name": "Screens",
       "file": "internal/verticals/bites/bites.go",
-      "line": 76,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/bites/bites.go#L76"
+      "line": 78,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/bites/bites.go#L78"
     },
     {
       "id": "sdui-bff:internal/verticals/fresh:CanHandleScreen",
@@ -34747,8 +34810,8 @@
       "package": "internal/verticals/fresh",
       "name": "CanHandleScreen",
       "file": "internal/verticals/fresh/fresh.go",
-      "line": 88,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/fresh/fresh.go#L88"
+      "line": 96,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/fresh/fresh.go#L96"
     },
     {
       "id": "sdui-bff:internal/verticals/fresh:Descriptor",
@@ -34756,8 +34819,8 @@
       "package": "internal/verticals/fresh",
       "name": "Descriptor",
       "file": "internal/verticals/fresh/fresh.go",
-      "line": 56,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/fresh/fresh.go#L56"
+      "line": 64,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/fresh/fresh.go#L64"
     },
     {
       "id": "sdui-bff:internal/verticals/fresh:Module",
@@ -34765,8 +34828,8 @@
       "package": "internal/verticals/fresh",
       "name": "Module",
       "file": "internal/verticals/fresh/fresh.go",
-      "line": 39,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/fresh/fresh.go#L39"
+      "line": 40,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/fresh/fresh.go#L40"
     },
     {
       "id": "sdui-bff:internal/verticals/fresh:New",
@@ -34774,8 +34837,8 @@
       "package": "internal/verticals/fresh",
       "name": "New",
       "file": "internal/verticals/fresh/fresh.go",
-      "line": 48,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/fresh/fresh.go#L48"
+      "line": 50,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/fresh/fresh.go#L50"
     },
     {
       "id": "sdui-bff:internal/verticals/fresh:OrderCount",
@@ -34783,8 +34846,8 @@
       "package": "internal/verticals/fresh",
       "name": "OrderCount",
       "file": "internal/verticals/fresh/fresh.go",
-      "line": 283,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/fresh/fresh.go#L283"
+      "line": 290,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/fresh/fresh.go#L290"
     },
     {
       "id": "sdui-bff:internal/verticals/fresh:PlaceExpressOrder",
@@ -34792,8 +34855,8 @@
       "package": "internal/verticals/fresh",
       "name": "PlaceExpressOrder",
       "file": "internal/verticals/fresh/fresh.go",
-      "line": 224,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/fresh/fresh.go#L224"
+      "line": 232,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/fresh/fresh.go#L232"
     },
     {
       "id": "sdui-bff:internal/verticals/fresh:RenderScreen",
@@ -34801,8 +34864,8 @@
       "package": "internal/verticals/fresh",
       "name": "RenderScreen",
       "file": "internal/verticals/fresh/fresh.go",
-      "line": 93,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/fresh/fresh.go#L93"
+      "line": 101,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/fresh/fresh.go#L101"
     },
     {
       "id": "sdui-bff:internal/verticals/fresh:Screens",
@@ -34810,8 +34873,8 @@
       "package": "internal/verticals/fresh",
       "name": "Screens",
       "file": "internal/verticals/fresh/fresh.go",
-      "line": 70,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/fresh/fresh.go#L70"
+      "line": 78,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/fresh/fresh.go#L78"
     },
     {
       "id": "sdui-bff:internal/verticals/mart:CanHandleScreen",
@@ -34819,8 +34882,8 @@
       "package": "internal/verticals/mart",
       "name": "CanHandleScreen",
       "file": "internal/verticals/mart/mart.go",
-      "line": 87,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/mart/mart.go#L87"
+      "line": 96,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/mart/mart.go#L96"
     },
     {
       "id": "sdui-bff:internal/verticals/mart:Descriptor",
@@ -34828,8 +34891,8 @@
       "package": "internal/verticals/mart",
       "name": "Descriptor",
       "file": "internal/verticals/mart/mart.go",
-      "line": 55,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/mart/mart.go#L55"
+      "line": 64,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/mart/mart.go#L64"
     },
     {
       "id": "sdui-bff:internal/verticals/mart:Module",
@@ -34837,8 +34900,8 @@
       "package": "internal/verticals/mart",
       "name": "Module",
       "file": "internal/verticals/mart/mart.go",
-      "line": 38,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/mart/mart.go#L38"
+      "line": 40,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/mart/mart.go#L40"
     },
     {
       "id": "sdui-bff:internal/verticals/mart:New",
@@ -34846,8 +34909,8 @@
       "package": "internal/verticals/mart",
       "name": "New",
       "file": "internal/verticals/mart/mart.go",
-      "line": 47,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/mart/mart.go#L47"
+      "line": 50,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/mart/mart.go#L50"
     },
     {
       "id": "sdui-bff:internal/verticals/mart:OrderCount",
@@ -34855,8 +34918,8 @@
       "package": "internal/verticals/mart",
       "name": "OrderCount",
       "file": "internal/verticals/mart/mart.go",
-      "line": 161,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/mart/mart.go#L161"
+      "line": 168,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/mart/mart.go#L168"
     },
     {
       "id": "sdui-bff:internal/verticals/mart:PlaceOrder",
@@ -34864,8 +34927,8 @@
       "package": "internal/verticals/mart",
       "name": "PlaceOrder",
       "file": "internal/verticals/mart/mart.go",
-      "line": 107,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/mart/mart.go#L107"
+      "line": 116,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/mart/mart.go#L116"
     },
     {
       "id": "sdui-bff:internal/verticals/mart:RenderScreen",
@@ -34873,8 +34936,8 @@
       "package": "internal/verticals/mart",
       "name": "RenderScreen",
       "file": "internal/verticals/mart/mart.go",
-      "line": 92,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/mart/mart.go#L92"
+      "line": 101,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/mart/mart.go#L101"
     },
     {
       "id": "sdui-bff:internal/verticals/mart:Screens",
@@ -34882,8 +34945,26 @@
       "package": "internal/verticals/mart",
       "name": "Screens",
       "file": "internal/verticals/mart/mart.go",
-      "line": 69,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/mart/mart.go#L69"
+      "line": 78,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/mart/mart.go#L78"
+    },
+    {
+      "id": "sdui-bff:internal/verticals/pagekit:DetailPageSpec",
+      "repo": "sdui-bff",
+      "package": "internal/verticals/pagekit",
+      "name": "DetailPageSpec",
+      "file": "internal/verticals/pagekit/pagekit.go",
+      "line": 12,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pagekit/pagekit.go#L12"
+    },
+    {
+      "id": "sdui-bff:internal/verticals/pagekit:NewDetailPage",
+      "repo": "sdui-bff",
+      "package": "internal/verticals/pagekit",
+      "name": "NewDetailPage",
+      "file": "internal/verticals/pagekit/pagekit.go",
+      "line": 24,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pagekit/pagekit.go#L24"
     },
     {
       "id": "sdui-bff:internal/verticals/pay:CanHandleScreen",
@@ -34891,8 +34972,8 @@
       "package": "internal/verticals/pay",
       "name": "CanHandleScreen",
       "file": "internal/verticals/pay/pay.go",
-      "line": 131,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pay/pay.go#L131"
+      "line": 136,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pay/pay.go#L136"
     },
     {
       "id": "sdui-bff:internal/verticals/pay:Descriptor",
@@ -34900,8 +34981,8 @@
       "package": "internal/verticals/pay",
       "name": "Descriptor",
       "file": "internal/verticals/pay/pay.go",
-      "line": 87,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pay/pay.go#L87"
+      "line": 92,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pay/pay.go#L92"
     },
     {
       "id": "sdui-bff:internal/verticals/pay:ExecuteTransfer",
@@ -34909,8 +34990,8 @@
       "package": "internal/verticals/pay",
       "name": "ExecuteTransfer",
       "file": "internal/verticals/pay/pay.go",
-      "line": 161,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pay/pay.go#L161"
+      "line": 166,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pay/pay.go#L166"
     },
     {
       "id": "sdui-bff:internal/verticals/pay:Module",
@@ -34918,8 +34999,8 @@
       "package": "internal/verticals/pay",
       "name": "Module",
       "file": "internal/verticals/pay/pay.go",
-      "line": 43,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pay/pay.go#L43"
+      "line": 44,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pay/pay.go#L44"
     },
     {
       "id": "sdui-bff:internal/verticals/pay:New",
@@ -34927,8 +35008,8 @@
       "package": "internal/verticals/pay",
       "name": "New",
       "file": "internal/verticals/pay/pay.go",
-      "line": 58,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pay/pay.go#L58"
+      "line": 62,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pay/pay.go#L62"
     },
     {
       "id": "sdui-bff:internal/verticals/pay:RenderScreen",
@@ -34936,8 +35017,8 @@
       "package": "internal/verticals/pay",
       "name": "RenderScreen",
       "file": "internal/verticals/pay/pay.go",
-      "line": 141,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pay/pay.go#L141"
+      "line": 146,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pay/pay.go#L146"
     },
     {
       "id": "sdui-bff:internal/verticals/pay:Screens",
@@ -34945,8 +35026,8 @@
       "package": "internal/verticals/pay",
       "name": "Screens",
       "file": "internal/verticals/pay/pay.go",
-      "line": 101,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pay/pay.go#L101"
+      "line": 106,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pay/pay.go#L106"
     },
     {
       "id": "sdui-bff:internal/verticals/pay:Transfers",
@@ -34954,8 +35035,8 @@
       "package": "internal/verticals/pay",
       "name": "Transfers",
       "file": "internal/verticals/pay/pay.go",
-      "line": 379,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pay/pay.go#L379"
+      "line": 419,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pay/pay.go#L419"
     },
     {
       "id": "sdui-bff:internal/verticals/pay:UpdateCardControls",
@@ -34963,8 +35044,8 @@
       "package": "internal/verticals/pay",
       "name": "UpdateCardControls",
       "file": "internal/verticals/pay/pay.go",
-      "line": 296,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pay/pay.go#L296"
+      "line": 339,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pay/pay.go#L339"
     },
     {
       "id": "sdui-bff:internal/verticals/pulse:BookTickets",
@@ -34972,8 +35053,8 @@
       "package": "internal/verticals/pulse",
       "name": "BookTickets",
       "file": "internal/verticals/pulse/pulse.go",
-      "line": 110,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pulse/pulse.go#L110"
+      "line": 114,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pulse/pulse.go#L114"
     },
     {
       "id": "sdui-bff:internal/verticals/pulse:BookingCount",
@@ -34981,8 +35062,8 @@
       "package": "internal/verticals/pulse",
       "name": "BookingCount",
       "file": "internal/verticals/pulse/pulse.go",
-      "line": 198,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pulse/pulse.go#L198"
+      "line": 204,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pulse/pulse.go#L204"
     },
     {
       "id": "sdui-bff:internal/verticals/pulse:CanHandleScreen",
@@ -34990,8 +35071,8 @@
       "package": "internal/verticals/pulse",
       "name": "CanHandleScreen",
       "file": "internal/verticals/pulse/pulse.go",
-      "line": 89,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pulse/pulse.go#L89"
+      "line": 93,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pulse/pulse.go#L93"
     },
     {
       "id": "sdui-bff:internal/verticals/pulse:Descriptor",
@@ -34999,8 +35080,8 @@
       "package": "internal/verticals/pulse",
       "name": "Descriptor",
       "file": "internal/verticals/pulse/pulse.go",
-      "line": 57,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pulse/pulse.go#L57"
+      "line": 61,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pulse/pulse.go#L61"
     },
     {
       "id": "sdui-bff:internal/verticals/pulse:Module",
@@ -35008,8 +35089,8 @@
       "package": "internal/verticals/pulse",
       "name": "Module",
       "file": "internal/verticals/pulse/pulse.go",
-      "line": 41,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pulse/pulse.go#L41"
+      "line": 42,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pulse/pulse.go#L42"
     },
     {
       "id": "sdui-bff:internal/verticals/pulse:New",
@@ -35017,8 +35098,8 @@
       "package": "internal/verticals/pulse",
       "name": "New",
       "file": "internal/verticals/pulse/pulse.go",
-      "line": 49,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pulse/pulse.go#L49"
+      "line": 53,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pulse/pulse.go#L53"
     },
     {
       "id": "sdui-bff:internal/verticals/pulse:RenderScreen",
@@ -35026,8 +35107,8 @@
       "package": "internal/verticals/pulse",
       "name": "RenderScreen",
       "file": "internal/verticals/pulse/pulse.go",
-      "line": 94,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pulse/pulse.go#L94"
+      "line": 98,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pulse/pulse.go#L98"
     },
     {
       "id": "sdui-bff:internal/verticals/pulse:Screens",
@@ -35035,8 +35116,17 @@
       "package": "internal/verticals/pulse",
       "name": "Screens",
       "file": "internal/verticals/pulse/pulse.go",
-      "line": 71,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pulse/pulse.go#L71"
+      "line": 75,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/pulse/pulse.go#L75"
+    },
+    {
+      "id": "sdui-bff:internal/verticals/recordcap:MaxRecords",
+      "repo": "sdui-bff",
+      "package": "internal/verticals/recordcap",
+      "name": "MaxRecords",
+      "file": "internal/verticals/recordcap/recordcap.go",
+      "line": 7,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/recordcap/recordcap.go#L7"
     },
     {
       "id": "sdui-bff:internal/verticals/spark:CanHandleScreen",
@@ -35044,8 +35134,8 @@
       "package": "internal/verticals/spark",
       "name": "CanHandleScreen",
       "file": "internal/verticals/spark/spark.go",
-      "line": 102,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/spark/spark.go#L102"
+      "line": 103,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/spark/spark.go#L103"
     },
     {
       "id": "sdui-bff:internal/verticals/spark:Descriptor",
@@ -35053,8 +35143,8 @@
       "package": "internal/verticals/spark",
       "name": "Descriptor",
       "file": "internal/verticals/spark/spark.go",
-      "line": 70,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/spark/spark.go#L70"
+      "line": 71,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/spark/spark.go#L71"
     },
     {
       "id": "sdui-bff:internal/verticals/spark:Matches",
@@ -35062,8 +35152,8 @@
       "package": "internal/verticals/spark",
       "name": "Matches",
       "file": "internal/verticals/spark/spark.go",
-      "line": 145,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/spark/spark.go#L145"
+      "line": 146,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/spark/spark.go#L146"
     },
     {
       "id": "sdui-bff:internal/verticals/spark:Module",
@@ -35071,8 +35161,8 @@
       "package": "internal/verticals/spark",
       "name": "Module",
       "file": "internal/verticals/spark/spark.go",
-      "line": 30,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/spark/spark.go#L30"
+      "line": 31,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/spark/spark.go#L31"
     },
     {
       "id": "sdui-bff:internal/verticals/spark:New",
@@ -35080,8 +35170,8 @@
       "package": "internal/verticals/spark",
       "name": "New",
       "file": "internal/verticals/spark/spark.go",
-      "line": 40,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/spark/spark.go#L40"
+      "line": 41,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/spark/spark.go#L41"
     },
     {
       "id": "sdui-bff:internal/verticals/spark:RecordSwipe",
@@ -35089,8 +35179,8 @@
       "package": "internal/verticals/spark",
       "name": "RecordSwipe",
       "file": "internal/verticals/spark/spark.go",
-      "line": 122,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/spark/spark.go#L122"
+      "line": 123,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/spark/spark.go#L123"
     },
     {
       "id": "sdui-bff:internal/verticals/spark:RenderScreen",
@@ -35098,8 +35188,8 @@
       "package": "internal/verticals/spark",
       "name": "RenderScreen",
       "file": "internal/verticals/spark/spark.go",
-      "line": 107,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/spark/spark.go#L107"
+      "line": 108,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/spark/spark.go#L108"
     },
     {
       "id": "sdui-bff:internal/verticals/spark:Screens",
@@ -35107,8 +35197,8 @@
       "package": "internal/verticals/spark",
       "name": "Screens",
       "file": "internal/verticals/spark/spark.go",
-      "line": 84,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/spark/spark.go#L84"
+      "line": 85,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/spark/spark.go#L85"
     },
     {
       "id": "sdui-bff:internal/verticals/trade:CanHandleScreen",
@@ -35116,8 +35206,8 @@
       "package": "internal/verticals/trade",
       "name": "CanHandleScreen",
       "file": "internal/verticals/trade/trade.go",
-      "line": 79,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/trade/trade.go#L79"
+      "line": 84,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/trade/trade.go#L84"
     },
     {
       "id": "sdui-bff:internal/verticals/trade:Descriptor",
@@ -35125,8 +35215,8 @@
       "package": "internal/verticals/trade",
       "name": "Descriptor",
       "file": "internal/verticals/trade/trade.go",
-      "line": 47,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/trade/trade.go#L47"
+      "line": 52,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/trade/trade.go#L52"
     },
     {
       "id": "sdui-bff:internal/verticals/trade:Module",
@@ -35134,8 +35224,8 @@
       "package": "internal/verticals/trade",
       "name": "Module",
       "file": "internal/verticals/trade/trade.go",
-      "line": 31,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/trade/trade.go#L31"
+      "line": 33,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/trade/trade.go#L33"
     },
     {
       "id": "sdui-bff:internal/verticals/trade:New",
@@ -35143,8 +35233,8 @@
       "package": "internal/verticals/trade",
       "name": "New",
       "file": "internal/verticals/trade/trade.go",
-      "line": 39,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/trade/trade.go#L39"
+      "line": 44,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/trade/trade.go#L44"
     },
     {
       "id": "sdui-bff:internal/verticals/trade:RFQs",
@@ -35152,8 +35242,8 @@
       "package": "internal/verticals/trade",
       "name": "RFQs",
       "file": "internal/verticals/trade/trade.go",
-      "line": 173,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/trade/trade.go#L173"
+      "line": 179,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/trade/trade.go#L179"
     },
     {
       "id": "sdui-bff:internal/verticals/trade:RenderScreen",
@@ -35161,8 +35251,8 @@
       "package": "internal/verticals/trade",
       "name": "RenderScreen",
       "file": "internal/verticals/trade/trade.go",
-      "line": 84,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/trade/trade.go#L84"
+      "line": 89,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/trade/trade.go#L89"
     },
     {
       "id": "sdui-bff:internal/verticals/trade:Screens",
@@ -35170,8 +35260,8 @@
       "package": "internal/verticals/trade",
       "name": "Screens",
       "file": "internal/verticals/trade/trade.go",
-      "line": 61,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/trade/trade.go#L61"
+      "line": 66,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/trade/trade.go#L66"
     },
     {
       "id": "sdui-bff:internal/verticals/trade:SubmitRFQ",
@@ -35179,8 +35269,8 @@
       "package": "internal/verticals/trade",
       "name": "SubmitRFQ",
       "file": "internal/verticals/trade/trade.go",
-      "line": 99,
-      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/trade/trade.go#L99"
+      "line": 104,
+      "url": "https://github.com/Abeta-dev/sdui-bff/blob/main/internal/verticals/trade/trade.go#L104"
     },
     {
       "id": "layout-engine:.:LLMsFullTxt",
@@ -37496,6 +37586,15 @@
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
     },
     {
+      "id": "react-libs:@abeta.dev/auth:ConsumedOAuthData",
+      "repo": "react-libs",
+      "package": "@abeta.dev/auth",
+      "name": "ConsumedOAuthData",
+      "file": "packages/auth/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
+    },
+    {
       "id": "react-libs:@abeta.dev/auth:CsrfProvider",
       "repo": "react-libs",
       "package": "@abeta.dev/auth",
@@ -37959,6 +38058,24 @@
       "repo": "react-libs",
       "package": "@abeta.dev/auth",
       "name": "VerifyOtpParams",
+      "file": "packages/auth/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/auth:clearStoredOAuthData",
+      "repo": "react-libs",
+      "package": "@abeta.dev/auth",
+      "name": "clearStoredOAuthData",
+      "file": "packages/auth/src/index.ts",
+      "line": 1,
+      "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
+    },
+    {
+      "id": "react-libs:@abeta.dev/auth:consumeStoredOAuthData",
+      "repo": "react-libs",
+      "package": "@abeta.dev/auth",
+      "name": "consumeStoredOAuthData",
       "file": "packages/auth/src/index.ts",
       "line": 1,
       "url": "https://github.com/Abeta-dev/react-libs/blob/main/packages/auth/src/index.ts"
@@ -52333,8 +52450,8 @@
       "package": "core",
       "name": "AbetaAndroidContext",
       "file": "kmp/core/src/androidMain/kotlin/dev/abeta/kmp/core/platform/AbetaAndroidContext.kt",
-      "line": 15,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/core/src/androidMain/kotlin/dev/abeta/kmp/core/platform/AbetaAndroidContext.kt#L15"
+      "line": 17,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/core/src/androidMain/kotlin/dev/abeta/kmp/core/platform/AbetaAndroidContext.kt#L17"
     },
     {
       "id": "kmp:core:AiRouteTier",
@@ -54331,8 +54448,8 @@
       "package": "core",
       "name": "createSecureKeyValueStore",
       "file": "kmp/core/src/androidMain/kotlin/dev/abeta/kmp/core/security/SecureStorage.android.kt",
-      "line": 134,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/core/src/androidMain/kotlin/dev/abeta/kmp/core/security/SecureStorage.android.kt#L134"
+      "line": 140,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/core/src/androidMain/kotlin/dev/abeta/kmp/core/security/SecureStorage.android.kt#L140"
     },
     {
       "id": "kmp:core:createSecureKeyValueStore",
@@ -55267,8 +55384,8 @@
       "package": "internal/handler",
       "name": "NewRouter",
       "file": "bff/internal/handler/router.go",
-      "line": 61,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/internal/handler/router.go#L61"
+      "line": 64,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/internal/handler/router.go#L64"
     },
     {
       "id": "kmp:internal/handler:RouterConfig",
@@ -55600,8 +55717,8 @@
       "package": "kmp",
       "name": "AbetaIosRootAppView",
       "file": "kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift",
-      "line": 111,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift#L111"
+      "line": 148,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift#L148"
     },
     {
       "id": "kmp:kmp:AbetaIosRootAppView.defaultResolveScreenId",
@@ -55609,8 +55726,8 @@
       "package": "kmp",
       "name": "AbetaIosRootAppView.defaultResolveScreenId",
       "file": "kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift",
-      "line": 162,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift#L162"
+      "line": 219,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift#L219"
     },
     {
       "id": "kmp:kmp:AbetaIosSduiScreenView",
@@ -55618,8 +55735,8 @@
       "package": "kmp",
       "name": "AbetaIosSduiScreenView",
       "file": "kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift",
-      "line": 12,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift#L12"
+      "line": 17,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift#L17"
     },
     {
       "id": "kmp:kmp:AbetaIosSduiScreenView.Coordinator",
@@ -55627,8 +55744,8 @@
       "package": "kmp",
       "name": "AbetaIosSduiScreenView.Coordinator",
       "file": "kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift",
-      "line": 46,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift#L46"
+      "line": 78,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift#L78"
     },
     {
       "id": "kmp:kmp:AbetaIosSduiScreenView.dismantleUIViewController",
@@ -55636,8 +55753,8 @@
       "package": "kmp",
       "name": "AbetaIosSduiScreenView.dismantleUIViewController",
       "file": "kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift",
-      "line": 94,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift#L94"
+      "line": 131,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift#L131"
     },
     {
       "id": "kmp:kmp:AbetaIosSduiScreenView.makeCoordinator",
@@ -55645,8 +55762,8 @@
       "package": "kmp",
       "name": "AbetaIosSduiScreenView.makeCoordinator",
       "file": "kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift",
-      "line": 55,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift#L55"
+      "line": 87,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift#L87"
     },
     {
       "id": "kmp:kmp:AbetaIosSduiScreenView.makeUIViewController",
@@ -55654,8 +55771,8 @@
       "package": "kmp",
       "name": "AbetaIosSduiScreenView.makeUIViewController",
       "file": "kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift",
-      "line": 59,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift#L59"
+      "line": 91,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift#L91"
     },
     {
       "id": "kmp:kmp:AbetaIosSduiScreenView.updateUIViewController",
@@ -55663,8 +55780,8 @@
       "package": "kmp",
       "name": "AbetaIosSduiScreenView.updateUIViewController",
       "file": "kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift",
-      "line": 75,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift#L75"
+      "line": 112,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/platforms/apple/Sources/AbetaSduiSwiftUI/AbetaSduiSwiftUI.swift#L112"
     },
     {
       "id": "kmp:kmp:AbetaWatchActionCardView",
@@ -55928,13 +56045,22 @@
       "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/network/src/commonMain/kotlin/dev/abeta/kmp/network/ports/NetworkPorts.kt#L50"
     },
     {
+      "id": "kmp:network:HmacCanonicalRequest",
+      "repo": "kmp",
+      "package": "network",
+      "name": "HmacCanonicalRequest",
+      "file": "kmp/network/src/commonMain/kotlin/dev/abeta/kmp/network/auth/HmacCanonicalRequest.kt",
+      "line": 33,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/network/src/commonMain/kotlin/dev/abeta/kmp/network/auth/HmacCanonicalRequest.kt#L33"
+    },
+    {
       "id": "kmp:network:HmacRequestSigner",
       "repo": "kmp",
       "package": "network",
       "name": "HmacRequestSigner",
       "file": "kmp/network/src/commonMain/kotlin/dev/abeta/kmp/network/auth/HmacRequestSigner.kt",
-      "line": 11,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/network/src/commonMain/kotlin/dev/abeta/kmp/network/auth/HmacRequestSigner.kt#L11"
+      "line": 18,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/network/src/commonMain/kotlin/dev/abeta/kmp/network/auth/HmacRequestSigner.kt#L18"
     },
     {
       "id": "kmp:network:HttpClientFactory",
@@ -56644,8 +56770,8 @@
       "package": "pkg/sdui/atoms",
       "name": "AvatarAtom",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 204,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L204"
+      "line": 207,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L207"
     },
     {
       "id": "kmp:pkg/sdui/atoms:BadgeAtom",
@@ -56662,8 +56788,8 @@
       "package": "pkg/sdui/atoms",
       "name": "BoolPtr",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 300,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L300"
+      "line": 303,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L303"
     },
     {
       "id": "kmp:pkg/sdui/atoms:BorderSpec",
@@ -56689,8 +56815,8 @@
       "package": "pkg/sdui/atoms",
       "name": "CheckboxAtom",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 177,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L177"
+      "line": 180,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L180"
     },
     {
       "id": "kmp:pkg/sdui/atoms:ChipAtom",
@@ -56707,8 +56833,8 @@
       "package": "pkg/sdui/atoms",
       "name": "ColorRef",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 303,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L303"
+      "line": 306,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L306"
     },
     {
       "id": "kmp:pkg/sdui/atoms:ColorTokenRef",
@@ -56734,8 +56860,8 @@
       "package": "pkg/sdui/atoms",
       "name": "CountdownAtom",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 280,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L280"
+      "line": 283,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L283"
     },
     {
       "id": "kmp:pkg/sdui/atoms:DividerAtom",
@@ -56743,8 +56869,8 @@
       "package": "pkg/sdui/atoms",
       "name": "DividerAtom",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 138,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L138"
+      "line": 141,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L141"
     },
     {
       "id": "kmp:pkg/sdui/atoms:Float64Ptr",
@@ -56752,8 +56878,8 @@
       "package": "pkg/sdui/atoms",
       "name": "Float64Ptr",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 297,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L297"
+      "line": 300,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L300"
     },
     {
       "id": "kmp:pkg/sdui/atoms:IconAtom",
@@ -56779,8 +56905,8 @@
       "package": "pkg/sdui/atoms",
       "name": "IntPtr",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 294,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L294"
+      "line": 297,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L297"
     },
     {
       "id": "kmp:pkg/sdui/atoms:KeyValueRowAtom",
@@ -56815,8 +56941,8 @@
       "package": "pkg/sdui/atoms",
       "name": "MotionSpec",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 256,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L256"
+      "line": 259,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L259"
     },
     {
       "id": "kmp:pkg/sdui/atoms:NewAlertBanner",
@@ -56833,8 +56959,8 @@
       "package": "pkg/sdui/atoms",
       "name": "NewAvatar",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 401,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L401"
+      "line": 404,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L404"
     },
     {
       "id": "kmp:pkg/sdui/atoms:NewBadge",
@@ -56851,8 +56977,8 @@
       "package": "pkg/sdui/atoms",
       "name": "NewButton",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 337,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L337"
+      "line": 340,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L340"
     },
     {
       "id": "kmp:pkg/sdui/atoms:NewCheckbox",
@@ -56860,8 +56986,8 @@
       "package": "pkg/sdui/atoms",
       "name": "NewCheckbox",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 376,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L376"
+      "line": 379,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L379"
     },
     {
       "id": "kmp:pkg/sdui/atoms:NewChip",
@@ -56878,8 +57004,8 @@
       "package": "pkg/sdui/atoms",
       "name": "NewCountdown",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 439,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L439"
+      "line": 442,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L442"
     },
     {
       "id": "kmp:pkg/sdui/atoms:NewIcon",
@@ -56887,8 +57013,8 @@
       "package": "pkg/sdui/atoms",
       "name": "NewIcon",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 348,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L348"
+      "line": 351,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L351"
     },
     {
       "id": "kmp:pkg/sdui/atoms:NewKeyValueRow",
@@ -56977,8 +57103,8 @@
       "package": "pkg/sdui/atoms",
       "name": "NewSkeleton",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 411,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L411"
+      "line": 414,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L414"
     },
     {
       "id": "kmp:pkg/sdui/atoms:NewSlider",
@@ -56986,8 +57112,8 @@
       "package": "pkg/sdui/atoms",
       "name": "NewSlider",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 387,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L387"
+      "line": 390,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L390"
     },
     {
       "id": "kmp:pkg/sdui/atoms:NewStatTile",
@@ -57004,8 +57130,8 @@
       "package": "pkg/sdui/atoms",
       "name": "NewStepper",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 426,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L426"
+      "line": 429,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L429"
     },
     {
       "id": "kmp:pkg/sdui/atoms:NewSwitch",
@@ -57013,8 +57139,8 @@
       "package": "pkg/sdui/atoms",
       "name": "NewSwitch",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 365,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L365"
+      "line": 368,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L368"
     },
     {
       "id": "kmp:pkg/sdui/atoms:NewTag",
@@ -57022,8 +57148,8 @@
       "package": "pkg/sdui/atoms",
       "name": "NewTag",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 357,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L357"
+      "line": 360,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L360"
     },
     {
       "id": "kmp:pkg/sdui/atoms:NewText",
@@ -57031,8 +57157,8 @@
       "package": "pkg/sdui/atoms",
       "name": "NewText",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 328,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L328"
+      "line": 331,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L331"
     },
     {
       "id": "kmp:pkg/sdui/atoms:OptionItem",
@@ -57067,8 +57193,8 @@
       "package": "pkg/sdui/atoms",
       "name": "ProgressAtom",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 151,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L151"
+      "line": 154,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L154"
     },
     {
       "id": "kmp:pkg/sdui/atoms:QrCodeAtom",
@@ -57121,8 +57247,8 @@
       "package": "pkg/sdui/atoms",
       "name": "SkeletonAtom",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 217,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L217"
+      "line": 220,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L220"
     },
     {
       "id": "kmp:pkg/sdui/atoms:SliderAtom",
@@ -57130,8 +57256,8 @@
       "package": "pkg/sdui/atoms",
       "name": "SliderAtom",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 189,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L189"
+      "line": 192,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L192"
     },
     {
       "id": "kmp:pkg/sdui/atoms:SpacerAtom",
@@ -57139,8 +57265,8 @@
       "package": "pkg/sdui/atoms",
       "name": "SpacerAtom",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 145,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L145"
+      "line": 148,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L148"
     },
     {
       "id": "kmp:pkg/sdui/atoms:SpacingValues",
@@ -57166,8 +57292,8 @@
       "package": "pkg/sdui/atoms",
       "name": "StepperAtom",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 267,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L267"
+      "line": 270,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L270"
     },
     {
       "id": "kmp:pkg/sdui/atoms:SwitchAtom",
@@ -57175,8 +57301,8 @@
       "package": "pkg/sdui/atoms",
       "name": "SwitchAtom",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 166,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L166"
+      "line": 169,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L169"
     },
     {
       "id": "kmp:pkg/sdui/atoms:SymmetricSpacing",
@@ -57184,8 +57310,8 @@
       "package": "pkg/sdui/atoms",
       "name": "SymmetricSpacing",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 318,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L318"
+      "line": 321,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L321"
     },
     {
       "id": "kmp:pkg/sdui/atoms:TagAtom",
@@ -57229,8 +57355,8 @@
       "package": "pkg/sdui/atoms",
       "name": "TypographyRef",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 308,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L308"
+      "line": 311,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L311"
     },
     {
       "id": "kmp:pkg/sdui/atoms:TypographyTokenRef",
@@ -57247,8 +57373,8 @@
       "package": "pkg/sdui/atoms",
       "name": "UniformRadius",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 323,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L323"
+      "line": 326,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L326"
     },
     {
       "id": "kmp:pkg/sdui/atoms:UniformSpacing",
@@ -57256,8 +57382,8 @@
       "package": "pkg/sdui/atoms",
       "name": "UniformSpacing",
       "file": "bff/pkg/sdui/atoms/atoms.go",
-      "line": 313,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L313"
+      "line": 316,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/atoms/atoms.go#L316"
     },
     {
       "id": "kmp:pkg/sdui/cache:ManifestProvider",
@@ -57706,8 +57832,8 @@
       "package": "pkg/sdui/server",
       "name": "GenerateHS256Token",
       "file": "bff/pkg/sdui/server/auth.go",
-      "line": 60,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/server/auth.go#L60"
+      "line": 96,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/server/auth.go#L96"
     },
     {
       "id": "kmp:pkg/sdui/server:HTTPUpstreamFetcher",
@@ -57742,8 +57868,26 @@
       "package": "pkg/sdui/server",
       "name": "JWTAuthMiddleware",
       "file": "bff/pkg/sdui/server/auth.go",
-      "line": 18,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/server/auth.go#L18"
+      "line": 34,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/server/auth.go#L34"
+    },
+    {
+      "id": "kmp:pkg/sdui/server:JWTAuthMiddlewareWithOptions",
+      "repo": "kmp",
+      "package": "pkg/sdui/server",
+      "name": "JWTAuthMiddlewareWithOptions",
+      "file": "bff/pkg/sdui/server/auth.go",
+      "line": 39,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/server/auth.go#L39"
+    },
+    {
+      "id": "kmp:pkg/sdui/server:JWTOptions",
+      "repo": "kmp",
+      "package": "pkg/sdui/server",
+      "name": "JWTOptions",
+      "file": "bff/pkg/sdui/server/auth.go",
+      "line": 23,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/bff/pkg/sdui/server/auth.go#L23"
     },
     {
       "id": "kmp:pkg/sdui/server:NewHTTPUpstreamFetcher",
@@ -62224,8 +62368,8 @@
       "package": "sdui-contracts",
       "name": "AvatarAtom",
       "file": "kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt",
-      "line": 265,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt#L265"
+      "line": 270,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt#L270"
     },
     {
       "id": "kmp:sdui-contracts:BadgeAtom",
@@ -62314,8 +62458,8 @@
       "package": "sdui-contracts",
       "name": "CheckboxAtom",
       "file": "kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt",
-      "line": 224,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt#L224"
+      "line": 229,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt#L229"
     },
     {
       "id": "kmp:sdui-contracts:ChipAtom",
@@ -62386,8 +62530,8 @@
       "package": "sdui-contracts",
       "name": "CountdownAtom",
       "file": "kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt",
-      "line": 321,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt#L321"
+      "line": 326,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt#L326"
     },
     {
       "id": "kmp:sdui-contracts:CustomSlotSnippetData",
@@ -62404,8 +62548,8 @@
       "package": "sdui-contracts",
       "name": "DividerAtom",
       "file": "kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt",
-      "line": 166,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt#L166"
+      "line": 171,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt#L171"
     },
     {
       "id": "kmp:sdui-contracts:DividerSnippetData",
@@ -62746,8 +62890,8 @@
       "package": "sdui-contracts",
       "name": "ProgressAtom",
       "file": "kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt",
-      "line": 193,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt#L193"
+      "line": 198,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt#L198"
     },
     {
       "id": "kmp:sdui-contracts:ProgressKind",
@@ -62863,8 +63007,8 @@
       "package": "sdui-contracts",
       "name": "SkeletonAtom",
       "file": "kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt",
-      "line": 286,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt#L286"
+      "line": 291,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt#L291"
     },
     {
       "id": "kmp:sdui-contracts:SkeletonKind",
@@ -62881,8 +63025,8 @@
       "package": "sdui-contracts",
       "name": "SliderAtom",
       "file": "kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt",
-      "line": 241,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt#L241"
+      "line": 246,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt#L246"
     },
     {
       "id": "kmp:sdui-contracts:SnippetDeltaOp",
@@ -62926,8 +63070,8 @@
       "package": "sdui-contracts",
       "name": "SpacerAtom",
       "file": "kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt",
-      "line": 180,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt#L180"
+      "line": 185,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt#L185"
     },
     {
       "id": "kmp:sdui-contracts:SpacerSnippetData",
@@ -62971,8 +63115,8 @@
       "package": "sdui-contracts",
       "name": "StepperAtom",
       "file": "kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt",
-      "line": 300,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt#L300"
+      "line": 305,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt#L305"
     },
     {
       "id": "kmp:sdui-contracts:SwipeCardItem",
@@ -62998,8 +63142,8 @@
       "package": "sdui-contracts",
       "name": "SwitchAtom",
       "file": "kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt",
-      "line": 208,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt#L208"
+      "line": 213,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt#L213"
     },
     {
       "id": "kmp:sdui-contracts:TabItemSpec",
@@ -63052,8 +63196,8 @@
       "package": "sdui-contracts",
       "name": "TextFieldAtom",
       "file": "kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt",
-      "line": 127,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt#L127"
+      "line": 131,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-contracts/src/commonMain/kotlin/dev/abeta/kmp/contracts/Atoms.kt#L131"
     },
     {
       "id": "kmp:sdui-contracts:ToolbarSpec",
@@ -63322,8 +63466,8 @@
       "package": "sdui-layout",
       "name": "SduiHostedRoot",
       "file": "kmp/sdui-layout/src/commonMain/kotlin/dev/abeta/kmp/layout/ui/SduiHostRoot.kt",
-      "line": 59,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-layout/src/commonMain/kotlin/dev/abeta/kmp/layout/ui/SduiHostRoot.kt#L59"
+      "line": 105,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-layout/src/commonMain/kotlin/dev/abeta/kmp/layout/ui/SduiHostRoot.kt#L105"
     },
     {
       "id": "kmp:sdui-layout:SduiHostedRoot",
@@ -63331,8 +63475,8 @@
       "package": "sdui-layout",
       "name": "SduiHostedRoot",
       "file": "kmp/sdui-layout/src/commonMain/kotlin/dev/abeta/kmp/layout/ui/SduiHostRoot.kt",
-      "line": 201,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-layout/src/commonMain/kotlin/dev/abeta/kmp/layout/ui/SduiHostRoot.kt#L201"
+      "line": 259,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-layout/src/commonMain/kotlin/dev/abeta/kmp/layout/ui/SduiHostRoot.kt#L259"
     },
     {
       "id": "kmp:sdui-layout:SduiLayoutViewModel",
@@ -63367,8 +63511,8 @@
       "package": "sdui-layout",
       "name": "SduiViewControllerHandle",
       "file": "kmp/sdui-layout/src/iosMain/kotlin/dev/abeta/kmp/layout/ios/SduiViewController.kt",
-      "line": 20,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-layout/src/iosMain/kotlin/dev/abeta/kmp/layout/ios/SduiViewController.kt#L20"
+      "line": 25,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-layout/src/iosMain/kotlin/dev/abeta/kmp/layout/ios/SduiViewController.kt#L25"
     },
     {
       "id": "kmp:sdui-layout:SnippetEntry",
@@ -63412,17 +63556,8 @@
       "package": "sdui-layout",
       "name": "createSduiKoinModule",
       "file": "kmp/sdui-layout/src/commonMain/kotlin/dev/abeta/kmp/layout/di/SduiKoinModule.kt",
-      "line": 86,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-layout/src/commonMain/kotlin/dev/abeta/kmp/layout/di/SduiKoinModule.kt#L86"
-    },
-    {
-      "id": "kmp:sdui-layout:createSduiViewController",
-      "repo": "kmp",
-      "package": "sdui-layout",
-      "name": "createSduiViewController",
-      "file": "kmp/sdui-layout/src/iosMain/kotlin/dev/abeta/kmp/layout/ios/SduiViewController.kt",
       "line": 96,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-layout/src/iosMain/kotlin/dev/abeta/kmp/layout/ios/SduiViewController.kt#L96"
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-layout/src/commonMain/kotlin/dev/abeta/kmp/layout/di/SduiKoinModule.kt#L96"
     },
     {
       "id": "kmp:sdui-layout:createSduiViewController",
@@ -63430,8 +63565,17 @@
       "package": "sdui-layout",
       "name": "createSduiViewController",
       "file": "kmp/sdui-layout/src/iosMain/kotlin/dev/abeta/kmp/layout/ios/SduiViewController.kt",
-      "line": 110,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-layout/src/iosMain/kotlin/dev/abeta/kmp/layout/ios/SduiViewController.kt#L110"
+      "line": 150,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-layout/src/iosMain/kotlin/dev/abeta/kmp/layout/ios/SduiViewController.kt#L150"
+    },
+    {
+      "id": "kmp:sdui-layout:createSduiViewController",
+      "repo": "kmp",
+      "package": "sdui-layout",
+      "name": "createSduiViewController",
+      "file": "kmp/sdui-layout/src/iosMain/kotlin/dev/abeta/kmp/layout/ios/SduiViewController.kt",
+      "line": 169,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-layout/src/iosMain/kotlin/dev/abeta/kmp/layout/ios/SduiViewController.kt#L169"
     },
     {
       "id": "kmp:sdui-layout:createSduiViewControllerHandle",
@@ -63439,8 +63583,8 @@
       "package": "sdui-layout",
       "name": "createSduiViewControllerHandle",
       "file": "kmp/sdui-layout/src/iosMain/kotlin/dev/abeta/kmp/layout/ios/SduiViewController.kt",
-      "line": 41,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-layout/src/iosMain/kotlin/dev/abeta/kmp/layout/ios/SduiViewController.kt#L41"
+      "line": 82,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-layout/src/iosMain/kotlin/dev/abeta/kmp/layout/ios/SduiViewController.kt#L82"
     },
     {
       "id": "kmp:sdui-layout:kotlinxSnippetDecoder",
@@ -63457,8 +63601,8 @@
       "package": "sdui-layout",
       "name": "launchMacOsSduiWindow",
       "file": "kmp/sdui-layout/src/macosMain/kotlin/dev/abeta/kmp/layout/macos/SduiMacOsWindow.kt",
-      "line": 19,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-layout/src/macosMain/kotlin/dev/abeta/kmp/layout/macos/SduiMacOsWindow.kt#L19"
+      "line": 24,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/sdui-layout/src/macosMain/kotlin/dev/abeta/kmp/layout/macos/SduiMacOsWindow.kt#L24"
     },
     {
       "id": "kmp:state:AuthSessionState",
@@ -63466,8 +63610,8 @@
       "package": "state",
       "name": "AuthSessionState",
       "file": "kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/session/SessionStore.kt",
-      "line": 142,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/session/SessionStore.kt#L142"
+      "line": 311,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/session/SessionStore.kt#L311"
     },
     {
       "id": "kmp:state:BidirectionalLwwMergeResult",
@@ -63583,8 +63727,8 @@
       "package": "state",
       "name": "FlushReport",
       "file": "kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/sync/OfflineMutationQueue.kt",
-      "line": 49,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/sync/OfflineMutationQueue.kt#L49"
+      "line": 55,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/sync/OfflineMutationQueue.kt#L55"
     },
     {
       "id": "kmp:state:InMemoryFeatureFlagProvider",
@@ -63601,8 +63745,8 @@
       "package": "state",
       "name": "InMemorySessionStore",
       "file": "kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/session/SessionStore.kt",
-      "line": 47,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/session/SessionStore.kt#L47"
+      "line": 62,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/session/SessionStore.kt#L62"
     },
     {
       "id": "kmp:state:LayeredFeatureFlagProvider",
@@ -63637,8 +63781,8 @@
       "package": "state",
       "name": "OfflineMutationQueue",
       "file": "kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/sync/OfflineMutationQueue.kt",
-      "line": 60,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/sync/OfflineMutationQueue.kt#L60"
+      "line": 68,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/sync/OfflineMutationQueue.kt#L68"
     },
     {
       "id": "kmp:state:OfflineQueueStatus",
@@ -63646,8 +63790,8 @@
       "package": "state",
       "name": "OfflineQueueStatus",
       "file": "kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/sync/OfflineMutationQueue.kt",
-      "line": 39,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/sync/OfflineMutationQueue.kt#L39"
+      "line": 44,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/sync/OfflineMutationQueue.kt#L44"
     },
     {
       "id": "kmp:state:PersistentFeatureFlagStore",
@@ -63664,8 +63808,8 @@
       "package": "state",
       "name": "PersistentSessionStore",
       "file": "kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/session/SessionStore.kt",
-      "line": 85,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/session/SessionStore.kt#L85"
+      "line": 108,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/session/SessionStore.kt#L108"
     },
     {
       "id": "kmp:state:PreferenceKey",
@@ -63835,8 +63979,8 @@
       "package": "state",
       "name": "QueuedMutation",
       "file": "kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/sync/OfflineMutationQueue.kt",
-      "line": 28,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/sync/OfflineMutationQueue.kt#L28"
+      "line": 29,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/sync/OfflineMutationQueue.kt#L29"
     },
     {
       "id": "kmp:state:SessionLifecycleManager",
@@ -63844,8 +63988,8 @@
       "package": "state",
       "name": "SessionLifecycleManager",
       "file": "kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/session/SessionStore.kt",
-      "line": 182,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/session/SessionStore.kt#L182"
+      "line": 351,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/session/SessionStore.kt#L351"
     },
     {
       "id": "kmp:state:SessionMetadata",
@@ -63853,8 +63997,8 @@
       "package": "state",
       "name": "SessionMetadata",
       "file": "kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/session/SessionStore.kt",
-      "line": 168,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/session/SessionStore.kt#L168"
+      "line": 337,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/session/SessionStore.kt#L337"
     },
     {
       "id": "kmp:state:SessionStore",
@@ -63862,8 +64006,8 @@
       "package": "state",
       "name": "SessionStore",
       "file": "kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/session/SessionStore.kt",
-      "line": 21,
-      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/session/SessionStore.kt#L21"
+      "line": 25,
+      "url": "https://github.com/Abeta-dev/kmp/blob/main/kmp/state/src/commonMain/kotlin/dev/abeta/kmp/state/session/SessionStore.kt#L25"
     },
     {
       "id": "kmp:state:SettingsKeyValueStore",

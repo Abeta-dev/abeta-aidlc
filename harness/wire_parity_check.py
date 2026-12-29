@@ -92,7 +92,7 @@ RETRY_BASE_DELAY_SECONDS = 1.0
 
 
 def _fetch_with_retry(url: str, sleep: Any = time.sleep) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "abeta-aidlc-harness/0.6.12"})
+    req = urllib.request.Request(url, headers={"User-Agent": "abeta-aidlc-harness/0.6.13"})
     for attempt in range(1, RETRY_ATTEMPTS + 1):
         try:
             with urllib.request.urlopen(req, timeout=20) as resp:
