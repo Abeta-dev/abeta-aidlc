@@ -4,7 +4,7 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.6.12] - 2026-12-29
 
 ### Added
 - **Lessons Learned register (`docs/LESSONS_LEARNED.md`)**: 13 lessons from the Dec 24–28, 2026 cross-repo review of go-libs, react-libs, go-app-kit, go-fintech-india, kmp, kmp-spm, sdui-bff and cloud-native-observability, each with what happened, the rule, and the gate that enforces it (safe-by-default behaviour, security fixes that change the default, one implementation per concern, docs in the same PR, no hand-copied counts or versions, guards that read canonical versions instead of hard-coding them, claims backed by tests, coverage is not correctness, interaction tests for lifecycle fixes, fake time instead of wall-clock asserts, retrying cross-repo fetches, publish before documenting a release, statutory rules verified at the source).
@@ -18,6 +18,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 - `ci.yml` reports docs version drift on every run (`--warn-only` until the existing drift in each repo is fixed, then it can block).
+
+- Synchronized `v0.6.12`, federated Context Graph (`7,123` symbols, `213` RAG chunks), `SECURITY.md`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `docs/*`, `docs/site/index.html`, all 8 AI IDE/CLI configs, `llms.txt` / `docs/llms.txt` / `llms-full.txt`, `scripts/*`, `harness/*`, and `evals/reports/*`.
 
 ## [0.6.11] - 2026-12-28
 
