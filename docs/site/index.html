@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Abeta-dev AI-DLC Control Plane · v0.6.12</title>
+  <title>Abeta-dev AI-DLC Control Plane · v0.6.13</title>
   <meta name="description" content="Federated Context Graph, Knowledge Graph, cross-repo wire-parity harness, deterministic AI-DLC evals, and stdio MCP server across all 8 active Abeta-dev repositories.">
   <style>
     :root {
@@ -130,7 +130,7 @@
     <div class="container topbar">
       <div class="brand">
         <span>Abeta-dev AI-DLC Control Plane</span>
-        <span class="pill">v0.6.12</span>
+        <span class="pill">v0.6.13</span>
       </div>
       <nav aria-label="Primary navigation">
         <a href="https://github.com/Abeta-dev/abeta-aidlc">GitHub</a>
@@ -152,7 +152,7 @@
 
     <section class="metrics" aria-label="Ecosystem summary metrics">
       <div class="metric"><div class="metric-val">8</div><div class="metric-label">Active Repositories</div></div>
-      <div class="metric"><div class="metric-val" id="sym-count">7,118</div><div class="metric-label">Indexed AST Symbols</div></div>
+      <div class="metric"><div class="metric-val" id="sym-count">7,139</div><div class="metric-label">Indexed AST Symbols</div></div>
       <div class="metric"><div class="metric-val">11</div><div class="metric-label">Hub AI-DLC Skills</div></div>
       <div class="metric"><div class="metric-val">8</div><div class="metric-label">Supported AI IDEs/CLIs</div></div>
       <div class="metric"><div class="metric-val">44</div><div class="metric-label">Deterministic Evals</div></div>
@@ -169,24 +169,24 @@
       </div>
       <div class="repo-grid" id="repo-grid">
         <article class="card" data-stack="go">
-          <div class="card-head"><span class="card-title">Abeta-dev/go-libs</span><span class="card-meta">v0.25.0</span></div>
+          <div class="card-head"><span class="card-title">Abeta-dev/go-libs</span><span class="card-meta">v0.26.0</span></div>
           <p>70 zero-business-logic foundational Go packages (57 Depth-0 leaves) + telemetry/otlp submodule (100.0% coverage): hmacauth host/header canonical signing (SignHTTPRequest, SignCanonicalRequest, CanonicalHost, RequireHostSignature, SignedHeaders, ErrInvalidSignedHeader), reverseproxy DefaultHeaders/OnErrorWithRequest/RouteCircuitState/ErrInvalidHeader &amp; SSE, fileguard active-content PDF rejection, deltasync clock-skew clamping, securityheaders OWASP X-XSS-Protection: 0, oauthstate oldest eviction, piimask ScrubMap/HMACClientIP, httpclient idempotent-only retries, jwks HTTPS/24h stale/RS256, async errgroup cancel, shutdown ordered phases, retry errors.Join, tokenmgr fallback, sqlite per-conn PRAGMAs &amp; tx queries, phoneutil, cache SWR, cacheepoch, budgetguard, admintoken, forwardauth, obsring, ginmw, httpmw.</p>
           <div class="links-row"><a href="https://github.com/Abeta-dev/go-libs">Repo</a><a href="https://abeta-dev.github.io/go-libs/">Docs</a></div>
         </article>
         <article class="card" data-stack="go">
-          <div class="card-head"><span class="card-title">Abeta-dev/go-fintech-india</span><span class="card-meta">v0.17.0</span></div>
-          <p>Zero-dependency Indian statutory &amp; FinTech engine (31 files, 476 symbols, 127 golden vectors, 100.0% coverage): overflow-checked Money (AddChecked/SubChecked/MulChecked/NewMoneyFromRupeesChecked), decimal-exact NewMoneyFromFloat &amp; JSON rounding, strict ValidatePAN (ErrInvalidPANEntityType), per-head half-rate CGST/SGST rounding, 0-alloc FlexPaise, CGST Rule 35 &amp; Sec 170, TDS 194A–194R, Section 194I CalculateTDSWithAggregates, 0-alloc TDSPaymentCode &amp; FinancialYear.BoundsUTCIST, Form 24Q, taxref, 80G/133, runway, EPF/ESIC, Tally XML, GSTIN/Aadhaar/IFSC/UPI, Razorpay/Cashfree adapters &amp; injectable-clock webhooks.</p>
+          <div class="card-head"><span class="card-title">Abeta-dev/go-fintech-india</span><span class="card-meta">v0.18.0</span></div>
+          <p>Zero-dependency Indian statutory &amp; FinTech engine (31 files, 479 symbols, 127 golden vectors, 100.0% coverage): overflow-checked Money (AddChecked/SubChecked/MulChecked/NewMoneyFromRupeesChecked), decimal-exact NewMoneyFromFloat &amp; JSON rounding, strict ValidatePAN (ErrInvalidPANEntityType), per-head half-rate CGST/SGST rounding, 0-alloc FlexPaise, CGST Rule 35 &amp; Sec 170, TDS 194A–194R, Section 194I CalculateTDSWithAggregates, 0-alloc TDSPaymentCode &amp; FinancialYear.BoundsUTCIST, Form 24Q, taxref, 80G/133, runway, EPF/ESIC, Tally XML, GSTIN/Aadhaar/IFSC/UPI, Razorpay/Cashfree adapters &amp; injectable-clock webhooks.</p>
           <div class="links-row"><a href="https://github.com/Abeta-dev/go-fintech-india">Repo</a><a href="https://abeta-dev.github.io/go-fintech-india/">Docs</a></div>
         </article>
         <article class="card" data-stack="go">
-          <div class="card-head"><span class="card-title">Abeta-dev/go-app-kit</span><span class="card-meta">v0.28.0</span></div>
+          <div class="card-head"><span class="card-title">Abeta-dev/go-app-kit</span><span class="card-meta">v0.29.0</span></div>
           <p>20 root enterprise Go packages (15 core engines + audit/outbox/notifications pgstore, storagetest &amp; example) + mongo &amp; storage/s3 submodules (100.0% coverage; root pins go-libs@v0.24.0, go-fintech-india@v0.17.0, pgx/v5@v5.14.0): audit HashVersionV3 keyed HMAC hash chain (WithHashKey, VerifyChainV3, VerifyChainAcrossEpochsWithKeys), pdf SSRF loopback proxy &amp; CSP blocking remote fetches/JS by default, expirywatch WarnWindow/EvaluateByCategory/UpcomingWithin, avscan Result.FailedOpen, consent HMACIP (deprecated HashIP), scheduler &amp; mongo.LeaseStore ServerClockLeaseStore, transactional outbox (RelayConfig.Now), Web Push VAPID (P-256) + SanitizePushAssetURL + FCM v1 webpush.notification &amp; token error propagation + APNs .p8 + notifications/pgstore, HashVersionV2 UUIDv7 audit, mongo PushDeviceStore/sentinel-aligned stores/AuditFilter/Connect/MetricsMonitor, CSV, presigned/S3/R2 storage, dataport, linkpreview, lgtmclient, upload &amp; privacy.</p>
           <div class="links-row"><a href="https://github.com/Abeta-dev/go-app-kit">Repo</a><a href="https://abeta-dev.github.io/go-app-kit/">Docs</a></div>
         </article>
         <article class="card" data-stack="go">
-          <div class="card-head"><span class="card-title">Abeta-dev/sdui-bff</span><span class="card-meta">v0.7.2</span></div>
+          <div class="card-head"><span class="card-title">Abeta-dev/sdui-bff</span><span class="card-meta">v0.8.0</span></div>
           <p>Clean Architecture Go 1.26 SDUI Domain BFF (7 verticals; go-libs@v0.24.0, go-app-kit@v0.27.0, pgx/v5@v5.14.0) + Postgres pgx/fieldcrypto/consent/outbox push store + Web Push/FCM/APNs + Notification Inbox &amp; live SSE.</p>
-          <div class="links-row"><a href="https://github.com/Abeta-dev/sdui-bff">Repo</a><a href="https://github.com/Abeta-dev/sdui-bff/releases/tag/v0.7.2">Release</a></div>
+          <div class="links-row"><a href="https://github.com/Abeta-dev/sdui-bff">Repo</a><a href="https://github.com/Abeta-dev/sdui-bff/releases/tag/v0.8.0">Release</a></div>
         </article>
         <article class="card" data-stack="go">
           <div class="card-head"><span class="card-title">Abeta-dev/layout-engine</span><span class="card-meta">v0.5.4</span></div>
@@ -194,17 +194,17 @@
           <div class="links-row"><a href="https://github.com/Abeta-dev/layout-engine">Repo</a></div>
         </article>
         <article class="card" data-stack="typescript-react">
-          <div class="card-head"><span class="card-title">Abeta-dev/react-libs</span><span class="card-meta">v0.42.0</span></div>
+          <div class="card-head"><span class="card-title">Abeta-dev/react-libs</span><span class="card-meta">v0.43.0</span></div>
           <p>8 modular scoped @abeta.dev/* packages + omnibus (9 npm packages with Sigstore provenance) for Next.js &amp; Vite 5–8 (0 import cycles, AST 0 unguarded browser process refs): @abeta.dev/{core,ui,india,talent,auth,analytics,push,mcp,react-libs} (0 @radix-ui/* peers, 100% leaf parity: 99 zero-dep native leaves / 132 standalone UI micro-bundles, /* @__PURE__ */ tree-shakeable barrel &lt;40 KB, ImageViewer URL hardening, ProofOfWorkCertificate opt-in verified default false, GA4 Consent Mode v2 default &quot;denied&quot; in loadGtagScript &amp; FirebaseAnalyticsAdapter, per-head half-rate CGST/SGST &amp; positive-amount/VPA generateUpiPayUri, Node 22 ICU formatMinorCurrency fix, strict package-relative @abeta.dev/mcp knowledge loading, FCM SW webpush.notification parity, 110 India golden vectors, Storybook Dual-Stack Guide).</p>
           <div class="links-row"><a href="https://github.com/Abeta-dev/react-libs">Repo</a><a href="https://abeta-dev.github.io/react-libs/">Docs</a></div>
         </article>
         <article class="card" data-stack="kotlin-kmp">
-          <div class="card-head"><span class="card-title">Abeta-dev/kmp</span><span class="card-meta">v0.13.0</span></div>
-          <p>12 publishable KMP modules (incl. :push) + BOM + Catalog, 37 WCAG AA Compose atoms, 21-story Wasm Storybook, kmp-spm@0.13.0 XCFrameworks &amp; bff@v0.11.4 (LWW clock-skew clamping, X-Cache-Epoch + KtorHttpTransport, SecretScrubber credential redaction, kotlinx-datetime 0.9.1; Maven Central 0.13.0 on 2027-01-01 quota reset).</p>
+          <div class="card-head"><span class="card-title">Abeta-dev/kmp</span><span class="card-meta">v0.14.0</span></div>
+          <p>12 publishable KMP modules (incl. :push) + BOM + Catalog, 37 WCAG AA Compose atoms, 21-story Wasm Storybook, kmp-spm@0.14.0 XCFrameworks &amp; bff@v0.12.0 (LWW clock-skew clamping, X-Cache-Epoch + KtorHttpTransport, SecretScrubber credential redaction, kotlinx-datetime 0.9.1; Maven Central 0.14.0 on 2027-01-01 quota reset).</p>
           <div class="links-row"><a href="https://github.com/Abeta-dev/kmp">Repo</a><a href="https://abeta-dev.github.io/kmp/">Portal</a><a href="https://abeta-dev.github.io/kmp/api/push/index.html">:push Dokka</a></div>
         </article>
         <article class="card" data-stack="observability">
-          <div class="card-head"><span class="card-title">Abeta-dev/cloud-native-observability</span><span class="card-meta">v0.7.2</span></div>
+          <div class="card-head"><span class="card-title">Abeta-dev/cloud-native-observability</span><span class="card-meta">v0.8.0</span></div>
           <p>OTel Collector 0.119.0 RE2 PII redaction &amp; url.path tail sampling, K8s podMonitor/NetworkPolicy, Single-Node VPS LGTM profile, 9 Grafana 11.6 dashboards, Loki 3.4 TSDB v13, Tempo 2.7, Promtool SRE burn-rate &amp; volume-gated RUM alerts, non-root demo-app, ArgoCD &amp; Terraform.</p>
           <div class="links-row"><a href="https://github.com/Abeta-dev/cloud-native-observability">Repo</a><a href="https://abeta-dev.github.io/cloud-native-observability/">Docs</a></div>
         </article>
@@ -260,7 +260,7 @@ python3 ./mcp/server.py</code></pre>
 
   <footer>
     <div class="container">
-      Abeta-dev AI-DLC Control Plane (v0.6.12) · Apache-2.0 · Codex, Claude Code, Gemini/Antigravity, Cursor, Windsurf, Copilot, Junie &amp; OpenCode ·
+      Abeta-dev AI-DLC Control Plane (v0.6.13) · Apache-2.0 · Codex, Claude Code, Gemini/Antigravity, Cursor, Windsurf, Copilot, Junie &amp; OpenCode ·
       <a href="https://github.com/Abeta-dev/abeta-aidlc/blob/main/AGENTS.md">AGENTS.md</a> ·
       <a href="https://github.com/Abeta-dev/abeta-aidlc/blob/main/docs/IDE_AND_AI_SETUP.md">IDE Setup</a> ·
       <a href="https://github.com/Abeta-dev/abeta-aidlc/blob/main/docs/ARCHITECTURE.md">ARCHITECTURE.md</a> ·

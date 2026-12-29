@@ -4,6 +4,20 @@ All notable changes to **`Abeta-dev/abeta-aidlc`** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.13] - 2026-12-29
+
+### Changed
+- **Post-Release Federated Context Graph & Ecosystem Registry Sync (`7,139` symbols, `215` RAG chunks, `73` nodes, `81` edges, `60` total skills)**:
+  - Updated `registry/repos.json`, `graph/ecosystem-context-graph.json`, `graph/rag-chunks.jsonl`, `graph/ecosystem-knowledge-report.md`, `llms.txt`, `docs/llms.txt`, and `llms-full.txt` against live published `main` branches and public registries (`proxy.golang.org`, `registry.npmjs.org`, GitHub Releases, GitHub Packages & `Abeta-dev/kmp-spm`):
+    - `Abeta-dev/go-libs`: `v0.25.0` → **`v0.26.0`** (and `telemetry/otlp/v0.26.0`; `70` root packages / `57` Depth-0 leaves, `2,034` indexed symbols [`1,958` root + `76` `telemetry/otlp`], `100.0%` coverage — `fileguard` PDF `/ObjStm` decompression & active-content rejection hardening, idempotency TTL/lock hardening, `hmacauth`/`deltasync` security defaults, and `pgx/v5 v5.14.0`).
+    - `Abeta-dev/go-fintech-india`: `v0.17.0` → **`v0.18.0`** (`31` domain files, `479` exported AST symbols [`283` CodeGraph top-level entries], `127` golden vectors, `100.0%` coverage — `ParseINRExact` and MCA Schedule III `AgingReport` hardening).
+    - `Abeta-dev/go-app-kit`: `v0.28.0` → **`v0.29.0`** (and `mongo/v0.29.0`, `storage/s3/v0.29.0`; `20` root packages + `2` submodules, `18` domain skills, `1,267` indexed symbols [`1,013` root + `190` `mongo` + `64` `storage/s3`], `100.0%` coverage — keyed `HashVersionV3` audit default, `pdf`/`storage`/`notifications` hardening, and submodule root pins updated to `v0.28.0`).
+    - `Abeta-dev/cloud-native-observability`: `v0.7.2` → **`v0.8.0`** (`9` Grafana dashboards, `7` ArgoCD child apps including fail-closed `observability-network-policies`, `100.0%` `demo-app` coverage).
+    - `Abeta-dev/sdui-bff`: `v0.7.2` → **`v0.8.0`** (`199` indexed symbols, 6 binary/checksum assets + multi-arch GHCR — secure defaults: header-identity opt-in, JWT-only tenant isolation, Postgres fail-fast startup & `/readyz` readiness, Abeta Pay / Express order overflow guards, merged `Vary` headers, bounded in-memory caches, and Scalar SRI pinning).
+    - `Abeta-dev/react-libs`: `v0.42.0` → **`v0.43.0`** (all `8` scoped `@abeta.dev/*` packages + omnibus = `9` npm packages live on npmjs with Sigstore OIDC provenance & GitHub Packages, `1,692` indexed symbols — consent-by-default `AnalyticsEngine`, OAuth state expiry/error handling, Kanban accessibility, and strict `0.x` peer upper caps `>=0.43.0 <0.44.0`).
+    - `Abeta-dev/kmp`: `v0.13.0` → **`v0.14.0`** (`1,498` indexed symbols — paired with `bff@v0.12.0` on `proxy.golang.org`, all 14 KMP multiplatform modules published on GitHub Packages, Apple Release XCFrameworks on GitHub Releases, and `Abeta-dev/kmp-spm@0.14.0` mirror; sensitive form persistence, Android secure store, hosted-root auth, BFF JWT/HMAC, and offline queue hardening. Maven Central `0.14.0` mirrors on Sonatype Central Portal's `2027-01-01` monthly file-count quota reset).
+  - Synchronized `v0.6.13`, `SECURITY.md` (`0.6.x` Active / Current `v0.6.13`), `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `docs/*`, `docs/site/index.html`, `skills/abeta-ecosystem/SKILL.md`, `skills/abeta-aidlc-push-fullstack/SKILL.md`, all 8 AI IDE/CLI configs, `scripts/install_skills.sh`, `scripts/sync_ecosystem_graph.py`, `harness/{check_ecosystem_drift,wire_parity_check,ruthless_ai_review}.py`, and `evals/reports/*`.
+
 ## [0.6.12] - 2026-12-29
 
 ### Added
