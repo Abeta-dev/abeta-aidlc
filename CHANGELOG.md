@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 - **Transient upstream errors no longer fail cross-repo gates**: `harness/wire_parity_check.py` (and `check_docs_drift.py`, which shares its fetcher) now retries `raw.githubusercontent.com` 5xx, 429 and network errors (including timeouts and disconnects while reading the body) up to 4 attempts with exponential backoff, and raises 404 and other 4xx at once. `503 Backend.max_conn reached` previously failed the wire-parity check on unrelated PRs (go-libs, Dec 25; go-app-kit#103, Dec 28).
+- **`harness/ruthless_pr_audit.py` DRY clone detection skips import blocks**: lines inside a Go `import ( ... )` block or a multi-line TypeScript import (`import {`, `import type {`, `import React, {`) are no longer counted as logic, so sibling packages with the same import list no longer fail `ruthless-pr-audit` with `HIGH duplicate-code-block`. Enter/exit rules are per stack (Go closes on `)`, TS on its `from '...'` specifier with or without `;`, `}from` or Prettier `semi: false`), so a malformed import cannot hide real clones later in the file (tests in `tests/test_ruthless_pr_audit.py`).
 
 ### Changed
 - `ci.yml` reports docs version drift on every run (`--warn-only` until the existing drift in each repo is fixed, then it can block).

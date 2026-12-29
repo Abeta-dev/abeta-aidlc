@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from harness.ruthless_pr_audit import audit_paths, render_markdown
+from harness.ruthless_pr_audit import _import_block_ends, _import_block_starts, audit_paths, render_markdown
 
 
 class TestRuthlessPRAudit(unittest.TestCase):
@@ -79,6 +79,82 @@ func HotPath(s string, xs []int) uint64 {
             clone_window=6,
         )
         self.assertTrue(any(f.rule == "duplicate-code-block" and f.category == "DRY" for f in findings))
+
+    def test_identical_go_import_blocks_are_not_clones(self) -> None:
+        imports = "\n".join(f'\t"example.com/mod/pkg{i}"' for i in range(14))
+        files = {
+            f"svc/{name}/{name}.go": f"package {name}\n\nimport (\n{imports}\n)\n\nfunc {name.title()}() int {{ return {i} }}\n"
+            for i, name in enumerate(["alpha", "beta"])
+        }
+        findings = self._write_and_audit(files, clone_window=10)
+        self.assertFalse(any(f.rule == "duplicate-code-block" for f in findings), findings)
+
+    def test_identical_multiline_ts_imports_are_not_clones(self) -> None:
+        names = ",\n".join(f"  sharedDomainContractHelper{i}" for i in range(14))
+        body = f"import {{\n{names},\n}} from './things';\n\nexport const v = 1;\n"
+        findings = self._write_and_audit({"src/a.ts": body, "src/b.ts": body.replace("v = 1", "w = 2")}, clone_window=10)
+        self.assertFalse(any(f.rule == "duplicate-code-block" for f in findings), findings)
+
+    def test_code_after_go_import_block_is_still_checked_for_clones(self) -> None:
+        logic = "\n".join(f"\tx{i} := compute{i}(input, offset, \"value-{i}\")" for i in range(12))
+        files = {
+            f"svc/{name}/{name}.go": f"package {name}\n\nimport (\n\t\"fmt\"\n)\n\nfunc Run(input, offset int) {{\n{logic}\n\tfmt.Println(x0)\n}}\n"
+            for name in ["alpha", "beta"]
+        }
+        findings = self._write_and_audit(files, clone_window=10)
+        self.assertTrue(any(f.rule == "duplicate-code-block" for f in findings))
+
+    def test_identical_multiline_ts_type_and_default_named_imports_are_not_clones(self) -> None:
+        names = ",\n".join(f"  SharedDomainContractType{i}" for i in range(14))
+        hooks = ",\n".join(f"  useSharedDomainContractHook{i}" for i in range(14))
+        body = (
+            f"import type {{\n{names},\n}} from './types';\n"
+            f"import React, {{\n{hooks},\n}} from 'react';\n\nexport const v = 1;\n"
+        )
+        findings = self._write_and_audit({"src/a.ts": body, "src/b.tsx": body.replace("v = 1", "w = 2")}, clone_window=10)
+        self.assertFalse(any(f.rule == "duplicate-code-block" for f in findings), findings)
+
+    @staticmethod
+    def _ts_logic_after(import_block: str) -> tuple[str, int]:
+        logic = "\n".join(f"const x{i} = compute{i}(input, offset, 'value-{i}')" for i in range(12))
+        body = f"{import_block}\nexport function run(input: number, offset: number) {{\n{logic}\n}}\n"
+        first_logic_line = import_block.count("\n") + 2
+        return body, first_logic_line
+
+    def test_semi_false_ts_import_does_not_hide_later_clones(self) -> None:
+        # Prettier `semi: false` with `}` and `from` on separate lines must close the block.
+        names = ",\n".join(f"  thing{i}" for i in range(14))
+        body, first_logic_line = self._ts_logic_after(f"import {{\n{names},\n}}\nfrom './things'\n")
+        findings = self._write_and_audit({"src/a.ts": body, "src/b.ts": body}, clone_window=10)
+        clones = [f for f in findings if f.rule == "duplicate-code-block"]
+        self.assertTrue(clones, findings)
+        self.assertTrue(all(f.line >= first_logic_line for f in clones), clones)
+
+    def test_ts_import_without_space_before_from_does_not_hide_later_clones(self) -> None:
+        body, _ = self._ts_logic_after("import { a }from './x'\n")
+        findings = self._write_and_audit({"src/a.ts": body, "src/b.ts": body}, clone_window=10)
+        self.assertTrue(any(f.rule == "duplicate-code-block" for f in findings), findings)
+
+    def test_ts_import_from_url_closes_block(self) -> None:
+        # `normalize_code_line` strips `//...`, so the specifier normalizes to `'https:`.
+        body, _ = self._ts_logic_after("import {\n  a,\n  b,\n} from 'https://cdn.example.com/x.js';\n")
+        findings = self._write_and_audit({"src/a.ts": body, "src/b.ts": body}, clone_window=10)
+        self.assertTrue(any(f.rule == "duplicate-code-block" for f in findings), findings)
+
+    def test_import_block_rules_are_stack_specific(self) -> None:
+        self.assertTrue(_import_block_starts("go", "import ("))
+        self.assertFalse(_import_block_starts("go", "import {"))
+        self.assertFalse(_import_block_starts("react-ts", "import ("))
+        self.assertTrue(_import_block_starts("react-ts", "import type {"))
+        self.assertTrue(_import_block_starts("react-ts", "import React, {"))
+        self.assertFalse(_import_block_starts("react-ts", "import { a } from './x'"))
+        self.assertFalse(_import_block_starts("kotlin-kmp", "import ("))
+        self.assertTrue(_import_block_ends("go", ")"))
+        self.assertFalse(_import_block_ends("go", "} from './x';"))
+        self.assertFalse(_import_block_ends("react-ts", ")"))
+        self.assertTrue(_import_block_ends("react-ts", "}from \"./x\""))
+        self.assertTrue(_import_block_ends("react-ts", "from './x'"))
+        self.assertFalse(_import_block_ends("react-ts", "fromage,"))
 
     def test_detects_react_ts_omnibus_import_and_on_lookup(self) -> None:
         findings = self._write_and_audit(
